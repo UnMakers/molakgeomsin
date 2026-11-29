@@ -22,6 +22,7 @@ public class MolakGloss : MonoBehaviour
         new G { Term = "사부", Han = "師父", Text = "무공을 가르쳐 준 스승. 아버지처럼 모신다" },
         new G { Term = "사형", Han = "師兄", Text = "같은 스승 밑에서 먼저 배운 남자 선배" },
         new G { Term = "사저", Han = "師姐", Text = "같은 스승 밑에서 먼저 배운 여자 선배" },
+        new G { Term = "방년", Han = "芳年", Text = "꽃다운 나이. 스무 살 안팎의 젊은 여자 나이를 이르는 말" },
         new G { Term = "객잔", Han = "客棧", Text = "나그네가 묵고 밥을 먹는 여관 겸 주막" },
         new G { Term = "주루", Han = "酒樓", Text = "술과 음식을 파는 이층짜리 술집" },
         new G { Term = "표국", Han = "鏢局", Text = "돈을 받고 남의 짐(표물)과 사람을 먼 길 지켜 실어 나르는 집" },

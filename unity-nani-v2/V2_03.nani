@@ -47,6 +47,7 @@
 @art scene:v2_yard
 @art char:none
 @print "<color=#C9B58E>— {v2_day}일째 —</color>"
+@print "사흘째. 손에 쥔 건 여전히 동전 네 닢이다." if:v2_day==3
 오늘은 어디서 벌어 볼까.
 @choice "뒷산 폭포 — 백 년 묵은 산삼" goto:#M1 lock:v2_m1==1
 @choice "장터 골동품 좌판 — 눈썰미로 한몫" goto:#M2 lock:v2_m2==1
@@ -130,7 +131,25 @@
 "아프라고 묶은 거야."
 @goto #Day5
 # HubNext
-@goto #Hub if:v2_day<4
+@goto #Hub if:v2_day<3
+@goto #Bump if:v2_wrist==0
+@goto #Day5
+# Bump
+@page
+@art scene:v2_yard
+@art char:n_yeoni_angry
+연이가 막내 이마의 혹을 손가락으로 꾹 눌렀다.
+"이건 또 뭐야."
+"빗자루요."
+"빗자루한테 졌어?"
+"……네."
+@art char:n_yeoni_sad
+"……빚 때문에?"
+고개를 끄덕였다.
+연이는 한참 말이 없더니 약초를 짓찧어 혹 위에 꾹 눌러 붙였다.
+"아파요, 사저."
+@art char:n_yeoni_angry
+"아프라고 붙인 거야."
 @goto #Day5
 # Day5
 @page
