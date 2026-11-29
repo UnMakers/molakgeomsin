@@ -35,8 +35,8 @@
 @bgm mood:fightv2
 @vfx kind:clash
 사내 다섯이 한꺼번에 덤벼들었다. 곽두의 어깨가 움찔했다.
-@choice "\"곽두 사형, 기다려요!\"" goto:#C1a
-@choice "\"곽두 사형, 쳐요!\"" goto:#C1b
+@choice "곽두를 붙잡는다 — \"곽두 사형, 기다려요!\"" goto:#C1a
+@choice "곽두를 내보낸다 — \"곽두 사형, 쳐요!\"" goto:#C1b
 @stop
 # C1b
 @set v2_hurt=v2_hurt+1
@@ -83,7 +83,7 @@
 @vfx kind:heavy
 나머지 일곱이 우르르 몰려들었다. 마당이 한꺼번에 시끄러워졌다.
 어딜 봐야 하지?
-@choice "앞의 적을 본다 — 다 베면 된다" goto:#C2a
+@choice "앞의 적만 본다 — 다 베면 된다" goto:#C2a
 @choice "식구들 등을 본다 — 어디가 비는지" goto:#C2b
 @stop
 # C2a
@@ -145,9 +145,9 @@
 @print "등 뒤에서 식구들 숨소리가 들렸다. 든든했다." if:v2_aff_jinu+v2_aff_gwak+v2_aff_yeoni>=4
 @print "혈검 목소리가 귓속까지 파고들었다. 손끝이 저절로 장독대 쪽으로 움찔했다." if:v2_hyeol>=20
 # Last
-@choice "혈검을 쥔다" goto:#L1
-@choice "목검으로 막는다" goto:#L2
-@choice "목검으로 받아서 흘린다" goto:#L3
+@choice "혈검을 쥔다 — 일류 내공을 빼앗는다" goto:#L1
+@choice "목검으로 정면에서 막는다" goto:#L2
+@choice "목검으로 받아서 옆으로 흘린다" goto:#L3
 @stop
 # L1
 @set v2_grab=v2_grab+1
@@ -219,8 +219,8 @@
 "그거 받아서 뭐 하게. 삼류 내공 한 줌."
 옥좌의 내가 코웃음을 쳤다.
 "쥐어라. 받은 건 네 것이다. 혈검이 가르친 게 그거 아니냐."
-@choice "받은 내공을 목검에 싣는다 — 이걸로 친다" goto:#T1
-@choice "받은 걸 사형한테 돌려준다 — 같이 돈다" goto:#T2
+@choice "사형 내공을 내 것으로 쥔다 — 목검에 실어 친다" goto:#T1
+@choice "사형 내공을 돌려준다 — 둘이 같이 돈다" goto:#T2
 @stop
 # T1
 사형 내공을 목검 끝으로 끌어모았다.

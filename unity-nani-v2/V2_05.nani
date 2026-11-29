@@ -72,8 +72,8 @@
 "탁진 하나만 먹으면 된다. 그 내공이면 열둘 다 벤다. 곽두 팔도 붙어 있고, 이번엔 사형 목 안 따도 돼. 진짜다."
 손만 뻗으면 닿는다.
 혈검을 쥐고 진 적은 한 번도 없다. 쥐면 이긴다. 그건 확실하다.
-@choice "혈검을 쥔다" goto:#Grab
-@choice "혈검을 걷어찬다" goto:#Kick
+@choice "혈검을 쥔다 — 쥐면 이긴다" goto:#Grab
+@choice "혈검을 쥐지 않는다 — 걷어차 버린다" goto:#Kick
 @stop
 # Grab
 @set v2_grab=v2_grab+1
@@ -114,8 +114,8 @@
 @art char:none
 @bgm mood:hush
 "쥐어라."
-@choice "혈검을 쥔다" goto:#Grab
-@choice "혈검을 걷어찬다" goto:#Kick
+@choice "혈검을 쥔다 — 쥐면 이긴다" goto:#Grab
+@choice "혈검을 쥐지 않는다 — 걷어차 버린다" goto:#Kick
 @stop
 # Kick
 쥐면 그다음이 쉽다.
@@ -127,8 +127,8 @@
 "이 고집불통이……!"
 @bgm mood:fightv2
 맨손으로 뛰었다. 도끼 든 사내한테 닿기도 전에 다른 놈이 막아섰다.
-@choice "막는다" goto:#A1
-@choice "물러선다" goto:#A2
+@choice "맨손으로 막는다" goto:#A1
+@choice "물러서서 피한다" goto:#A2
 @stop
 # A1
 @set v2_hurt=v2_hurt+1
@@ -151,8 +151,8 @@
 @art char:n_takjin
 "오호. 재밌는 놈이네. 물러서기만 하는데 안 맞아."
 탁진이 걸어 나왔다. 한 걸음에 마당 반을 건넜다.
-@choice "물러선다" goto:#B1
-@choice "파고든다" goto:#B2
+@choice "계속 물러서며 버틴다" goto:#B1
+@choice "탁진의 품으로 파고든다" goto:#B2
 @stop
 # B1
 물러섰다. 그런데 물러선 자리에 탁진의 손가락이 먼저 와 있었다.
@@ -192,8 +192,8 @@
 단도가 다시 연이에게 향했다.
 @art char:none
 @bgm mood:hush
-@choice "연이에게 몸을 던진다" goto:#Throw
-@choice "소리쳐 사형들을 부른다" goto:#Shout
+@choice "몸으로 연이를 감싼다" goto:#Throw
+@choice "소리쳐 사형들에게 도움을 청한다" goto:#Shout
 @stop
 # Shout
 "곽두 사형! 사저를!"

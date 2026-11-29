@@ -91,8 +91,8 @@
 빗소리 너머로 쉰 목소리가 들렸다.
 손이 저절로 검 쪽으로 갔다. 머리보다 손이 먼저 길을 안다.
 # CaveChoice
-@choice "검을 쥔다" goto:#Grab
-@choice "손을 무릎에 누른다" goto:#NoGrab
+@choice "혈검을 쥔다 — 늘 하던 대로" goto:#Grab
+@choice "혈검을 쥐지 않는다 — 두 손을 무릎에 누른다" goto:#NoGrab
 @stop
 # Grab
 @set v2_grab=v2_grab+1
@@ -154,8 +154,8 @@
 사형은 막내를 업고 산을 내려갔다.
 다친 무릎으로 한 번도 안 쉬고 잔소리를 했다.
 "너 내일 물 백 동이다. 아니, 이백 동."
-@choice "\"예.\"" goto:#J1
-@choice "\"……백 동으로 해 주시면 안 될까요.\"" goto:#J2
+@choice "이백 동을 그대로 받는다 — \"예.\"" goto:#J1
+@choice "깎아 달라고 한다 — \"……백 동으로 해 주시면 안 될까요.\"" goto:#J2
 @stop
 # J1
 "예."

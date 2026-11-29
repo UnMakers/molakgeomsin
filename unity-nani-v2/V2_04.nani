@@ -35,8 +35,8 @@
 마누라가 도망간 얘기.
 흑호방에서 쫓겨난 얘기.
 그리고 목에 건 이빨 얘기.
-@choice "\"그 이빨요, 호랑이 거 아니죠?\"" goto:#R1
-@choice "\"마누라님은 잘 계세요?\"" goto:#R0
+@choice "이빨 비밀을 바로 찌른다 — \"그 이빨요, 호랑이 거 아니죠?\"" goto:#R1
+@choice "마누라 얘기로 먼저 떠본다 — \"마누라님은 잘 계세요?\"" goto:#R0
 @stop
 # R0
 @art char:n_macheolgu_angry
@@ -70,9 +70,9 @@
 "이 개 같은……!"
 @vfx kind:clash
 주먹이 날아왔다.
-@choice "막는다" goto:#F1
-@choice "반 보 물러선다" goto:#F2
-@choice "같이 친다" goto:#F3
+@choice "주먹을 팔로 막는다" goto:#F1
+@choice "반 보 물러서서 피한다" goto:#F2
+@choice "맞받아 같이 친다" goto:#F3
 @stop
 # F1
 젓가락으로 막았다. 젓가락은 부러졌다. 주먹은 멀쩡했다.

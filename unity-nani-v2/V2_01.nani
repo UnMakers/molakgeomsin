@@ -40,8 +40,8 @@
 마흔아홉 번을 살았는데 사형에 대해 아는 게 송곳니 하나다.
 열다섯 살 그 밤에 산을 내려가면, 이 산에 다시 올라온 적이 없었다.
 곽두가 뭘 좋아하는지, 꿈이 뭔지, 장가는 가고 싶은지, 하나도 모른다.
-@choice "\"사형, 꿈이 뭐예요?\"" goto:#Q1
-@choice "\"예, 사형.\" 하고 일어난다" goto:#Q2
+@choice "곽두에게 꿈을 묻는다 — \"사형, 꿈이 뭐예요?\"" goto:#Q1
+@choice "아무것도 묻지 않고 일어난다 — \"예, 사형.\"" goto:#Q2
 @stop
 # Q1
 @set v2_aff_gwak=v2_aff_gwak+1
@@ -75,8 +75,8 @@
 그보다 한 살 어린데, 석 달 먼저 들어와서 사저다.
 그가 아는 연이는 밥 먹을 때 제 콩 세 알을 덜어 주던 아이. 그게 다였다.
 몰래 물을 마흔 동이나 길어 주는 아이인 줄은 몰랐다.
-@choice "고맙다고 한다" goto:#Y1
-@choice "모른 척한다" goto:#Y2
+@choice "연이에게 고맙다고 한다" goto:#Y1
+@choice "고맙다는 말 없이 모른 척한다" goto:#Y2
 @stop
 # Y1
 @set v2_aff_yeoni=v2_aff_yeoni+1
@@ -108,8 +108,8 @@
 단목천도 떴다.
 황궁 잔치에서 곰 발바닥을 먹고 짜다고 물린 혀다. 그 혀가 말했다.
 이건 소금물에 쌀을 빠뜨린 거다.
-@choice "\"맛있습니다.\"" goto:#S1
-@choice "\"……짭니다.\"" goto:#S2
+@choice "짠 국을 맛있다고 한다 — \"맛있습니다.\"" goto:#S1
+@choice "짜다고 솔직히 말한다 — \"……짭니다.\"" goto:#S2
 @stop
 # S1
 @set v2_aff_jinu=v2_aff_jinu+1
@@ -144,9 +144,9 @@
 @set v2_t2=0
 @set v2_t3=0
 # Toss
-@choice "보자기에 싸서 골짜기에 던진다" goto:#T1 lock:v2_t1==1
-@choice "아궁이에 넣는다" goto:#T2 lock:v2_t2==1
-@choice "우물에 빠뜨린다" goto:#T3 lock:v2_t3==1
+@choice "혈검을 보자기에 싸서 골짜기에 던진다" goto:#T1 lock:v2_t1==1
+@choice "혈검을 아궁이에 넣어 태운다" goto:#T2 lock:v2_t2==1
+@choice "혈검을 우물에 빠뜨린다" goto:#T3 lock:v2_t3==1
 @stop
 # T1
 @set v2_t1=1
@@ -205,8 +205,8 @@
 이번엔 내가 안 쥐니까 입을 연 거다.
 반갑지 않은 동거인이었다.
 "쥐어라. 이번엔 사형 목을 안 따도 좋다. 다른 놈 것도 먹을 수 있다."
-@choice "\"싫다.\"" goto:#N1
-@choice "검을 이불 밖으로 걷어찬다" goto:#N2
+@choice "혈검의 꾐을 말로 거절한다 — \"싫다.\"" goto:#N1
+@choice "대꾸 없이 혈검을 이불 밖으로 걷어찬다" goto:#N2
 @stop
 # N1
 "싫다."
