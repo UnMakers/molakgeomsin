@@ -15,7 +15,7 @@ public class MolakV2Hud : MonoBehaviour
     public static bool On { get { return Engine.Initialized && MolakStats.Get("v2_on") >= 1f; } }
 
     /// <summary>깨침이 이 값에 닿으면 그 식을 깨친다.</summary>
-    public static readonly float[] FormAt = { 5f, 30f, 60f };
+    public static readonly float[] FormAt = { 5f, 35f, 60f };
     public static readonly string[] FormName = { "물러섬", "받아넘김", "이어받음" };
     public static string Form (float gae)
     {
