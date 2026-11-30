@@ -161,8 +161,8 @@
 "……나눠서 갚을게요."
 "이자는?"
 "사저, 흑호방이에요?"
-@art scene:v2cg_beans
-@art char:none
+@art scene:v2_hall
+@art char:n_gwakdu_smile
 @vfx kind:crowd
 곽두가 국을 뿜었다.
 진우 사형이 웃다가 기침을 했다.

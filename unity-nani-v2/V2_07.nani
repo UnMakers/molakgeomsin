@@ -35,8 +35,8 @@
 "천아, 내 뒤로 와."
 이번엔 냉큼 사형 뒤로 갔다. 학습 능력 하나는 확실하다.
 @page
-@art scene:v2cg_piggyback
-@art char:none
+@art scene:v2_rainpath
+@art char:n_jinu_sad
 @vfx kind:rainoff
 @bgm mood:nightv2
 사형 등에 업혀 산을 내려갔다.

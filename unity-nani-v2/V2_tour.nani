@@ -50,7 +50,7 @@
 @stop
 # A6
 @page
-@art scene:v2cg_piggyback
+@art scene:v2_rainpath
 @bgm mood:nightv2
 사형은 막내를 업고 산을 내려갔다.
 "너 내일 물 백 동이다. 아니, 이백 동."
@@ -81,8 +81,8 @@
 @stop
 # B1
 @page
-@art scene:v2cg_pigsoup
-@art char:none
+@art scene:v2_market
+@art char:n_macheolgu_angry
 국물이 사방으로 튀었다. 마철구가 국 속에서 허우적거렸다.
 "돼지가 국에 빠졌다!"
 @choice "다음" goto:#B2
@@ -104,22 +104,22 @@
 @stop
 # B4
 @page
-@art scene:v2cg_backtoback
-@art char:none
+@art scene:v2_backyard
+@art char:n_jinu_smile
 @bgm mood:homev2
 막내 등이 사형 등에 닿았다. 딱 맞았다.
 @choice "다음" goto:#B5
 @stop
 # B5
 @page
-@art scene:v2cg_diamond
+@art scene:v2_dawn
 @bgm mood:fightv2
 넷이 마름모꼴로 섰다. 등과 등이 닿게.
 @choice "다음" goto:#B6
 @stop
 # B6
 @page
-@art scene:v2cg_beans
+@art scene:v2_hall
 @bgm mood:homev2
 곽두가 국을 뿜었다.
 진우 사형이 웃다가 기침을 했다.

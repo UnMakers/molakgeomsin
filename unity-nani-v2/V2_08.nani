@@ -111,8 +111,8 @@
 @art char:n_jinu
 진우 사형이 영문도 모른 채 내 뒤에 가서 섰다.
 둘이 동시에 물러섰다. 반 보 뒤로, 몸을 비스듬히, 목검을 가로로.
-@art scene:v2cg_backtoback
-@art char:none
+@art scene:v2_backyard
+@art char:n_jinu_smile
 @vfx kind:gold
 내 등이 사형 등에 닿았다. 딱 맞았다.
 내가 올린 목검이 사형의 오른쪽을 덮었다.
