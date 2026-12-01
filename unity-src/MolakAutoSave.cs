@@ -18,7 +18,12 @@ public class MolakAutoSave : MonoBehaviour
     public const string KindKey = "molak_lastsave";
     /// <summary>"auto" | "quick" | ""</summary>
     public static string LastKind { get { return PlayerPrefs.GetString(KindKey, ""); } }
-    public static void MarkQuick () { PlayerPrefs.SetString(KindKey, "quick"); PlayerPrefs.Save(); }
+    public static void MarkQuick () { PlayerPrefs.SetString(KindKey, "quick"); PlayerPrefs.SetInt(V2Key, 1); PlayerPrefs.Save(); }
+
+    /// <summary>새 이야기(V2) 기록이 하나라도 있는지. 없으면 이어하기는 옛 이야기 기록을 불러오지 않는다.</summary>
+    public const string V2Key = "molak_v2save";
+    public static bool HasV2Save { get { return PlayerPrefs.GetInt(V2Key, 0) == 1; } }
+    public static bool IsV2Path (string path) { return !string.IsNullOrEmpty(path) && path.StartsWith("V2_"); }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot ()
@@ -32,10 +37,12 @@ public class MolakAutoSave : MonoBehaviour
     {
         try
         {
-            if (!Engine.Initialized || MolakStats.Get("day") < 1f || MolakMenu.IsOpen || MolakPractice.Active) return false;
+            if (!Engine.Initialized || MolakMenu.IsOpen || MolakPractice.Active) return false;
             // 0.4.85 대본이 하나도 돌고 있지 않은 상태(초기화 직후 등)를 적으면 이어하기가 빈 화면·제목으로 떨어진다
             var sp = Engine.GetService<IScriptPlayer>(); var tr = sp != null ? sp.MainTrack : null;
             if (tr == null || tr.PlayedScript == null || tr.PlayedScript.Path == "Title") return false;
+            // 2026-12-01 새 이야기(V2)만 기록한다. 옛 이야기의 day 기준 때문에 V2 진행이 한 번도 저장되지 않아 이어하기가 옛 기록을 불러오던 것
+            if (!IsV2Path(tr.PlayedScript.Path)) return false;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (MolakRevealTest.Status == "running") return false;   // 점검 도구가 도는 동안엔 플레이어 기록을 덮지 않는다
 #endif
@@ -75,7 +82,7 @@ public class MolakAutoSave : MonoBehaviour
         {
             await state.AutoSave();
             lastSave = Time.unscaledTime;
-            PlayerPrefs.SetString(KindKey, "auto"); PlayerPrefs.Save();
+            PlayerPrefs.SetString(KindKey, "auto"); PlayerPrefs.SetInt(V2Key, 1); PlayerPrefs.Save();
             if (!force) toastT = 0f;
         }
         catch (System.Exception e) { Debug.LogWarning("[MolakAutoSave] " + e.Message); }
@@ -107,6 +114,7 @@ public class MolakAutoSave : MonoBehaviour
         if (state == null) return false;
         bool auto = state.AutoLoadAvailable, quick = state.QuickLoadAvailable;
         if (!auto && !quick) return false;
+        if (!HasV2Save) return false;   // 2026-12-01 옛 이야기 기록뿐이면 불러오지 않는다
         bool useQuick = quick && (!auto || LastKind == "quick");
         if (useQuick) _ = state.QuickLoad(); else _ = state.AutoLoad();
         return true;
