@@ -239,6 +239,5 @@
 "검신님."
 @vfx kind:beat
 "이번엔 왜 안 오셨습니까."
-@black text:"1묶음 「녹슨 칼」 끝.|다음 이야기는 준비 중입니다." hold:3.0
-@set v2_on=0
-@goto Title
+@black text:"1묶음 「녹슨 칼」 끝.|2묶음 「눈 위의 발자국」" hold:2.6
+@goto V2_11#Start
