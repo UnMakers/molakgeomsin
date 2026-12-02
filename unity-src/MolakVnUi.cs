@@ -329,8 +329,19 @@ namespace MolakVn.UI
         int solid;       // 여기까지는 또렷하다(앞서 찍힌 글)
         int ticket; bool paint;
 
+        // ── 0.5.9 글씨 효과(MolakTextFx): 글자마다 나온 시각, 효과 구간, TMP 가 짠 원래 꼭짓점
+        struct FxSpan { public int a, b; public byte kind; public float amp; }
+        readonly List<FxSpan> spans = new List<FxSpan>();      // @vfx·자동(대사의 !)으로 붙은 구간 — 글이 이어 붙는 동안 유지
+        readonly List<FxSpan> linkSpans = new List<FxSpan>();  // 대본의 <link=shake> 구간 — 글을 넣을 때마다 다시 읽는다
+        float[] bornAt = new float[0];
+        string lastText = "", lastChars = "";
+        TMPro.TMP_MeshInfo[] baseMesh; bool fxDirty;
+
+        TMPro.TMP_Text hooked;
         void OnEnable () { Canvas.willRenderCanvases += Paint; }
-        void OnDisable () { Canvas.willRenderCanvases -= Paint; }
+        void OnDisable () { Canvas.willRenderCanvases -= Paint; if (hooked != null) hooked.OnPreRenderText -= CacheBase; hooked = null; }
+        void Hook () { if (hooked == Text || Text == null) return; if (hooked != null) hooked.OnPreRenderText -= CacheBase; hooked = Text; hooked.OnPreRenderText += CacheBase; }
+        void CacheBase (TMPro.TMP_TextInfo ti) { baseMesh = ti.CopyMeshInfoVertexData(); fxDirty = false; }
 
         public void SetVisible (bool v) { Shown = v; if (Group != null) Group.alpha = v ? 1f : 0f; }
 
@@ -338,14 +349,125 @@ namespace MolakVn.UI
         {
             shown = Mathf.Min(shown, total);          // 지금까지 드러난 글자는 그대로
             solid = Mathf.FloorToInt(shown);
-            Text.text = t ?? "";
+            string nt = t ?? "";
+            bool append = lastText.Length > 0 && nt.StartsWith(lastText, System.StringComparison.Ordinal);
+            int oldTotal = total;
+            lastText = nt;
+            Hook();
+            Text.text = nt;
             Text.ForceMeshUpdate();
             total = Text.textInfo != null ? Text.textInfo.characterCount : 0;
             if (shown > total) shown = total;
             if (solid > total) solid = total;
+            FxOnSetText(append, oldTotal);
             Apply();
         }
-        void Apply () { Text.maxVisibleCharacters = shown >= total ? 99999 : Mathf.CeilToInt(shown); paint = true; }
+        void Apply () { Text.maxVisibleCharacters = shown >= total ? 99999 : Mathf.CeilToInt(shown); paint = true; Stamp(); }
+
+        /// <summary>글자가 나온 시각을 적는다(효과의 시작점).</summary>
+        void Stamp ()
+        {
+            if (bornAt.Length < total) return;
+            float now = Time.unscaledTime;
+            int upto = shown >= total ? total : Mathf.CeilToInt(shown);
+            for (int i = 0; i < upto; i++) if (float.IsNaN(bornAt[i])) bornAt[i] = now;
+        }
+
+        void FxOnSetText (bool append, int oldTotal)
+        {
+            var old = bornAt; bornAt = new float[total];
+            var ti = Text.textInfo;
+            string oldChars = lastChars;
+            var cb = new System.Text.StringBuilder(total);
+            if (ti != null) for (int i = 0; i < total && i < ti.characterInfo.Length; i++) cb.Append(ti.characterInfo[i].character);
+            lastChars = cb.ToString();
+            for (int i = 0; i < total; i++) bornAt[i] = append && i < old.Length && i < oldTotal ? old[i] : (i < solid ? -99f : float.NaN);
+            if (!append)
+            {   // 쪽이 바뀌며 글이 통째로 바뀌었다(대사 한 줄씩 제 쪽에 등) — 효과가 걸린 글을 새 글에서 찾아 옮긴다
+                for (int s = spans.Count - 1; s >= 0; s--)
+                {
+                    var sp = spans[s]; int len = sp.b - sp.a + 1;
+                    int at = (sp.a >= 0 && sp.b < oldChars.Length && len > 0) ? lastChars.LastIndexOf(oldChars.Substring(sp.a, len), System.StringComparison.Ordinal) : -1;
+                    if (at < 0) { spans.RemoveAt(s); continue; }
+                    for (int k = 0; k < len; k++) if (sp.a + k < old.Length && at + k < bornAt.Length) bornAt[at + k] = old[sp.a + k];
+                    sp.a = at; sp.b = at + len - 1; spans[s] = sp;
+                }
+            }
+            for (int i = spans.Count - 1; i >= 0; i--) if (spans[i].b >= total) spans.RemoveAt(i);
+            linkSpans.Clear();
+            if (ti == null) return;
+            for (int l = 0; l < ti.linkCount && l < ti.linkInfo.Length; l++)
+            {
+                var li = ti.linkInfo[l]; byte k = MolakTextFx.FromLink(li.GetLinkID());
+                if (k != MolakTextFx.None && li.linkTextLength > 0) linkSpans.Add(new FxSpan { a = li.linkTextfirstCharacterIndex, b = li.linkTextfirstCharacterIndex + li.linkTextLength - 1, kind = k, amp = 1f });
+            }
+            // 새로 붙은 글(아직 안 드러난 글자)에만 건다. 쪽을 비우는 호출(글이 줄거나 같음)에서는 걸어 둔 효과를 남겨 둔다
+            int a = append ? oldTotal : solid;
+            if (total <= a) return;
+            // 새로 붙은 문단: 앞의 빈 줄을 건너뛴다
+            while (a < total && char.IsWhiteSpace(ti.characterInfo[a].character)) a++;
+            if (a >= total) return;
+            byte pk; float pa;
+            if (MolakTextFx.TakePending(out pk, out pa)) { spans.Add(new FxSpan { a = a, b = total - 1, kind = pk, amp = pa }); MolakTextFx.SpansAdded++; MolakTextFx.LastSpan = pk + "@" + a + "-" + total + " " + (append ? "app" : "new"); }
+            else
+            {   // 따옴표 대사에 「!」 — 톡 튀어나온다
+                char c0 = ti.characterInfo[a].character; bool bang = false;
+                for (int i = a; i < total; i++) if (ti.characterInfo[i].character == '!') { bang = true; break; }
+                if (bang && (c0 == '"' || c0 == '\u201C' || c0 == '「')) { spans.Add(new FxSpan { a = a, b = total - 1, kind = MolakTextFx.Pop, amp = 0.8f }); MolakTextFx.SpansAdded++; MolakTextFx.LastSpan = "pop@" + a; }
+            }
+        }
+
+        /// <summary>효과가 걸린 글자의 꼭짓점을 원래 자리에서 다시 옮긴다(매 프레임).</summary>
+        void Animate ()
+        {
+            var ti = Text.textInfo;
+            bool on = MolakTextFx.TextOn && (spans.Count > 0 || linkSpans.Count > 0);
+            if (!on || baseMesh == null || ti == null || ti.characterInfo == null)
+            {
+                if (fxDirty && baseMesh != null && ti != null) { Restore(ti); Text.UpdateVertexData(TMPro.TMP_VertexDataUpdateFlags.Vertices); fxDirty = false; }
+                return;
+            }
+            float now = Time.unscaledTime; bool moved = false;
+            int n = Mathf.Min(total, Mathf.Min(ti.characterCount, bornAt.Length));
+            if (fxDirty) Restore(ti);
+            for (int pass = 0; pass < 2; pass++)
+            {
+                var list = pass == 0 ? spans : linkSpans;
+                for (int s = list.Count - 1; s >= 0; s--)
+                {
+                    var sp = list[s]; bool spanAlive = false;
+                    for (int i = Mathf.Max(0, sp.a); i <= sp.b && i < n; i++)
+                    {
+                        var ci = ti.characterInfo[i];
+                        float born = bornAt[i]; float age = float.IsNaN(born) ? -1f : now - born;
+                        if (sp.kind == MolakTextFx.Shake && age >= 0f && sp.a < bornAt.Length && !float.IsNaN(bornAt[sp.a])) age = now - bornAt[sp.a];   // 흔들림은 문단 첫 글자가 나온 때부터 한 덩어리로
+                        Vector2 off; float sc;
+                        bool blank = char.IsWhiteSpace(ci.character);
+                        if (blank || !MolakTextFx.Eval(sp.kind, sp.amp, i - sp.a, age, now, out off, out sc)) continue;
+                        spanAlive = true;   // 아직 안 나온 글자(age<0)도 살아 있는 것으로 친다 — TMP 는 안 보이는 글자를 isVisible=false 로 둔다
+                        if (age < 0f || !ci.isVisible) continue;
+                        int mi = ci.materialReferenceIndex; if (mi < 0 || mi >= ti.meshInfo.Length || mi >= baseMesh.Length) continue;
+                        var src = baseMesh[mi].vertices; var dst = ti.meshInfo[mi].vertices; int v = ci.vertexIndex;
+                        if (src == null || dst == null || v + 3 >= src.Length || v + 3 >= dst.Length) continue;
+                        Vector3 c = (src[v] + src[v + 2]) * 0.5f, o = new Vector3(off.x, off.y, 0f);
+                        for (int q = 0; q < 4; q++) dst[v + q] = c + (src[v + q] - c) * sc + o;
+                        moved = true;
+                    }
+                    if (!spanAlive && pass == 0) list.RemoveAt(s);
+                }
+            }
+            if (moved || fxDirty) { Text.UpdateVertexData(TMPro.TMP_VertexDataUpdateFlags.Vertices); }
+            fxDirty = moved; if (moved) MolakTextFx.FramesMoved++;
+        }
+        void Restore (TMPro.TMP_TextInfo ti)
+        {
+            for (int mi = 0; mi < ti.meshInfo.Length && mi < baseMesh.Length; mi++)
+            {
+                var src = baseMesh[mi].vertices; var dst = ti.meshInfo[mi].vertices;
+                if (src == null || dst == null) continue;
+                System.Array.Copy(src, dst, Mathf.Min(src.Length, dst.Length));
+            }
+        }
 
         public float Progress
         {
@@ -380,7 +502,7 @@ namespace MolakVn.UI
                 await Awaitable.NextFrameAsync();
                 if (my != ticket) return;
                 shown = Mathf.Min(end, shown + Mathf.Min(Time.unscaledDeltaTime, 0.1f) / delay);
-                paint = true;
+                paint = true; Stamp();
             }
             if (my == ticket) { shown = total; solid = total; paint = true; }
         }
@@ -388,7 +510,10 @@ namespace MolakVn.UI
         /// <summary>글자 빛을 입힌다 — TMP 가 그물을 다시 짠 뒤(같은 프레임)에 불린다. 막 나온 Fade 글자만 옅게.</summary>
         void Paint ()
         {
-            if (!paint || Text == null) return;
+            if (Text == null) return;
+            Hook();
+            Animate();
+            if (!paint) return;
             paint = false;
             var ti = Text.textInfo; if (ti == null || ti.characterInfo == null) return;
             int n = Mathf.Min(total, ti.characterCount); if (n > ti.characterInfo.Length) n = ti.characterInfo.Length;

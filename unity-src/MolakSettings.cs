@@ -178,6 +178,11 @@ public class MolakSettings : MonoBehaviour
                 () => { MolakTheme.ScreenMode = (MolakTheme.ScreenMode + 1) % 3; });
         }
         y += rh + gap;
+        // 0.5.9 흔들림·글씨 효과(언메이커: 싫어하는 사람이 있을 수 있으니 옵션으로)
+        if (Toggle(new Rect(cx, y, cw, rh), "화면 흔들림", MolakTextFx.ShakeOn, u)) { MolakTextFx.ShakeOn = !MolakTextFx.ShakeOn; if (MolakTextFx.ShakeOn) MolakVfx.Shake(10f); }
+        y += rh + gap;
+        if (Toggle(new Rect(cx, y, cw, rh), "글씨 효과 (흔들림 · 떨림 · 물결)", MolakTextFx.TextOn, u)) MolakTextFx.TextOn = !MolakTextFx.TextOn;
+        y += rh + gap;
         if (MolakTheme.ScreenMode == 0)
         {
             if (Toggle(new Rect(cx, y, cw, rh), "먹색 화면 (밤에 읽기)", MolakTheme.NightRaw, u)) MolakTheme.Night = !MolakTheme.NightRaw;

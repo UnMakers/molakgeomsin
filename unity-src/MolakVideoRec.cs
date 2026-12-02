@@ -8,6 +8,8 @@ public class MolakVideoRec : MonoBehaviour
 {
     public static string Status = "idle";
     public static int Frames;
+    /// <summary>비우면 타이틀의 「처음부터」, 「V2_05」·「V2_05#Grab」이면 그 자리부터.</summary>
+    public static string StartAt = "";
     static MolakVideoRec inst;
     string dir; float fps, total, titleSec; string[] picks; int pickAt;
 
@@ -26,7 +28,8 @@ public class MolakVideoRec : MonoBehaviour
 
     IEnumerator Capture ()
     {
-        float t0 = Time.realtimeSinceStartup, next = t0;
+        float t0 = Time.realtimeSinceStartup, next = t0; int lastSpans = MolakTextFx.SpansAdded;
+        System.IO.File.WriteAllText(System.IO.Path.Combine(dir, "fx.txt"), "");
         var eof = new WaitForEndOfFrame();
         while (Status == "run")
         {
@@ -35,6 +38,7 @@ public class MolakVideoRec : MonoBehaviour
             if (now - t0 > total) { Status = "done"; yield break; }
             if (now < next) continue;
             // 늦어진 만큼 같은 장을 여러 번 적어 실제 시간을 지킨다
+            if (MolakTextFx.SpansAdded != lastSpans) { lastSpans = MolakTextFx.SpansAdded; System.IO.File.AppendAllText(System.IO.Path.Combine(dir, "fx.txt"), Frames + " " + MolakTextFx.LastSpan + "\n"); }
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
             var jpg = tex.EncodeToJPG(88); Destroy(tex);
             while (next <= now) { System.IO.File.WriteAllBytes(System.IO.Path.Combine(dir, "f_" + (Frames++).ToString("00000") + ".jpg"), jpg); next += 1f / fps; }
@@ -49,8 +53,18 @@ public class MolakVideoRec : MonoBehaviour
         MolakBlackout.Auto = true;
         var title = FindAnyObjectByType<MolakTitle>();
         MolakStoryBook.RestoreGlobals(); MolakStats.Set("g_storypick", 0f); MolakStats.Set("g_storyroute", 0f);
-        var wake = typeof(MolakTitle).GetMethod("Wake", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        wake.Invoke(title, new object[] { sp, Engine.GetService<IStateManager>(), Time.realtimeSinceStartup });
+        if (string.IsNullOrEmpty(StartAt))
+        {
+            var wake = typeof(MolakTitle).GetMethod("Wake", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            wake.Invoke(title, new object[] { sp, Engine.GetService<IStateManager>(), Time.realtimeSinceStartup });
+        }
+        else
+        {
+            string at = StartAt; int h = at.IndexOf('#');
+            Engine.GetService<IStateManager>().ResetState(new string[0], () => h < 0
+                ? ScriptTrackExtensions.LoadAndPlay(sp.MainTrack, at)
+                : ScriptTrackExtensions.LoadAndPlayAtLabel(sp.MainTrack, at.Substring(0, h), at.Substring(h + 1)));
+        }
         float idle = Time.realtimeSinceStartup; int lastLine = -1;
         while (Status == "run")
         {
