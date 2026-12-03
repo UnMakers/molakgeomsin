@@ -423,7 +423,7 @@ public class MolakArt : MonoBehaviour
         MarkDirty();
     }
     /// <summary>2026-12-04 언메이커: 휘날리는 머리칼이 그림 끝에서 끊기는 원화 — 창 너비만큼 키워 양옆 끝을 화면 밖으로 보낸다.</summary>
-    static readonly HashSet<string> Bleed = new HashSet<string> { "soa_enter" };
+    static readonly HashSet<string> Bleed = new HashSet<string> { };   // 2026-12-04 soa_enter는 확대하면 느낌이 안 산다(언메이커) — 뺌
     /// <summary>2026-12-04 언메이커: 대사 없이 보여 주는 등장 그림은 말하지 않아도 어둡게 물러나지 않는다(제 빛 그대로).</summary>
     static readonly HashSet<string> NoQuiet = new HashSet<string> { "soa_enter" };
     /// <summary>전신으로 뽑은 그림(소아 등장·공격)은 초상 비율보다 몸이 길어 띠 안에서 작게 보인다(언메이커: 더 확대해야). 정수리는 띠 위에 묶여 있으니 아래가 잘리며 커진다.</summary>
