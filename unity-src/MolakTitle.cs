@@ -405,14 +405,14 @@ public class MolakTitle : MonoBehaviour
         // ---- 메뉴: 물안개 위 오른쪽 아래, 먹 글씨 ----
         GUI.color = new Color(1, 1, 1, Mathf.Clamp01((since - 1.2f) / 1.0f));
         // 패 하나 = 손가락 한 마디(약 9mm)보다 크게. 나가기는 폰의 홈·뒤로 가기에 맡긴다.
-        float bh = 96*u, gap = 20*u, ih = bh + gap, n = 3;   // 2026-11-27 새 이야기: 처음부터·이어하기·환경 설정
+        float bh = 96*u, gap = 20*u, ih = bh + gap, n = 4;   // 2026-11-27 새 이야기: 처음부터·이어하기·환경 설정 · 2026-12-04 장 고르기
         float my0 = Mathf.Min(h * 0.56f, h - 200*u - n * ih);
         float rx = w - 52*u, mw = Mathf.Min(w * 0.52f, 560*u);
         Tex(new Rect(rx - mw * 1.3f, my0 - 80*u, mw * 1.6f, n * ih + 230*u), Dot, new Color(0.97f, 0.96f, 0.93f, dawn ? 0.25f : 0.35f));
         string tag = "마흔아홉 번 천하제일, 마흔아홉 번 혼자 죽었다.";
         GUI.Label(new Rect(rx - mw, my0 - 60*u, mw, 40*u), tag, sTag);
         Box(new Rect(rx - 90*u, my0 - 16*u, 90*u, Mathf.Max(1f, 1f*u)), new Color(0.55f, 0.14f, 0.11f, 0.8f));
-        bool busy = wakeAt > 0f;
+        bool busy = wakeAt > 0f || MolakV2Chapters.Open;   // 장 고르기 창이 떠 있으면 뒤 메뉴는 안 눌린다
         bool canContinue = MolakAutoSave.HasV2Save && (state.QuickLoadAvailable || state.AutoLoadAvailable);   // 2026-12-01 새 이야기 기록이 있을 때만
         if (Item(0, new Rect(rx - mw, my0, mw, bh), "처음부터", !busy, u, t, true) && !busy) { MolakStoryBook.RestoreGlobals(); MolakStats.Set("g_storypick", 0f); MolakStats.Set("g_storyroute", 0f); Wake(sp, state, t); }
         if (Item(1, new Rect(rx - mw, my0 + ih, mw, bh), "이어하기", canContinue && !busy, u, t, false))
@@ -434,7 +434,8 @@ public class MolakTitle : MonoBehaviour
                 Wake(sp, state, t);
             });
         }
-        if (Item(2, new Rect(rx - mw, my0 + 2 * ih, mw, bh), "환경 설정", !busy, u, t, false))
+        if (Item(2, new Rect(rx - mw, my0 + 2 * ih, mw, bh), "장 고르기", !busy, u, t, false) && !busy) MolakV2Chapters.Open = true;   // 2026-12-04 V2 화를 골라 곧장
+        if (Item(3, new Rect(rx - mw, my0 + 3 * ih, mw, bh), "환경 설정", !busy, u, t, false))
         {
             MolakSettings.Open();
         }
@@ -455,10 +456,23 @@ public class MolakTitle : MonoBehaviour
         // ---- 먹이 덮는다 → "눈을 뜬다." ----
         // 0.4.40: 예전엔 타이틀만 따로 먹·글자·▼ 를 그렸다(그래서 본편 먹 연출과 따로 놀았다). 이제 같은 MolakBlackout 을 쓴다.
         GUI.color = Color.white;
+        if (wakeAt <= 0f) MolakV2Chapters.Draw(u, w, h, ch => Jump(sp, state, t, ch));
         if (fadeIn < 1f) Box(new Rect(0, 0, w, h), new Color(MolakGui.InkBlack.r, MolakGui.InkBlack.g, MolakGui.InkBlack.b, 1f - fadeIn));
         GUI.color = g0;
     }
 
+
+    /// <summary>2026-12-04 장 고르기: 먹이 덮이고, 판을 비운 뒤 그 화에 맞는 수치를 깔고 그 화 #Start 로.</summary>
+    void Jump (IScriptPlayer sp, IStateManager state, float t, int ch)
+    {
+        MolakStoryBook.RestoreGlobals();
+        wakeAt = t; MolakSfx.Rewind();
+        MolakBlackout.Play(new[] { ch + "화  " + MolakV2Chapters.Title[ch] }, 1.4f, false, false, () =>
+        {
+            wakeFired = true; grace = 6f;
+            state.ResetState(new string[0], () => { MolakV2Chapters.Apply(ch); return MolakVn.ScriptTrackExtensions.LoadAndPlayAtLabel(sp.MainTrack, MolakV2Chapters.Script(ch), "Start"); });
+        });
+    }
 
     /// <summary>「다시 그 아침으로」: 먹이 덮이고 "눈을 뜬다." — 누르면 새 생이 시작된다(본편 @black 과 같은 연출·같은 입력).</summary>
     void Wake (IScriptPlayer sp, IStateManager state, float t)
