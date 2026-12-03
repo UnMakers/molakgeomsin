@@ -30,7 +30,7 @@
 사부는 바위를 식구 삼아 등을 대고 있었다.
 혼자 남은 사람이 둘이 쓰는 검을 쓰는 법이었다.
 대체 얼마나 오래 혼자였으면.
-@art char:n_yangcheok
+@art char:n_yangcheok_mask
 "하하하. 좋습니다, 좋아요."
 귀면이 박수를 쳤다.
 "술주정뱅이인 줄 알았더니 일류시네. 그런데 숨이 차시지요?"
@@ -59,7 +59,7 @@
 "그 삶의 넌 스물이 넘었어. 지금은 열셋이고."
 백야가 이를 악물었다.
 둘이 사부 앞에 섰다. 등을 맞대고.
-@art char:n_yangcheok
+@art char:n_yangcheok_mask
 귀면이 걸음을 멈추고 우리를 내려다봤다.
 "……이건 또 뭡니까. 애들?"
 @art char:n_seokun_angry
@@ -91,7 +91,7 @@
 @set v2_aff_baek=v2_aff_baek+1
 @goto #I3
 # I3
-@art char:n_yangcheok
+@art char:n_yangcheok_mask
 귀면의 칼이 다시 왔다.
 이번엔 내 어깨 너머였다. 사부를 노렸다.
 @art char:n_seokun_sad

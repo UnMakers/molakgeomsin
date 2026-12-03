@@ -427,15 +427,14 @@ public class MolakArt : MonoBehaviour
     /// 머리(정수리~턱, 832×1216 원화 기준 화소)가 기준 400을 넘는 인물만 그만큼 줄인다. 표정 그림은 같은 사람 값을 쓴다.
     /// 줄인 그림은 아랫변을 창 아래에 붙인다(마철구처럼 떠 보이지 않게). 너무 작아지지 않게 70%에서 멈춘다.</summary>
     static readonly Dictionary<string, float> HeadPx = new Dictionary<string, float> {
-        { "n_jinu", 380f }, { "n_yeoni", 450f }, { "n_seokun", 280f }, 
-        { "n_dan", 490f } };
+        { "n_jinu", 380f } };   // 2026-12-04 연이·사부·단목천은 새 화풍 전신 원화로 바꿔 뺌
     public const float HeadStd = 400f, HeadLoose = 460f;
     /// <summary>2026-11-28 잘린 어깨·상투를 이어 그리느라 판 안에 줄여 앉힌 원화(배율). 화면에서는 이만큼 되돌려 키운다.</summary>
     static readonly Dictionary<string, float> OutScale = new Dictionary<string, float> {
-        { "n_jinu", 0.70f }, { "n_yeoni", 0.70f }, { "n_dan", 0.70f }, { "n_seokun", 0.70f } };
+        { "n_jinu", 0.70f } };
     /// <summary>줄여 앉힐 때 원화 위에 둔 여백(원화 화소). 키운 만큼 정수리가 내려가지 않게 그만큼 위로 올린다.</summary>
     static readonly Dictionary<string, float> OutTop = new Dictionary<string, float> {
-        { "n_jinu", 120f }, { "n_yeoni", 120f }, { "n_dan", 120f }, { "n_seokun", 120f } };
+        { "n_jinu", 120f } };
     public static float HeadLift (string id)
     {
         if (string.IsNullOrEmpty(id)) return 0f;
