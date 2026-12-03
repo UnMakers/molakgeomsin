@@ -429,7 +429,7 @@ public class MolakArt : MonoBehaviour
     /// <summary>전신으로 뽑은 그림(소아 등장·공격)은 초상 비율보다 몸이 길어 띠 안에서 작게 보인다(언메이커: 더 확대해야). 정수리는 띠 위에 묶여 있으니 아래가 잘리며 커진다.</summary>
     static float CharZoom (string id)
     {
-        switch (id) { case "soa_attack": return 1.55f; }
+        switch (id) { case "soa_attack": return 1.55f; case "soa_enter": return 0.92f; }   // soa_enter: 2026-12-04 가로로 넓은 판(1344) — 머리칼 끝까지 창 안에
         return 1f;
     }
     /// <summary>2026-11-28 확대 기준(언메이커: 진우·연이·사부 크기가 일반, 백야 같은 건 특수 컷신): 원화마다 얼굴이 차지하는 크기가 달라
