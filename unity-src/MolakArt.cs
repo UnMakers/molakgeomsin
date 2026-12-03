@@ -422,6 +422,8 @@ public class MolakArt : MonoBehaviour
         if (s != null && partCur != null) SetPart(null, "");
         MarkDirty();
     }
+    /// <summary>2026-12-04 언메이커: 대사 없이 보여 주는 등장 그림은 말하지 않아도 어둡게 물러나지 않는다(제 빛 그대로).</summary>
+    static readonly HashSet<string> NoQuiet = new HashSet<string> { "soa_enter" };
     /// <summary>전신으로 뽑은 그림(소아 등장·공격)은 초상 비율보다 몸이 길어 띠 안에서 작게 보인다(언메이커: 더 확대해야). 정수리는 띠 위에 묶여 있으니 아래가 잘리며 커진다.</summary>
     static float CharZoom (string id)
     {
@@ -782,7 +784,7 @@ public class MolakArt : MonoBehaviour
         if (sunk) gDim *= 0.85f;
         charR.color = cine || thr ? new Color(0.9f * gDim, 0.9f * gDim, 0.9f * gDim, cA*colT) : new Color(gDim, gDim, gDim, cA*colT);
         // 0.4.82 말하지 않는 동안 인물은 흐리고 어둡게 물러나 있다가, 입을 열면 0.25초에 또렷해진다
-        quietK = Mathf.MoveTowards(quietK, (cine || thr) && !MolakScroll.CharSpeaking ? 1f : 0f, Mathf.Min(Time.unscaledDeltaTime, 0.05f) / 0.25f);   // 0.4.85 1: 밝기 약 45%(인물 0.9 × 셰이더 0.5), 빛 절반 뺌
+        quietK = Mathf.MoveTowards(quietK, (cine || thr) && !MolakScroll.CharSpeaking && !NoQuiet.Contains(showCharId ?? "") ? 1f : 0f, Mathf.Min(Time.unscaledDeltaTime, 0.05f) / 0.25f);   // 0.4.85 1: 밝기 약 45%(인물 0.9 × 셰이더 0.5), 빛 절반 뺌
         if (matCine != null && matCine != matScene) matCine.SetFloat("_Quiet", quietK);
 
         // 배치: 카메라 뷰 기준 캔버스(900×1600) 좌표 → 월드
