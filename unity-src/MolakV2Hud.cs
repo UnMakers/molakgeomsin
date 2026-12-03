@@ -193,22 +193,15 @@ public class MolakV2Hud : MonoBehaviour
             MolakGui.Ink(sChip, new Color(0.93f, 0.62f, 0.55f, 1f)); GUI.Label(r1, a1, sChip); MolakGui.Ink(sChip, Gold);
         }
 
-        // 아랫줄: 몸(피통) · 기억(식) · 동전
+        // 아랫줄: 기력 · 검의(식) · 은자
         float cx = x, ry = l2 - rowH * 0.5f, gap = 46 * u;
         bool low = hp / hpm <= 0.34f;
         string form = Form(gae);
-        // 몸
+        // 기력
         cx += Item(cx, ry, rowH, "기력", cHp, "<color=" + Hex(low ? Blood : Paper) + ">" + N(hp) + "</color><size=" + Mathf.RoundToInt(22 * u) + "><color=" + Hex(Dim) + ">/" + N(hpm) + "</color></size>", out float hpX0, out float hpX1);
-        {
-            float bw = Mathf.Max(hpX1 - hpX0, 120 * u), by = l2 + rowH * 0.5f - 6 * u, bh = 12 * u;
-            var g = GUI.color; GUI.color = new Color(Paper.r, Paper.g, Paper.b, 0.10f); GUI.DrawTexture(new Rect(hpX0, by, bw, bh), MolakHud.HpGlow);
-            float pul = low ? 0.65f + 0.35f * Mathf.Sin(Time.time * 4f) : 1f;
-            GUI.color = low ? new Color(1f, 0.55f, 0.5f, pul) : Color.white;
-            float r = Mathf.Clamp01(hp / hpm); if (r > 0f) GUI.DrawTexture(new Rect(hpX0, by, bw * r, bh), MolakHud.HpGlow);
-            GUI.color = g;
-        }
+        // 피통 줄은 뺐다(2026-12-04 언메이커) — 숫자만, 낮으면 숫자가 붉어진다
         cx += gap;
-        // 기억
+        // 검의
         bool oldSw = MolakStats.Get("v2_oldsword") > 0.5f;
         string memN = "<color=" + Hex(cMem) + "><b>" + (oldSw ? N(MolakStats.Get("v2_gsul")) : gae.ToString("0")) + "</b></color>";
         cx += Item(cx, ry, rowH, oldSw ? "검술" : "검의", cMem, memN, out float m0, out float m1);
