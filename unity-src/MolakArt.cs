@@ -422,6 +422,8 @@ public class MolakArt : MonoBehaviour
         if (s != null && partCur != null) SetPart(null, "");
         MarkDirty();
     }
+    /// <summary>2026-12-04 언메이커: 휘날리는 머리칼이 그림 끝에서 끊기는 원화 — 창 너비만큼 키워 양옆 끝을 화면 밖으로 보낸다.</summary>
+    static readonly HashSet<string> Bleed = new HashSet<string> { "soa_enter" };
     /// <summary>2026-12-04 언메이커: 대사 없이 보여 주는 등장 그림은 말하지 않아도 어둡게 물러나지 않는다(제 빛 그대로).</summary>
     static readonly HashSet<string> NoQuiet = new HashSet<string> { "soa_enter" };
     /// <summary>전신으로 뽑은 그림(소아 등장·공격)은 초상 비율보다 몸이 길어 띠 안에서 작게 보인다(언메이커: 더 확대해야). 정수리는 띠 위에 묶여 있으니 아래가 잘리며 커진다.</summary>
@@ -894,6 +896,7 @@ public class MolakArt : MonoBehaviour
             if (thr) k = Mathf.Max(k, (bandH - 28f * unit + 30f * unit) / sh);
             float hz = HeadZoom(showCharId);
             k *= hz;   // 얼굴이 큰 원화는 기준 크기로 줄인다(하한 뒤에 곱해 실제로 작아지게)
+            if (thr && Bleed.Contains(showCharId ?? "")) k = Mathf.Max(k, bandW * 1.04f / sw);   // 2026-12-04 끝이 잘린 원화는 창 너비를 꽉 채워 머리칼·옷자락이 그림 끝이 아니라 화면 밖으로 나가게
             // 몸짓
             gestT += Time.unscaledDeltaTime;
             float gx = 0f, gy = 0f, gk = 1f;
