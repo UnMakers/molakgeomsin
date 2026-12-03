@@ -4,7 +4,7 @@
 @art scene:v2_snow
 @art char:n_baekya
 @chapter text:"첫눈" sub:"13화" desc:"그 겨울이 왔다"
-@art scene:v2_snow
+@art scene:v2cg_firstsnow
 @bgm mood:homev2
 @vfx kind:petals
 눈이 사흘째 안 그쳤다.

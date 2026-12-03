@@ -158,6 +158,8 @@
 "뭐가요."
 대답할 숨이 없었다.
 @art char:none
+@art scene:v2cg_snowblood
+흰 눈 위로 붉은 게 번졌다. 내 것이었다.
 @black text:"캄캄해졌다." hold:1.8 red:true
 @page
 @art scene:v2_night
