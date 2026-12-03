@@ -121,6 +121,11 @@ public class MolakArt : MonoBehaviour
         { "regress", 0.45f }, { "soa", 0.55f }, { "revenge", 0.55f }, { "cheongmyo", 0.62f }, { "oldman", 0.62f }, { "net", 0.55f },
         { "sparrow", 0.62f }, { "finale", 0.62f }, { "amhyang", 0.58f }, { "shrine", 0.55f }, { "inn", 0.58f }, { "jang", 0.62f }
     };
+    // 컷신(v2cg_)이 좁은 화면에서 잘릴 때 가운데 둘 자리(그림 너비·높이 비율, 위가 0)
+    static readonly Dictionary<string, Vector2> SceneFocus = new Dictionary<string, Vector2>
+    {
+        { "v2cg_stab", new Vector2(0.28f, 0.30f) },
+    };
     // 화면이 그림보다 훨씬 넓을 때(가로 PC) 양옆을 메울 종이빛(그림 왼쪽·오른쪽 끝의 빛)
     static readonly Dictionary<string, Color32[]> KeyEdge = new Dictionary<string, Color32[]>
     {
@@ -853,10 +858,19 @@ public class MolakArt : MonoBehaviour
             float k = Mathf.Max(sceneW/sw, bandH/sh);
             // 그림이 멈춰 있지 않도록: 아주 느리게 다가갔다 물러나며 옆으로 흐른다(한 바퀴 약 1분 반). 띠 밖으로는 넘치지 않는다.
             float t = Time.time;
-            float zoom = 1.06f + 0.03f * Mathf.Sin(t * 0.07f);
+            // 컷신(v2cg_)은 원래 가까이 잡은 그림이라 더 당기지 않는다 — 거의 제 크기로, 얼굴 쪽(SceneFocus)을 가운데 두고 아주 조금만 흐른다(2026-12-04 언메이커: 소아 얼굴이 잘림)
+            bool cg = (showSceneId ?? "").StartsWith("v2cg");
+            float zoom = cg ? 1.01f + 0.01f * Mathf.Sin(t * 0.07f) : 1.06f + 0.03f * Mathf.Sin(t * 0.07f);
             k *= zoom;
             float spareX = Mathf.Max(0f, sw * k - sceneW) * 0.5f, spareY = Mathf.Max(0f, sh * k - bandH) * 0.5f;
             float px = Mathf.Sin(t * 0.043f + 1.3f) * spareX * 0.8f, py = Mathf.Cos(t * 0.031f) * spareY * 0.6f;
+            Vector2 sf;
+            if (cg && SceneFocus.TryGetValue(showSceneId, out sf))
+            {
+                px = Mathf.Clamp((0.5f - sf.x) * sw * k + Mathf.Sin(t * 0.043f + 1.3f) * spareX * 0.12f, -spareX, spareX);
+                py = Mathf.Clamp((sf.y - 0.5f) * sh * k + Mathf.Cos(t * 0.031f) * spareY * 0.12f, -spareY, spareY);
+            }
+            else if (cg) { px *= 0.4f; py *= 0.4f; }
             sceneR.transform.localScale = new Vector3(k, k, 1f);
             sceneR.transform.position = new Vector3(sceneCx + px + (charR.sprite == null ? jit : 0f), bandCy + py, z + 0.1f);
         }
