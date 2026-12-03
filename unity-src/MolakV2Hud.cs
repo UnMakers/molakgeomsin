@@ -6,12 +6,16 @@ using UnityEngine;
 /// 새 이야기(V2) 수치 줄. 대본이 v2_on=1 로 켜면 극장판 위 띠에 몸·기억·동전, 오른쪽에 흑호방 빚과 그믐까지 남은 날을 띄운다.
 /// 규칙 하나: 회귀자는 기억만 가지고 돌아온다 — 죽으면 몸·돈·정은 처음으로, 기억(v2_gae)만 남는다. 식구 정은 대본 안 갈래에만 쓴다.
 /// 값이 바뀌면 그림 창 왼쪽 위에 「깨침 +5」 같은 쪽지가 떠올랐다 사라진다.
+/// 0화(검신 시절)는 몸 99,999 · 동전 9,999,999 같은 뻥튀기 값으로 켜 두고, 동굴로 돌아오는 순간 열다섯 살 값으로 떨어뜨린다 — 약해진 게 눈에 보이게(2026-12-04 언메이커).
 /// 변수: v2_hp v2_hpmax v2_gae(기억) v2_coin(닢) v2_debt(냥) v2_dday(그믐까지, -1이면 숨김). 정(v2_aff_*)·혈기(v2_hyeol)는 화면에 띄우지 않는다.
 /// </summary>
 public class MolakV2Hud : MonoBehaviour
 {
     static MolakV2Hud inst;
-    static readonly string[] ChTitle = { "떡", "이백 동", "청운검법", "그믐까지 이레", "돼지 이빨", "이자", "쉰 번째", "두 번째 동굴", "같이 쓰는 검", "그믐", "콩 세 알" };
+    static readonly string[] ChTitle = { "떡", "이백 동", "청운검법", "그믐까지 이레", "돼지 이빨", "이자", "쉰 번째", "두 번째 동굴", "같이 쓰는 검", "그믐", "콩 세 알",
+        "백야", "막내의 막내", "첫눈", "귀면방", "하후연", "쉰한 번째", "세 번째 동굴", "같이 지키는 겨울", "설삼", "귀원" };
+    /// <summary>검신 시절의 뻥튀기 수치(99,999 · 9,999,999)도 읽히게 천 단위 쉼표.</summary>
+    static string N (float v) { return Mathf.Abs(v) >= 10000f ? v.ToString("#,0") : v.ToString("0"); }
     public static bool On { get { return Engine.Initialized && MolakStats.Get("v2_on") >= 1f; } }
 
     /// <summary>깨침이 이 값에 닿으면 그 식을 깨친다.</summary>
@@ -56,7 +60,7 @@ public class MolakV2Hud : MonoBehaviour
             float hm = Mathf.Max(1f, MolakStats.Get("v2_hpmax")), h = MolakStats.Get("v2_hp");
             if (h < 0f || h > hm) MolakStats.Set("v2_hp", Mathf.Clamp(h, 0f, hm));
             foreach (var k in new[] { "v2_coin", "v2_debt" }) if (MolakStats.Get(k) < 0f) MolakStats.Set(k, 0f);
-            foreach (var k in new[] { "v2_aff_jinu", "v2_aff_gwak", "v2_aff_yeoni", "v2_aff_seok", "v2_aff_sul" }) { float a = MolakStats.Get(k); if (a < 0f || a > 5f) MolakStats.Set(k, Mathf.Clamp(a, 0f, 5f)); }
+            foreach (var k in new[] { "v2_aff_jinu", "v2_aff_gwak", "v2_aff_yeoni", "v2_aff_seok", "v2_aff_sul", "v2_aff_baek" }) { float a = MolakStats.Get(k); if (a < 0f || a > 5f) MolakStats.Set(k, Mathf.Clamp(a, 0f, 5f)); }
         }
         for (int i = 0; i < watch.Length; i++)
         {
@@ -76,11 +80,11 @@ public class MolakV2Hud : MonoBehaviour
     void Popup (int i, float o, float v)
     {
         string k = watch[i];
-        if (k == "v2_hpmax" && Mathf.Approximately(MolakStats.Get("v2_hp"), v) && v > o) { Add("몸이 한 칸 두터워졌다", Jade); return; }
+        if (k == "v2_hpmax" && Mathf.Approximately(MolakStats.Get("v2_hp"), v) && v > o && v - o <= 5f) { Add("몸이 한 칸 두터워졌다", Jade); return; }
         float d = v - o;
         string sign = d > 0 ? "+" : "−";
         Color c = k == "v2_hp" ? (d < 0 ? Blood : Jade) : k == "v2_gae" ? Gold : k == "v2_debt" ? (d > 0 ? Blood : Jade) : Paper;
-        Add(watchName[i] + " " + sign + Mathf.Abs(d).ToString("0"), c);
+        Add(watchName[i] + " " + sign + N(Mathf.Abs(d)), c);
         if (k == "v2_gae")
             for (int f = 0; f < FormAt.Length; f++)
                 if (o < FormAt[f] && v >= FormAt[f]) Add("청운검법 「" + FormName[f] + "」을 몸이 기억한다", Gold);
@@ -165,7 +169,7 @@ public class MolakV2Hud : MonoBehaviour
         if (!string.IsNullOrEmpty(pin)) GUI.Label(new Rect(x, l1 - rowH * 0.5f, W * 0.55f, rowH), pin, sPin);
         if (debt > 0f)
         {
-            string a1 = "흑호방 빚 " + debt.ToString("0") + "냥";
+            string a1 = "흑호방 빚 " + N(debt) + "냥";
             string a2 = dday > 0f ? "그믐 D-" + dday.ToString("0") : Mathf.Approximately(dday, 0f) ? "오늘 그믐" : "";
             float rx = X0 + W - 40 * u;
             if (a2.Length > 0)
@@ -187,7 +191,7 @@ public class MolakV2Hud : MonoBehaviour
         bool low = hp / hpm <= 0.34f;
         string form = Form(gae);
         // 몸
-        cx += Item(cx, ry, rowH, "몸", cHp, "<color=" + Hex(low ? Blood : Paper) + ">" + hp.ToString("0") + "</color><size=" + Mathf.RoundToInt(22 * u) + "><color=" + Hex(Dim) + ">/" + hpm.ToString("0") + "</color></size>", out float hpX0, out float hpX1);
+        cx += Item(cx, ry, rowH, "몸", cHp, "<color=" + Hex(low ? Blood : Paper) + ">" + N(hp) + "</color><size=" + Mathf.RoundToInt(22 * u) + "><color=" + Hex(Dim) + ">/" + N(hpm) + "</color></size>", out float hpX0, out float hpX1);
         {
             float bw = Mathf.Max(hpX1 - hpX0, 120 * u), by = l2 + rowH * 0.5f - 6 * u, bh = 12 * u;
             var g = GUI.color; GUI.color = new Color(Paper.r, Paper.g, Paper.b, 0.10f); GUI.DrawTexture(new Rect(hpX0, by, bw, bh), MolakHud.HpGlow);
@@ -208,7 +212,7 @@ public class MolakV2Hud : MonoBehaviour
         }
         cx += gap;
         // 동전
-        Item(cx, ry, rowH, "동전", cCoin, "<color=" + Hex(Paper) + ">" + coin.ToString("0") + "</color><size=" + Mathf.RoundToInt(22 * u) + "><color=" + Hex(Dim) + "> 닢</color></size>", out float c0, out float c1);
+        Item(cx, ry, rowH, "동전", cCoin, "<color=" + Hex(Paper) + ">" + N(coin) + "</color><size=" + Mathf.RoundToInt(22 * u) + "><color=" + Hex(Dim) + "> 닢</color></size>", out float c0, out float c1);
 
         // 쪽지: 그림 창 왼쪽 위에서 떠올라 흐려진다
         float py = bandB + 24 * u;

@@ -1,7 +1,13 @@
 ; ===== 몰락검신 새 이야기 — 0화. 떡 =====
 # Start
 @set v2_ch=0
-@set v2_on=0
+@set v2_on=1
+@set v2_hpmax=99999
+@set v2_hp=99999
+@set v2_coin=9999999
+@set v2_gae=0
+@set v2_debt=0
+@set v2_dday=-1
 @set v2_grab=0
 @set v2_aff_jinu=0
 @set v2_aff_yeoni=0
@@ -18,6 +24,7 @@
 떡 얘기를 먼저 하자면 이렇다.
 천하제일검, 검신, 살아 있는 전설이 인절미를 먹다가 목에 걸렸다.
 @vfx kind:beat
+@set v2_hp=1
 ……컥.
 숨이 안 쉬어졌다. 목을 움켜쥐었다. 주먹으로 가슴을 두드렸다. 얼굴로 피가 몰렸다.
 안 내려간다. 안 올라온다. 콩고물만 입 안에서 서걱거렸다.
@@ -31,8 +38,12 @@
 그렇게 죽으면서 알았다.
 독에 죽을 때도, 칼에 죽을 때도, 늙어 죽을 때도 늘 그랬다는 걸.
 마흔여덟 번 천하제일이 됐고, 마흔여덟 번 혼자 죽었다.
+@set v2_hp=0
 @black text:"그리고 이번 생." hold:1.4
 @page
+@set v2_hpmax=99999
+@set v2_hp=99999
+@set v2_coin=9999999
 @art scene:v2_hall
 @bgm mood:tensionv2
 @vfx kind:clash
@@ -56,6 +67,7 @@
 @art scene:v2cg_stab
 @art char:none
 @vfx kind:hit
+@set v2_hp=0
 쌍검이 가슴으로 들어왔다.
 "…왜 막지 않지."
 소녀의 목소리가 떨렸다. 분노인지 뭔지 모를 것으로.
@@ -69,6 +81,9 @@
 @art char:none
 @bgm mood:rainv2
 @vfx kind:rain
+@set v2_hpmax=10
+@set v2_hp=10
+@set v2_coin=0
 비 냄새가 났다.
 또 이 동굴이냐.
 @art scene:v2cg_oldman
@@ -112,15 +127,22 @@
 그다음은 늘 같았다.
 @black text:"사형이 쓰러졌다.|일곱 해 뒤, 천하제일검이 되었다." hold:2.0 red:true
 @page
+@set v2_hpmax=99999
+@set v2_hp=99999
+@set v2_coin=9999999
 @art scene:v2cg_alone
 @art char:none
 넓은 전각에 기둥이 마흔 개.
+@set v2_hp=0
 그리고 또 혼자 죽었다.
 @vfx kind:rewind
 @page
 @art scene:v2_cave
 @art scene:v2cg_oldman
 @art char:none
+@set v2_hpmax=10
+@set v2_hp=10
+@set v2_coin=0
 "받아라……."
 ……또 이 동굴이냐.
 @print "쉰 번을 해도 똑같다. 이 길은 끝이 혼자다." if:v2_grab<2

@@ -79,6 +79,7 @@
 ……또 혼자 받았다. 이 버릇, 마흔아홉 번을 죽어도 안 고쳐진다.
 @art char:n_baekya_angry
 백야가 굴렀다가 일어나며 나를 노려봤다. 왜 밀었냐는 눈이었다.
+@set v2_hyeol=v2_hyeol+1
 @goto #I3
 # I1
 「받아넘김」. 목검으로 받았다.
@@ -87,6 +88,7 @@
 @set v2_hp=v2_hp-2
 "왼쪽!"
 백야가 장작으로 막았다. 장작이 날아가고 백야가 눈밭에 굴렀다.
+@set v2_aff_baek=v2_aff_baek+1
 @goto #I3
 # I3
 @art char:n_yangcheok

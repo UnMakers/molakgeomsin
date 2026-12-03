@@ -43,9 +43,12 @@
 백야가 굳었다. 칼 대신 손이 머리에 닿은 건 처음 겪는 일인 얼굴이었다.
 "……뭡니까, 이건."
 "이것도 배우는 거야. 같이."
+@set v2_aff_baek=v2_aff_baek+2
 @goto #M3
 # M1
 "그럼 지금부터 배우자. 같이."
+@set v2_aff_baek=v2_aff_baek+1
+@set v2_gae=v2_gae+1
 @goto #M3
 # M3
 @art char:n_baekya
@@ -309,6 +312,7 @@
 ……또 그 버릇. 혼자 받고 혼자 버티기.
 지난 삶 눈밭이 떠올랐다. 이번엔 그렇게 안 간다.
 "백야!"
+@set v2_hyeol=v2_hyeol+1
 @goto #O1
 # O1
 받아서 흘렸다. 이번엔 목검이 안 부러졌다. 사부 등에서 흘러온 기운이 내 팔에 있었다.
@@ -328,6 +332,7 @@
 @vfx kind:clash
 사부의 검이 웃는 탈을 갈랐다. 탈이 두 쪽으로 떨어졌다.
 그 밑의 얼굴은 웃고 있지 않았다.
+@set v2_gae=55 if:v2_gae<55
 @set v2_gae=v2_gae+5
 @set v2_hpmax=v2_hpmax+2
 @page
@@ -394,6 +399,7 @@
 백야는 그 손을 한참 보다가, 잡지 않았다. 대신 장작 끝으로 손등을 톡 건드렸다.
 그게 이 애 나름의 악수라는 걸, 나만 안다.
 @set v2_gae=v2_gae+1
+@set v2_aff_baek=v2_aff_baek+1
 @goto #SC9
 # SC2
 "내일 둘이 같이 장작 패요. 누가 빠른지 보게."

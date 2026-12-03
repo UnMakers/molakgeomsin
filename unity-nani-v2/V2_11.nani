@@ -2,6 +2,7 @@
 # Start
 @set v2_ch=11
 @set v2_on=1
+@set v2_aff_baek=0
 @art scene:v2_gate
 @art char:n_baekya_sad
 @chapter text:"백야" sub:"11화" desc:"가르친 대로 배운 아이"
@@ -31,11 +32,13 @@
 @stop
 # A1
 "……다 기억하는 거냐."
+@set v2_gae=v2_gae+1
 @goto #A3
 # A2
 "발부터 녹여. 얘기는 그다음."
 "얘기가 먼저입니다."
 백야는 꿈쩍도 안 했다. 고집도 내 판박이다.
+@set v2_aff_baek=v2_aff_baek+1
 @goto #A3
 # A3
 @art char:n_baekya
@@ -98,6 +101,7 @@
 @set v2_hp=v2_hp-1
 아, 맞다. 지금 내 손등은 열다섯 살짜리 순두부다.
 두 번째가 왔다. 이번엔 얌전히 발을 뺐다.
+@set v2_hyeol=v2_hyeol+1
 @goto #B1
 # B1
 반 보 물러섰다. 몸이 비스듬히 돌고, 장작 끝이 목 앞 한 치를 스쳤다.
@@ -163,13 +167,16 @@
 @choice "기억한다고 말한다 — \"기억해. 잘 벴더라.\"" goto:#C1
 @choice "대답 대신 이불을 덮어 준다" goto:#C2
 @stop
+@set v2_gae=v2_gae+1
 # C1
 "기억해. 잘 벴더라."
 백야의 눈이 흔들렸다. 칭찬을 들은 얼굴이 저런 건가. 마흔아홉 번 만에 해 준 칭찬이 하필 그거다.
+@set v2_aff_baek=v2_aff_baek+1
 @goto #C3
 # C2
 나는 대답 대신 걷어찬 이불을 끌어다 덮어 줬다.
 백야가 이불 끝을 내려다봤다. 이게 뭐 하는 짓인지 모르겠다는 얼굴로.
+@set v2_aff_baek=v2_aff_baek+2
 @goto #C3
 # C3
 "저도 기억합니다."

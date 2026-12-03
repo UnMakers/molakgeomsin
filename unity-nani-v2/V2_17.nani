@@ -10,6 +10,8 @@
 @set v2_aff_gwak=0
 @set v2_aff_yeoni=0
 @set v2_aff_seok=0
+@set v2_aff_baek=0
+@set v2_aff_sul=0
 @art scene:v2_cave
 @art char:none
 @chapter text:"세 번째 동굴" sub:"17화" desc:"걸어서는 못 가는 고향"
@@ -28,9 +30,11 @@
 "헛것에 그리 자세한 밥상이 나오더냐. 밥 위에 붙은 그 누런 딱지는 뭐냐. 글자가 이 땅 글자가 아니던데."
 유통기한 딱지까지 봤냐. 영감 눈썰미가 쓸데없이 좋다.
 "……그래. 딴 데서 왔다."
+@set v2_hyeol=v2_hyeol+1
 @goto #K3
 # K2
 "……그래. 딴 데서 왔다."
+@set v2_gae=v2_gae+1
 @goto #K3
 # K3
 말해 버리니 별것도 아니었다. 마흔아홉 번을 혼자 삼킨 얘기가 한 줄이었다.
@@ -129,6 +133,7 @@
 "……아닙니다."
 "싱거운 놈."
 아직은 못 한다. 이 등에서 떨어질까 봐. 스물아홉에 아흔둘을 더한 놈이 그게 무섭다.
+@set v2_hyeol=v2_hyeol+1
 @goto #L3
 # L2
 "대사형은 어떤 사람이었어요?"
