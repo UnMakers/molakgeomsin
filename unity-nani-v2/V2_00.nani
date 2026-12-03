@@ -6,6 +6,8 @@
 @set v2_hp=99999
 @set v2_coin=9999999
 @set v2_gae=0
+@set v2_oldsword=1
+@set v2_gsul=99999
 @set v2_debt=0
 @set v2_dday=-1
 @set v2_grab=0
@@ -154,6 +156,7 @@
 "천아! 단목천!"
 @goto #CaveChoice
 # NoGrab
+@set v2_oldsword=0
 단목천은 그 손을 제 무릎에 꾹 눌렀다.
 안 쥐면 어떻게 되는지는 모른다.
 검신이 못 되고 죽으면 돌아올 수 있는지도.

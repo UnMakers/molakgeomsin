@@ -52,6 +52,7 @@ public static class MolakV2Chapters
         MolakStats.Set("v2_grab", 0f);
         if (ch >= 9) MolakStats.Set("v2_tellall", 1f);
         if (ch >= 16) MolakStats.Set("v2_sulsorry", 0f);
+        MolakStats.Set("v2_oldsword", 0f);
         MolakStats.Set("g_storypick", 1f);
     }
 

@@ -7,7 +7,7 @@ using UnityEngine;
 /// 규칙 하나: 회귀자는 기억만 가지고 돌아온다 — 죽으면 몸·돈·정은 처음으로, 기억(v2_gae)만 남는다. 식구 정은 대본 안 갈래에만 쓴다.
 /// 값이 바뀌면 그림 창 왼쪽 위에 「깨침 +5」 같은 쪽지가 떠올랐다 사라진다.
 /// 0화(검신 시절)는 기력 99,999 · 은자 9,999,999 같은 뻥튀기 값으로 켜 두고, 동굴로 돌아오는 순간 열다섯 살 값으로 떨어뜨린다 — 약해진 게 눈에 보이게(2026-12-04 언메이커).
-/// 변수: v2_hp v2_hpmax v2_gae(기억) v2_coin(닢) v2_debt(냥) v2_dday(그믐까지, -1이면 숨김). 정(v2_aff_*)·혈기(v2_hyeol)는 화면에 띄우지 않는다.
+/// 변수: v2_hp v2_hpmax v2_gae(검의; 0화 검신 시절엔 v2_oldsword=1이면 「검술」 v2_gsul을 대신 띄운다) v2_coin(닢) v2_debt(냥) v2_dday(그믐까지, -1이면 숨김). 정(v2_aff_*)·혈기(v2_hyeol)는 화면에 띄우지 않는다.
 /// </summary>
 public class MolakV2Hud : MonoBehaviour
 {
@@ -32,6 +32,7 @@ public class MolakV2Hud : MonoBehaviour
     static readonly string[] watchName = { "기력", "기력 한도", "검의", "은자", "빚" };
     readonly Dictionary<string, float> last = new Dictionary<string, float>();
     bool primed;
+    float lastOld;
     struct Pop { public string text; public Color col; public float t; }
     readonly List<Pop> pops = new List<Pop>();
 
@@ -69,6 +70,11 @@ public class MolakV2Hud : MonoBehaviour
             if (primed && last.TryGetValue(watch[i], out o) && !Mathf.Approximately(o, v)) Popup(i, o, v);
             last[watch[i]] = v;
         }
+        {   // 0화 검신 시절엔 「검술」, 혈검을 안 쥐는 순간 「검의」로 바뀐다(2026-12-04 언메이커)
+            float ol = MolakStats.Get("v2_oldsword");
+            if (primed && lastOld > 0.5f && ol < 0.5f) Add("검술 → 검의", Gold);
+            lastOld = ol;
+        }
         primed = true;
         for (int i = pops.Count - 1; i >= 0; i--)
         {
@@ -80,6 +86,7 @@ public class MolakV2Hud : MonoBehaviour
     void Popup (int i, float o, float v)
     {
         string k = watch[i];
+        if (k == "v2_gae" && MolakStats.Get("v2_oldsword") > 0.5f) return;
         if (k == "v2_hpmax" && Mathf.Approximately(MolakStats.Get("v2_hp"), v) && v > o && v - o <= 5f) { Add("기력이 한 칸 두터워졌다", Jade); return; }
         float d = v - o;
         string sign = d > 0 ? "+" : "−";
@@ -202,9 +209,10 @@ public class MolakV2Hud : MonoBehaviour
         }
         cx += gap;
         // 기억
-        string memN = "<color=" + Hex(cMem) + "><b>" + gae.ToString("0") + "</b></color>";
-        cx += Item(cx, ry, rowH, "검의", cMem, memN, out float m0, out float m1);
-        if (form.Length > 0)
+        bool oldSw = MolakStats.Get("v2_oldsword") > 0.5f;
+        string memN = "<color=" + Hex(cMem) + "><b>" + (oldSw ? N(MolakStats.Get("v2_gsul")) : gae.ToString("0")) + "</b></color>";
+        cx += Item(cx, ry, rowH, oldSw ? "검술" : "검의", cMem, memN, out float m0, out float m1);
+        if (form.Length > 0 && !oldSw)
         {
             string ft = "「" + form + "」"; float fw = sChip.CalcSize(new GUIContent(ft)).x + 14 * u; var fr = new Rect(cx + 8 * u, ry + 6 * u, fw, rowH - 12 * u);
             Frame(fr, new Color(cMem.r, cMem.g, cMem.b, 0.55f), Mathf.Max(1f, 1f * u));
