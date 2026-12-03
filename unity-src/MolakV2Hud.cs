@@ -32,7 +32,7 @@ public class MolakV2Hud : MonoBehaviour
     static readonly string[] watchName = { "기력", "기력 한도", "검의", "은자", "빚" };
     readonly Dictionary<string, float> last = new Dictionary<string, float>();
     bool primed;
-    float lastOld;
+    float lastOld, flipAt = -1f, flipFrom = 99999f;
     struct Pop { public string text; public Color col; public float t; }
     readonly List<Pop> pops = new List<Pop>();
 
@@ -72,7 +72,8 @@ public class MolakV2Hud : MonoBehaviour
         }
         {   // 0화 검신 시절엔 「검술」, 혈검을 안 쥐는 순간 「검의」로 바뀐다(2026-12-04 언메이커)
             float ol = MolakStats.Get("v2_oldsword");
-            if (primed && lastOld > 0.5f && ol < 0.5f) Add("검술 → 검의", Gold);
+            if (primed && lastOld > 0.5f && ol < 0.5f) flipAt = Time.unscaledTime;   // 글 없이 칸만 바뀐다
+            if (ol > 0.5f) flipFrom = MolakStats.Get("v2_gsul");
             lastOld = ol;
         }
         primed = true;
@@ -131,6 +132,7 @@ public class MolakV2Hud : MonoBehaviour
     }
 
     static string Hex (Color c) { return "#" + ColorUtility.ToHtmlStringRGB(c); }
+    static string HexA (Color c, float a) { c.a = Mathf.Clamp01(a); return "#" + ColorUtility.ToHtmlStringRGBA(c); }
     static Texture2D grad;
     /// <summary>위 띠 바탕: 위는 옻칠 먹색, 아래로 갈수록 아주 옅게 붉은 기운이 도는 세로 그라데이션.</summary>
     static Texture2D Grad
@@ -203,9 +205,34 @@ public class MolakV2Hud : MonoBehaviour
         cx += gap;
         // 검의
         bool oldSw = MolakStats.Get("v2_oldsword") > 0.5f;
-        string memN = "<color=" + Hex(cMem) + "><b>" + (oldSw ? N(MolakStats.Get("v2_gsul")) : gae.ToString("0")) + "</b></color>";
-        cx += Item(cx, ry, rowH, oldSw ? "검술" : "검의", cMem, memN, out float m0, out float m1);
-        if (form.Length > 0 && !oldSw)
+        // 검술 → 검의: 숫자가 빠르게 녹아 빛이 바래고, 금빛 붓 한 획이 칸을 긋고 지나가면 「검의 0」이 천천히 떠오른다(약 1.8초, 글 설명 없음)
+        float fT = flipAt < 0f ? 99f : Time.unscaledTime - flipAt;
+        bool flipping = !oldSw && fT < 1.8f;
+        if (!flipping && fT >= 1.8f) flipAt = -1f;
+        string memLab = oldSw ? "검술" : "검의"; Color labC = cMem; string memN;
+        if (flipping && fT < 0.75f)
+        {
+            float e = 1f - Mathf.Pow(1f - fT / 0.75f, 3f), a = Mathf.Lerp(1f, 0.28f, e);
+            memLab = "검술"; labC = new Color(cMem.r, cMem.g, cMem.b, a);
+            memN = "<color=" + HexA(Color.Lerp(cMem, Dim, e), a) + "><b>" + N(Mathf.Lerp(flipFrom, 0f, e)) + "</b></color>";
+        }
+        else if (flipping)
+        {
+            float b = Mathf.SmoothStep(0f, 1f, (fT - 0.75f) / 1.05f);
+            labC = new Color(cMem.r, cMem.g, cMem.b, b);
+            memN = "<color=" + HexA(Color.Lerp(Gold, cMem, b), b) + "><b>" + gae.ToString("0") + "</b></color>";
+        }
+        else memN = "<color=" + Hex(cMem) + "><b>" + (oldSw ? N(MolakStats.Get("v2_gsul")) : gae.ToString("0")) + "</b></color>";
+        cx += Item(cx, ry, rowH, memLab, labC, memN, out float m0, out float m1);
+        if (flipping && fT > 0.55f)
+        {   // 붓 한 획: 왼쪽에서 오른쪽으로 긋고(0.55~1.0초), 남은 자국이 스러진다(~1.8초)
+            float sw = Mathf.Clamp01((fT - 0.55f) / 0.45f), fade = 1f - Mathf.Clamp01((fT - 1.0f) / 0.8f);
+            float span = (m1 - m0) + 16 * u, sx = m0 - 8 * u, sy = ry + rowH * 0.5f + 2 * u;
+            float ease = 1f - Mathf.Pow(1f - sw, 2f);
+            Box(new Rect(sx, sy, span * ease, Mathf.Max(1f, 1.5f * u)), new Color(Gold.r, Gold.g, Gold.b, 0.85f * fade));
+            if (sw < 1f) Box(new Rect(sx + span * ease - 10 * u, sy - 1f * u, 10 * u, Mathf.Max(2f, 3.5f * u)), new Color(1f, 0.93f, 0.75f, 0.9f));
+        }
+        if (form.Length > 0 && !oldSw && !flipping)
         {
             string ft = "「" + form + "」"; float fw = sChip.CalcSize(new GUIContent(ft)).x + 14 * u; var fr = new Rect(cx + 8 * u, ry + 6 * u, fw, rowH - 12 * u);
             Frame(fr, new Color(cMem.r, cMem.g, cMem.b, 0.55f), Mathf.Max(1f, 1f * u));
