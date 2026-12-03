@@ -2,7 +2,7 @@
 # Start
 @set v2_ch=16
 @art scene:v2_snow
-@art char:n_hahuyeon2_walk
+@art char:n_hahuyeon
 @chapter text:"쉰한 번째" sub:"16화" desc:"맨 처음 죽은 방"
 @art scene:v2_snow
 @bgm mood:tensionv2
