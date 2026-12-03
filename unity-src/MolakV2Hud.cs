@@ -56,7 +56,7 @@ public class MolakV2Hud : MonoBehaviour
             float hm = Mathf.Max(1f, MolakStats.Get("v2_hpmax")), h = MolakStats.Get("v2_hp");
             if (h < 0f || h > hm) MolakStats.Set("v2_hp", Mathf.Clamp(h, 0f, hm));
             foreach (var k in new[] { "v2_coin", "v2_debt" }) if (MolakStats.Get(k) < 0f) MolakStats.Set(k, 0f);
-            foreach (var k in new[] { "v2_aff_jinu", "v2_aff_gwak", "v2_aff_yeoni", "v2_aff_seok" }) { float a = MolakStats.Get(k); if (a < 0f || a > 5f) MolakStats.Set(k, Mathf.Clamp(a, 0f, 5f)); }
+            foreach (var k in new[] { "v2_aff_jinu", "v2_aff_gwak", "v2_aff_yeoni", "v2_aff_seok", "v2_aff_sul" }) { float a = MolakStats.Get(k); if (a < 0f || a > 5f) MolakStats.Set(k, Mathf.Clamp(a, 0f, 5f)); }
         }
         for (int i = 0; i < watch.Length; i++)
         {
