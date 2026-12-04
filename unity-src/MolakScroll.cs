@@ -42,6 +42,23 @@ public class MolakScroll : MonoBehaviour
     /// <summary>0.4.82 그림 속 사람이 지금 말하는 중인가 — 대본에 화자가 없어 글로 어림한다.
     /// 지금 쪽의 마지막 문단이 따옴표 대사이고 오른쪽 정렬(주인공의 말)이 아니면 '말한다'. 서술·속말('…')·주인공 대사면 아니다.</summary>
     public static bool CharSpeaking { get; private set; }
+    /// <summary>2026-12-05 언메이커: 이 쪽에 그림 속 인물의 대사가 하나라도 나왔으면 그 쪽 동안은 인물을 어둡게 물리지 않는다.</summary>
+    public static bool PageSpoke { get; private set; }
+    static bool PageHasSpeech (string src)
+    {
+        if (string.IsNullOrEmpty(src)) return false;
+        foreach (var para in src.Split('\n'))
+        {
+            if (para.Contains("align=right")) continue;   // 주인공의 말
+            var sb = new System.Text.StringBuilder(para.Length); bool tag = false;
+            foreach (char c in para) { if (c == '<') tag = true; else if (c == '>') tag = false; else if (!tag) sb.Append(c); }
+            string plain = sb.ToString().Trim();
+            if (plain.Length == 0) continue;
+            char f = plain[0];
+            if (f == '"' || f == '\u201C' || f == '「') return true;
+        }
+        return false;
+    }
     TMPro.TMP_Text spkTx; string spkSrc;
     void UpdateSpeaking ()
     {
@@ -49,12 +66,13 @@ public class MolakScroll : MonoBehaviour
         {
             spkTx = null;
             if (printer != null) foreach (var t0 in printer.GetComponentsInChildren<TMPro.TMP_Text>(false)) if (t0.gameObject.name == "DialogueText") { spkTx = t0; break; }
-            if (spkTx == null) { CharSpeaking = false; return; }
+            if (spkTx == null) { CharSpeaking = false; PageSpoke = false; return; }
         }
         string src = spkTx.text;
         if (ReferenceEquals(src, spkSrc)) return;
         spkSrc = src;
         CharSpeaking = false;
+        PageSpoke = PageHasSpeech(src);
         // 0.4.83 대본에 말하는 사람이 적혀 있으면 그것을 따른다(@spk) — 그림 속 인물 id 가 그 이름으로 시작하면 '말한다'
         var fs = MolakFlow.CurrentSpeaker;
         if (!string.IsNullOrEmpty(fs)) { var cid = MolakArt.CharId; CharSpeaking = fs != "me" && !string.IsNullOrEmpty(cid) && cid.StartsWith(fs); return; }

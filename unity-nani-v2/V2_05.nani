@@ -211,6 +211,7 @@
 @stop
 # Shout
 "곽두 사형! 사저를!"
+@art char:n_gwakdu_angry
 곽두가 고개를 들었다. 너무 멀었다. 곽두 발보다 단도가 빨랐다.
 부르는 걸로는 안 된다. 닿는 건 나뿐이다.
 @goto #Throw

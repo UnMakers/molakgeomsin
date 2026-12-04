@@ -34,6 +34,7 @@ public class MolakTitle : MonoBehaviour
     float builtU = -1f;
     float grace;
     float shownAt = -1f, wakeAt = -1f;
+    float rushAt = -1f, rushBase, pendingAt; Vector2? pendingTap;
     bool wakeFired;
     int pressed = -1; float pressedAt;
 
@@ -155,6 +156,7 @@ public class MolakTitle : MonoBehaviour
         GUI.Label(new Rect(lr.x + 1.5f*u, lr.y + 2*u, lr.width, lr.height), label, sh);
         GUI.Label(lr, label, st);
         bool hit = enabled && reveal >= 1f && GUI.Button(r, GUIContent.none, GUIStyle.none);   // 다 그어지기 전엔 눌리지 않는다
+        if (!hit && enabled && reveal >= 1f && pendingTap.HasValue && r.Contains(pendingTap.Value) && Event.current.type == EventType.Repaint) { hit = true; pendingTap = null; }   // 펼쳐지기 전에 누른 단추
         if (hit) { pressed = idx; pressedAt = t; downIdx = -1; MolakSfx.TitleBtn(); }
         return hit;
     }
@@ -226,10 +228,21 @@ public class MolakTitle : MonoBehaviour
         if (!show) { shownAt = -1f; return; }
 
         float t = Time.unscaledTime;
-        if (shownAt < 0f) { shownAt = t; wakeAt = -1f; wakeFired = false; pressed = -1; motes = null; }
-        // 0.4.68 메뉴가 다 그려지기 전에 누르면: 그 누름은 버튼으로 가지 않고, 메뉴를 바로 다 펼친다
+        if (shownAt < 0f) { shownAt = t; wakeAt = -1f; wakeFired = false; pressed = -1; motes = null; rushAt = -1f; pendingTap = null; }
+        // 0.4.68 메뉴가 다 그려지기 전에 누르면 메뉴를 펼친다.
+        // 2026-12-05 언메이커: 예전엔 그 순간 화면이 통째로 '툭' 다 떠서 처음부터 다시 그리는 것처럼 보였고, 누른 단추도 안 눌렸다.
+        //   이제 0.3초 동안 빠르게 마저 떠오르고, 단추 자리를 눌렀으면 다 떠오르는 순간 그 단추가 눌린다.
         const float MenuReady = 2.3f;
-        if (t - shownAt < MenuReady && Event.current.type == EventType.MouseDown) { shownAt = t - MenuReady; Event.current.Use(); }
+        if (t - shownAt < MenuReady && rushAt < 0f && Event.current.type == EventType.MouseDown)
+        { rushAt = t; rushBase = t - shownAt; pendingTap = Event.current.mousePosition; pendingAt = t; Event.current.Use(); }
+        if (rushAt >= 0f)
+        {
+            float k = Mathf.Clamp01((t - rushAt) / 0.3f);
+            float eff = Mathf.Lerp(rushBase, MenuReady, Mathf.SmoothStep(0f, 1f, k));
+            if (eff > t - shownAt) shownAt = t - eff;
+            if (k >= 1f) rushAt = -1f;
+        }
+        if (pendingTap.HasValue && t - pendingAt > 1.2f) pendingTap = null;
         float since = t - shownAt;
         float u = U; EnsureStyles(u);
         float w = Screen.width, h = Screen.height;

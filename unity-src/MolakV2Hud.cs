@@ -205,33 +205,25 @@ public class MolakV2Hud : MonoBehaviour
         cx += gap;
         // 검의
         bool oldSw = MolakStats.Get("v2_oldsword") > 0.5f;
-        // 검술 → 검의: 숫자가 빠르게 녹아 빛이 바래고, 금빛 붓 한 획이 칸을 긋고 지나가면 「검의 0」이 천천히 떠오른다(약 1.8초, 글 설명 없음)
+        // 검술 → 검의: 「검술」이 조용히 사라지고(0.6초), 「검의 0」이 떠오른다(0.8초). 획·글 알림 없음(2026-12-05 언메이커)
         float fT = flipAt < 0f ? 99f : Time.unscaledTime - flipAt;
-        bool flipping = !oldSw && fT < 1.8f;
-        if (!flipping && fT >= 1.8f) flipAt = -1f;
+        bool flipping = !oldSw && fT < 1.4f;
+        if (!flipping && fT >= 1.4f) flipAt = -1f;
         string memLab = oldSw ? "검술" : "검의"; Color labC = cMem; string memN;
-        if (flipping && fT < 0.75f)
+        if (flipping && fT < 0.6f)
         {
-            float e = 1f - Mathf.Pow(1f - fT / 0.75f, 3f), a = Mathf.Lerp(1f, 0.28f, e);
+            float a = 1f - Mathf.SmoothStep(0f, 1f, fT / 0.6f);
             memLab = "검술"; labC = new Color(cMem.r, cMem.g, cMem.b, a);
-            memN = "<color=" + HexA(Color.Lerp(cMem, Dim, e), a) + "><b>" + N(Mathf.Lerp(flipFrom, 0f, e)) + "</b></color>";
+            memN = "<color=" + HexA(cMem, a) + "><b>" + N(flipFrom) + "</b></color>";
         }
         else if (flipping)
         {
-            float b = Mathf.SmoothStep(0f, 1f, (fT - 0.75f) / 1.05f);
+            float b = Mathf.SmoothStep(0f, 1f, (fT - 0.6f) / 0.8f);
             labC = new Color(cMem.r, cMem.g, cMem.b, b);
-            memN = "<color=" + HexA(Color.Lerp(Gold, cMem, b), b) + "><b>" + gae.ToString("0") + "</b></color>";
+            memN = "<color=" + HexA(cMem, b) + "><b>" + gae.ToString("0") + "</b></color>";
         }
         else memN = "<color=" + Hex(cMem) + "><b>" + (oldSw ? N(MolakStats.Get("v2_gsul")) : gae.ToString("0")) + "</b></color>";
         cx += Item(cx, ry, rowH, memLab, labC, memN, out float m0, out float m1);
-        if (flipping && fT > 0.55f)
-        {   // 붓 한 획: 왼쪽에서 오른쪽으로 긋고(0.55~1.0초), 남은 자국이 스러진다(~1.8초)
-            float sw = Mathf.Clamp01((fT - 0.55f) / 0.45f), fade = 1f - Mathf.Clamp01((fT - 1.0f) / 0.8f);
-            float span = (m1 - m0) + 16 * u, sx = m0 - 8 * u, sy = ry + rowH * 0.5f + 2 * u;
-            float ease = 1f - Mathf.Pow(1f - sw, 2f);
-            Box(new Rect(sx, sy, span * ease, Mathf.Max(1f, 1.5f * u)), new Color(Gold.r, Gold.g, Gold.b, 0.85f * fade));
-            if (sw < 1f) Box(new Rect(sx + span * ease - 10 * u, sy - 1f * u, 10 * u, Mathf.Max(2f, 3.5f * u)), new Color(1f, 0.93f, 0.75f, 0.9f));
-        }
         if (form.Length > 0 && !oldSw && !flipping)
         {
             string ft = "「" + form + "」"; float fw = sChip.CalcSize(new GUIContent(ft)).x + 14 * u; var fr = new Rect(cx + 8 * u, ry + 6 * u, fw, rowH - 12 * u);

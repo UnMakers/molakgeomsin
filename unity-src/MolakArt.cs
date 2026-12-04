@@ -786,7 +786,7 @@ public class MolakArt : MonoBehaviour
         if (sunk) gDim *= 0.85f;
         charR.color = cine || thr ? new Color(0.9f * gDim, 0.9f * gDim, 0.9f * gDim, cA*colT) : new Color(gDim, gDim, gDim, cA*colT);
         // 0.4.82 말하지 않는 동안 인물은 흐리고 어둡게 물러나 있다가, 입을 열면 0.25초에 또렷해진다
-        quietK = Mathf.MoveTowards(quietK, (cine || thr) && !MolakScroll.CharSpeaking && !NoQuiet.Contains(showCharId ?? "") ? 1f : 0f, Mathf.Min(Time.unscaledDeltaTime, 0.05f) / 0.25f);   // 0.4.85 1: 밝기 약 45%(인물 0.9 × 셰이더 0.5), 빛 절반 뺌
+        quietK = Mathf.MoveTowards(quietK, (cine || thr) && !MolakScroll.CharSpeaking && !MolakScroll.PageSpoke && !NoQuiet.Contains(showCharId ?? "") ? 1f : 0f, Mathf.Min(Time.unscaledDeltaTime, 0.05f) / 0.25f);   // 0.4.85 1: 밝기 약 45%(인물 0.9 × 셰이더 0.5), 빛 절반 뺌
         if (matCine != null && matCine != matScene) matCine.SetFloat("_Quiet", quietK);
 
         // 배치: 카메라 뷰 기준 캔버스(900×1600) 좌표 → 월드
