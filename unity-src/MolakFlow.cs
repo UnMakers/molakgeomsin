@@ -309,6 +309,7 @@ public class MolakFlow : MonoBehaviour
         pt.WaitForInput = wait;
         if (Trace != null) Trace.AppendLine(spot.ScriptPath + ":" + (spot.LineNumber) + " reset=" + reset + (ovf ? "(ovf)" : "") + " wait=" + wait + (gatePending ? " GATE" : "") + " | " + Short(TextOf(pt)));
         lastFinalWait = wait; lastPrintAt = Time.unscaledTime;
+        MolakArt.Printed(reset);
         breakNext = false;
         Mark(spot);
     }

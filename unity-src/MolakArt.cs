@@ -243,12 +243,36 @@ public class MolakArt : MonoBehaviour
     public static bool KeepFirstOnPage = true;
     static int pageSerial, charSerial = -1;
     /// <summary>쪽이 끊길 자리(@page·장면·대본 이동 등)가 정해졌다.</summary>
-    public static void PageBreak () { pageSerial++; }
+    public static void PageBreak () { pageSerial++; screenHasText = false; ApplyPendingChar(); }
+    // 2026-12-05 언메이커: 글이 떠 있는 화면에서는 선 사람을 바꾸지도 내리지도 않는다 — 미뤄 두었다가 다음 화면이 열릴 때 한다.
+    static bool screenHasText; static string pendingChar;   // pendingChar: null 없음, "" 내리기, 그 밖 세울 사람
+    /// <summary>글 한 덩이가 찍혔다. reset 이면 새 화면이 열린 것.</summary>
+    public static void Printed (bool reset)
+    {
+        if (reset) { pageSerial++; screenHasText = false; ApplyPendingChar(); }
+        screenHasText = true;
+    }
+    static void ApplyPendingChar ()
+    {
+        if (pendingChar == null) return;
+        var p = pendingChar; pendingChar = null; Char(p == "" ? "none" : p);
+    }
     public static void Char (string id)
     {
         if (inst == null) return;
-        if (string.IsNullOrEmpty(id) || id == "none" || id == "off") { inst.SetChar(null, ""); inst.SetPart(null, ""); inst.soundPending = true; return; }
-        if (inst.charId == id) return;
+        bool none = string.IsNullOrEmpty(id) || id == "none" || id == "off";
+        if (KeepFirstOnPage && screenHasText && inst.charCur != null)
+        {
+            if (none) { pendingChar = ""; return; }                       // 내리는 것은 다음 화면에서
+            if (Person(id) != Person(inst.charId))
+            {
+                if (charSerial == pageSerial) { pendingChar = id; return; }   // 이 화면에 선 사람이 있다 — 그대로 두고 다음 화면에서 바꾼다
+                MolakFlow.Break();                                            // 앞 화면에서 넘어온 사람이다 — 쪽을 넘기며 새 사람을 세운다
+            }
+        }
+        pendingChar = null;
+        if (none) { inst.SetChar(null, ""); inst.SetPart(null, ""); inst.soundPending = true; return; }
+        if (inst.charId == id) { charSerial = pageSerial; return; }
         // 2026-12-05 언메이커: 한 쪽 안에서 대사가 바뀔 때마다 인물이 갈아 끼워지면 어수선하다 — 그 쪽에 처음 선 사람을 그대로 둔다.
         //   같은 사람의 표정 바꿈은 그대로, 비웠다가(none) 새로 세우는 것도 그대로. 쪽이 끊기거나 장면이 바뀌면 다시 고른다.
         if (KeepFirstOnPage && inst.charCur != null && charSerial == pageSerial && Person(id) != Person(inst.charId)) return;
