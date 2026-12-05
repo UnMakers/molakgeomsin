@@ -240,6 +240,10 @@ public class MolakArt : MonoBehaviour
         {"rain","rain"},{"flood","rain"},{"snow","snow"},{"manorfire","inferno"},{"herbfire","embers"},{"bloodroof","bloodrain"},{"raid","bloodrain"},{"raidnight","embers"},{"soanight","rain"},
     };
 
+    /// <summary>글 나오는 속도가 「한 번에」인가 — 그림도 연출 없이 바로 바꾼다.</summary>
+    public static bool SnapNow { get { try { return Engine.Initialized && Engine.Printers != null && Engine.Printers.BaseRevealSpeed >= 0.95f; } catch { return false; } } }
+    /// <summary>불러오기: 미뤄 둔 인물 바꿈을 버린다.</summary>
+    public static void ClearPending () { pendingChar = null; screenHasText = false; }
     public static bool KeepFirstOnPage = true;
     static int pageSerial, charSerial = -1;
     /// <summary>쪽이 끊길 자리(@page·장면·대본 이동 등)가 정해졌다.</summary>
@@ -545,7 +549,8 @@ public class MolakArt : MonoBehaviour
         if (partChanged && !swapped) { partT = partCur != null && showPart == null ? 0f : 1f; if (partCur != null && showPart == null) partSlideT = 0f; }
         showPart = partCur; showPartId = partId ?? "";
         bool noInk = noInkOnce; noInkOnce = false;
-        bool underBlack = MolakBlackout.Covering;   // 0.5.0 먹 화면 밑: 번지지도 떠오르지도 않고 그 자리에서 바뀐다(걷히면 이미 서 있게)
+        // 2026-12-05 언메이커: 글을 「한 번에」로 두면 그림도 글과 같이 바로 선다(번짐·미끄러짐·떠오름 없이).
+        bool underBlack = MolakBlackout.Covering || SnapNow;   // 0.5.0 먹 화면 밑: 번지지도 떠오르지도 않고 그 자리에서 바뀐다(걷히면 이미 서 있게)
         if (!sceneChanged && !charChanged) return;
         MolakSyncCheck.OnCommit(sceneId, charId, showSceneId, showCharId);   // 0.4.95 옛 쪽을 읽는 중에 그림이 바뀌면 적는다
         if (swapped && !sceneChanged) { showChar = charCur; showCharId = charId ?? ""; charR.sprite = charCur; return; }
@@ -987,7 +992,7 @@ public class MolakArt : MonoBehaviour
             }
         }
         // 장면 전환 암전: 바로 먹으로 덮고 0.2초 머문 뒤 0.6초에 걷히며 새 장면이 떠오른다
-        if (dipAt >= 0 && Time.frameCount - dipAt >= 6) { dipAt = -1; if (inkT >= InkDur && !dirty) dipT = 0f; }
+        if (dipAt >= 0 && Time.frameCount - dipAt >= 6) { dipAt = -1; if (inkT >= InkDur && !dirty && !SnapNow) dipT = 0f; }
         dipT += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         float dipA = dipT < 0.2f ? 1f : 1f - Mathf.SmoothStep(0f, 1f, (dipT - 0.2f) / 0.6f);
         dipR.enabled = !hide && dipT < 0.8f && inkT >= InkDur && (sceneR.sprite != null || charR.sprite != null);

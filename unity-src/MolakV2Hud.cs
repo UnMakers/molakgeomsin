@@ -163,6 +163,16 @@ public class MolakV2Hud : MonoBehaviour
         Box(new Rect(0, bandB, w, Mathf.Max(1f, 2f * s)), goldA);
         Box(new Rect(0, bandB + 5f * s, w, Mathf.Max(1f, 1f * s)), new Color(Gold.r, Gold.g, Gold.b, 0.28f));
 
+        // 2026-12-05 언메이커: 잘못 넘긴 쪽을 다시 본다 — 왼쪽 아래 「◁ 앞 쪽」(본문을 오른쪽으로 쓸어도 된다). 선택지를 고르기 전까지.
+        if (MolakTheme.ChoiceCount == 0 && (MolakPageBack.Count > 0 || MolakPageBack.Viewing))
+        {
+            var bk = new Rect(X0 + 20 * u, Screen.height - 96 * u, 170 * u, 72 * u);
+            MolakInputGuard.Guard(bk); MolakPageBack.BackRect = bk; MolakPageBack.BackRectFrame = Time.frameCount;
+            MolakGui.Ink(sChip, MolakPageBack.Viewing ? Gold : new Color(Dim.r, Dim.g, Dim.b, 0.8f));
+            GUI.Label(bk, "◁ 앞 쪽", sChip); MolakGui.Ink(sChip, Gold);
+            if (GUI.Button(bk, GUIContent.none, GUIStyle.none)) { MolakSfx.Confirm(); MolakPageBack.Back(); }
+        }
+
         float hp = MolakStats.Get("v2_hp"), hpm = Mathf.Max(1f, MolakStats.Get("v2_hpmax"));
         float gae = MolakStats.Get("v2_gae"), coin = MolakStats.Get("v2_coin"), debt = MolakStats.Get("v2_debt"), dday = MolakStats.Get("v2_dday");
         Color cHp = Hex2(MolakHud.StatCol.Hp[1]), cMem = Hex2(MolakHud.StatCol.Sw[1]), cCoin = Hex2(MolakHud.StatCol.Realm[1]);

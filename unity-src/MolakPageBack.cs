@@ -18,7 +18,7 @@ public class MolakPageBack : MonoBehaviour
     static MolakPageBack inst;
     static readonly List<string> pages = new List<string>();
     static readonly List<string> pageArt = new List<string>();   // 0.4.95 그 쪽이 찍힐 때 떠 있던 그림(장면|인물)
-    const int MaxPages = 12;
+    const int MaxPages = 40;   // 2026-12-05 12→40: 잘못 넘긴 쪽을 넉넉히 되짚게(선택지를 고르면 비운다)
     /// <summary>0.4.95 인연별 이야기 모드는 소설처럼 읽는 것이 목적이라 앞 쪽을 책장 넘기듯 처음까지 다시 본다(언메이커). 선택지를 지나도 비우지 않는다.</summary>
     const int MaxPagesStory = 3000;
     static int Cap { get { return MolakStory.Auto ? MaxPagesStory : MaxPages; } }
@@ -35,6 +35,9 @@ public class MolakPageBack : MonoBehaviour
     bool hooked;
 
     public static bool Viewing => view >= 0;
+    public static int Count => pages.Count;
+    /// <summary>「◁ 앞 쪽」 단추 자리 — 지난 쪽을 보는 중에 이 자리를 누르면 닫지 않고 더 앞 쪽으로 간다.</summary>
+    public static Rect BackRect; public static int BackRectFrame = -9;
     /// <summary>0.4.80 검증 도구(MolakProbe)가 지난 쪽을 읽는다</summary>
     public static IReadOnlyList<string> Pages => pages;
 
@@ -231,7 +234,7 @@ public class MolakPageBack : MonoBehaviour
             // 지난 쪽을 보는 동안: 화면을 눌러도 이야기는 넘어가지 않는다. 쓸지 않고 누르기만 하면 지금 쪽으로.
             MolakInputGuard.Guard(new Rect(0, 0, w, h));
             var e = Event.current;
-            if (e.type == EventType.MouseUp && !MolakScroll.DraggedThisPress) { Close(); e.Use(); MolakInputGuard.MuteFor(0.25f); }
+            if (e.type == EventType.MouseUp && !MolakScroll.DraggedThisPress && !(BackRectFrame >= Time.frameCount - 1 && BackRect.Contains(e.mousePosition))) { Close(); e.Use(); MolakInputGuard.MuteFor(0.25f); }
         }
     }
 }

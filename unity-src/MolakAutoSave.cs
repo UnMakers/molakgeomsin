@@ -116,7 +116,10 @@ public class MolakAutoSave : MonoBehaviour
         if (!auto && !quick) return false;
         if (!HasV2Save) return false;   // 2026-12-01 옛 이야기 기록뿐이면 불러오지 않는다
         bool useQuick = quick && (!auto || LastKind == "quick");
+        MolakArt.ClearPending();
         if (useQuick) _ = state.QuickLoad(); else _ = state.AutoLoad();
+        // 2026-12-05 「이어하기」를 누른 손이 그대로 '계속'으로 먹혀 한 쪽이 넘어가던 것(글이 「한 번에」면 누름이 곧 넘김이다)
+        MolakInputGuard.MuteFor(0.6f);
         return true;
     }
 
