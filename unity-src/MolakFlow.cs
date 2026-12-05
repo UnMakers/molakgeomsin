@@ -70,7 +70,9 @@ public class MolakFlow : MonoBehaviour
     IScriptPlayer player;
     string lastScript = "";
     int lastLine = -9999;
-    bool breakNext = true;
+    bool breakNextF = true;
+    // 2026-12-05 쪽이 끊길 자리가 정해지면 그림에도 알린다(한 쪽에서는 처음 선 사람을 그대로 둔다 — MolakArt.Char)
+    bool breakNext { get { return breakNextF; } set { if (value && !breakNextF) MolakArt.PageBreak(); breakNextF = value; } }
     static bool afterChoice;
     bool lastWasChoice;
     bool lastPrintWaited = true;   // 직전 본문이 입력 대기였는가 → 다음 본문은 '새 단락'

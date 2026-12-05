@@ -174,6 +174,7 @@ public class MolakArt : MonoBehaviour
         string key;
         if (string.IsNullOrEmpty(id) || id == "none" || id == "off") { inst.SetScene(null, ""); return; }
         if (!SceneAlias.TryGetValue(id, out key)) key = id;
+        if (key != inst.sceneId) PageBreak();
         if (key == "night") IsNight = true; else if (key == "morning") IsNight = false;
         // 0.4.9: 날씨는 장면을 따라간다(비·눈·불티·핏빛 비). 비무 장면은 그대로 두고, 다른 장면으로 넘어가면 갠다.
         if (!key.StartsWith("duel"))
@@ -239,11 +240,19 @@ public class MolakArt : MonoBehaviour
         {"rain","rain"},{"flood","rain"},{"snow","snow"},{"manorfire","inferno"},{"herbfire","embers"},{"bloodroof","bloodrain"},{"raid","bloodrain"},{"raidnight","embers"},{"soanight","rain"},
     };
 
+    public static bool KeepFirstOnPage = true;
+    static int pageSerial, charSerial = -1;
+    /// <summary>쪽이 끊길 자리(@page·장면·대본 이동 등)가 정해졌다.</summary>
+    public static void PageBreak () { pageSerial++; }
     public static void Char (string id)
     {
         if (inst == null) return;
         if (string.IsNullOrEmpty(id) || id == "none" || id == "off") { inst.SetChar(null, ""); inst.SetPart(null, ""); inst.soundPending = true; return; }
         if (inst.charId == id) return;
+        // 2026-12-05 언메이커: 한 쪽 안에서 대사가 바뀔 때마다 인물이 갈아 끼워지면 어수선하다 — 그 쪽에 처음 선 사람을 그대로 둔다.
+        //   같은 사람의 표정 바꿈은 그대로, 비웠다가(none) 새로 세우는 것도 그대로. 쪽이 끊기거나 장면이 바뀌면 다시 고른다.
+        if (KeepFirstOnPage && inst.charCur != null && charSerial == pageSerial && Person(id) != Person(inst.charId)) return;
+        charSerial = pageSerial;
         // 0.4.88 곁에 선 사람이 입을 열면 두 사람의 역할만 바꾼다(그 자리에 그대로 선 채 밝기만 바뀐다)
         if (inst.partCur != null && Person(id) == Person(inst.partId))
         {
