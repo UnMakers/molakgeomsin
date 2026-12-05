@@ -24,7 +24,7 @@ public class MolakFlow : MonoBehaviour
     /// <summary>0.4.98 시험용: true 면 옛 쪽 넘김 어림(날 {변수}·이음 뒤 안 잼)으로 — 넘침 점검 비교에만 쓴다.</summary>
     public static bool OldFit;
     /// <summary>다음 문장부터 새 단락(화면 비움) — 장면/날짜 전환 시 호출</summary>
-    public static void Break () { if (inst != null && !inst.holdPage) inst.breakNext = true; }
+    public static bool Break () { if (inst != null && !inst.holdPage) { inst.breakNext = true; return true; } return false; }
     /// <summary>0.4.41 이음 문장: 다음 본문(이음 문장)을 새 쪽 첫 줄로, 입력 없이 찍고, 그 뒤 사건 첫 글은 같은 쪽에 잇는다.</summary>
     /// <summary>이음 문장(@bridge)이 그림을 직접 맞췄으니 맥락 전환 그림 되돌리기는 하지 않는다.</summary>
     public static void CancelArtReset () { if (inst != null) inst.artResetPending = false; }
@@ -254,6 +254,7 @@ public class MolakFlow : MonoBehaviour
         else if (reset && hadText) { MolakPageTurn.Play(); if (!skipping) MolakScroll.NewPage(); }   // 글이 있던 쪽을 넘긴다(0.4.91 새 쪽은 잠깐 떠오른다)
         // 0.4.85 기준: 그림은 글과 함께 — 지난 글 뒤로 바뀐 그림을 이 글 직전에 한 번에 올린다.
         // 0.4.95 읽을 틈 없던 쪽을 붙잡는 동안(FlipGate)은 올리지 않는다 — 빨리로 읽을 때 옛 쪽 글(하진무의 대추)이 남아 있는데 그림이 먼저 장터로 넘어갔다. 문이 열리면 올린다.
+        if (reset) MolakArt.NewScreen();   // 2026-12-06 미뤄 둔 인물을 새 화면의 글과 함께 올린다
         if (!gatePending) CommitArt();
         if (reset && MolakPlayMode.Fast && !skipping && !unread) MolakInputGuard.MuteFor(0.35f);
         MolakScroll.ResetToBottom();

@@ -247,15 +247,28 @@ public class MolakArt : MonoBehaviour
     public static bool KeepFirstOnPage = true;
     static int pageSerial, charSerial = -1;
     /// <summary>쪽이 끊길 자리(@page·장면·대본 이동 등)가 정해졌다.</summary>
-    public static void PageBreak () { pageSerial++; screenHasText = false; ApplyPendingChar(); }
+    public static void PageBreak () { if (!fresh) pageSerial++; fresh = true; screenHasText = false; ApplyPendingChar(); }
+    static bool fresh;   // 이미 새 쪽 번호를 받았고 아직 글이 안 찍혔다(같은 쪽 넘김을 두 번 세지 않게)
     // 2026-12-05 언메이커: 글이 떠 있는 화면에서는 선 사람을 바꾸지도 내리지도 않는다 — 미뤄 두었다가 다음 화면이 열릴 때 한다.
     static bool screenHasText; static string pendingChar;   // pendingChar: null 없음, "" 내리기, 그 밖 세울 사람
-    /// <summary>글 한 덩이가 찍혔다. reset 이면 새 화면이 열린 것.</summary>
+    /// <summary>2026-12-06 새 화면이 열린다 — 그림을 올리기(CommitArt) 직전에 부른다. 미뤄 둔 인물은 여기서 세워 글과 함께 뜬다.
+    ///   (예전엔 글을 찍은 뒤에 세워서, 다음 글이 같은 쪽에 붙을 때 인물이 쪽 가운데서 바뀌었다)</summary>
+    public static void NewScreen () { PageBreak(); }
+    /// <summary>글 한 덩이가 찍혔다.</summary>
     public static void Printed (bool reset)
     {
-        if (reset) { pageSerial++; screenHasText = false; ApplyPendingChar(); }
-        screenHasText = true;
+        screenHasText = true; fresh = false;
+        // 점검: 한 쪽 안에서 선 사람이 바뀌었나(MidSwaps)
+        string who = inst != null && inst.charCur != null ? Person(inst.charId) : "";
+        if (reset) pagePerson = who;
+        else if (who != pagePerson)
+        {
+            { MidSwaps++; if (MidLog.Length < 4000) MidLog.Append(MolakFlow.LastDecision).Append(" ").Append(pagePerson).Append("→").Append(who).Append('\n'); }
+            pagePerson = who;
+        }
     }
+    static string pagePerson = "";
+    public static int MidSwaps; public static readonly System.Text.StringBuilder MidLog = new System.Text.StringBuilder();
     static void ApplyPendingChar ()
     {
         if (pendingChar == null) return;
@@ -270,8 +283,8 @@ public class MolakArt : MonoBehaviour
             if (none) { pendingChar = ""; return; }                       // 내리는 것은 다음 화면에서
             if (Person(id) != Person(inst.charId))
             {
-                if (charSerial == pageSerial) { pendingChar = id; return; }   // 이 화면에 선 사람이 있다 — 그대로 두고 다음 화면에서 바꾼다
-                MolakFlow.Break();                                            // 앞 화면에서 넘어온 사람이다 — 쪽을 넘기며 새 사람을 세운다
+                if (charSerial == pageSerial || !MolakFlow.Break()) { pendingChar = id; return; }   // 이 화면에 선 사람이 있거나 쪽을 못 넘긴다 — 다음 화면에서 바꾼다
+                // 앞 화면에서 넘어온 사람이다 — 쪽을 넘겼으니(Break) 새 사람은 다음 글과 함께 선다
             }
         }
         pendingChar = null;
@@ -592,7 +605,13 @@ public class MolakArt : MonoBehaviour
     string showSceneId = "";
 
     /// <summary>0.4.84 새 사람이 들어오면 옆에서 미끄러져 들어온다(언메이커: 처음 등장할 때 옆에서 나오는 게 좋다). 같은 사람의 표정만 바뀌면(soa → soa_smile) 제자리에서 바뀐다.</summary>
-    static string Person (string id) { if (string.IsNullOrEmpty(id)) return ""; int u = id.IndexOf('_'); return u > 0 ? id.Substring(0, u) : id; }
+    // 2026-12-06 새 이야기 인물은 n_jinu·n_yeoni 처럼 앞에 n_ 가 붙는다 — 예전엔 'n' 까지만 잘라 모두 한 사람으로 봤다(한 쪽 안에서 인물이 바뀌던 까닭)
+    static string Person (string id)
+    {
+        if (string.IsNullOrEmpty(id)) return "";
+        int from = id.StartsWith("n_") ? 2 : 0;
+        int u = id.IndexOf('_', from); return u > 0 ? id.Substring(0, u) : id;
+    }
     void SetChar (Sprite s, string id)
     {
         bool newPerson = s != null && Person(id) != Person(charCur != null ? charId : null);

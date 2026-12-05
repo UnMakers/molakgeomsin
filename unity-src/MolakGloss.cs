@@ -106,6 +106,8 @@ public class MolakGloss : MonoBehaviour
         {
             string term = m.Groups[1].Value;
             if (seen.Contains(term)) continue;
+            // 2026-12-06 「비록 ~더라도」의 비록은 책이 아니다 — 책 비록(秘錄)은 뒤에 토씨나 문장부호가 붙을 때만
+            if (term == "비록") { int e = m.Index + m.Length; char nc = e < plain.Length ? plain[e] : '.'; if ("을를이가의은는도에과와만로.,…!?」』\"'".IndexOf(nc) < 0) continue; }
             if (term == "합" && !(plain.Contains(" 합") || plain.Contains("합을") || plain.Contains("합에") || plain.Contains("합째"))) continue;
             foreach (var g in All) if (g.Term == term) { queue.Enqueue(g); break; }
             seen.Add(term); changed = true;
