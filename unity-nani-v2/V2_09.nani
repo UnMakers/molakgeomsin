@@ -9,7 +9,7 @@
 @chapter text:"그믐" sub:"9화" desc:"넷이서 막는다"
 @art scene:v2_yard
 @gosub V2_DAYS#Judge
-@goto V2_DAYS#Lose if:v2_ready<=2
+@goto V2_DAYS#Lose if:v2_ready<=3
 @bgm mood:gangv2
 흑호방이 쓰러진 대문을 밟고 들어왔다.
 @print "뒷길로 돈 패거리는 오지 않았다. 비탈에서 쏟아진 돌무더기에 길이 막혔다. 마당에 선 건 일곱뿐이었다." if:v2_trap>=1

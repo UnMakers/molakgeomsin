@@ -33,7 +33,7 @@ def run(label, V, pick_place, pick_choice, log):
             if not tgt.startswith('#'): return tgt
             pc = labels[tgt[1:]] + 1; continue
         if raw.startswith('@gosub '):
-            stack.append(pc); pc = labels[body[7:].strip()[1:]] + 1; continue
+            stack.append(pc); pc = labels[body[7:].strip().split('#')[-1]] + 1; continue
         if raw.startswith('@return'):
             if not stack: return 'return'
             pc = stack.pop(); continue
@@ -43,28 +43,49 @@ def run(label, V, pick_place, pick_choice, log):
             choices.append((m.group(1), m.group(2), ok)); continue
         if raw.startswith('@stop'):
             avail = [x for x in choices if x[2]]
-            if label == 'Day' and choices[0][1] == 'Yard' and len(log) >= 0 and all(ch[1] in ('Yard','Market','Hill','Fam','Spy','Rest') for ch in choices):
-                k = pick_place(V, avail)
-            else:
-                k = pick_choice(V, avail)
+            k = pick_place(V, avail) if avail[0][1] in MORNING else pick_choice(V, avail)
             log.append(k[1]); choices = []
             pc = labels[k[1]] + 1; continue
     return 'end'
 
+MORNING = set('E%d' % i for i in range(1, 13)) | {'Rest'}
 def P_random(V, av): return random.choice(av)
 def C_random(V, av): return random.choice(av)
 def C_first(V, av): return av[0]
+# 계획파: 뒷길 → 덫 → 삼형제 → 술병 → 탁진 순으로 챙기고, 일 안에서는 값이 큰 쪽을 고른다
+PRI = ['E5', 'E4', 'E6', 'E7', 'E11', 'E9', 'E8', 'E10', 'E12', 'E3', 'E2', 'E1']
 def P_smart(V, av):
     nm = {x[1]: x for x in av}
-    if V['v2_hp'] <= 4: return nm['Rest']
-    if V['v2_k_back'] == 0: return nm['Spy']
-    if V['v2_trap'] == 0: return nm['Hill']
-    if V['v2_coin'] < 40: return nm['Market']
-    return nm['Fam']
+    if V['v2_hp'] <= 3 and 'Rest' in nm: return nm['Rest']
+    for k in PRI:
+        if k in nm: return nm[k]
+    return av[0]
+GOOD = ['E4b', 'E4a', 'E5b', 'E5a', 'E6c', 'E6b', 'E6a', 'E7a', 'E8b', 'E8a', 'E9a', 'E10a', 'E10b', 'E11a', 'E12a', 'E3b', 'E2a', 'E1b']
+def C_smart(V, av):
+    nm = {x[1]: x for x in av}
+    for k in GOOD:
+        if k in nm:
+            if k == 'E5a' and V['v2_hp'] <= 5 and 'E5c' in nm: return nm['E5c']
+            if k == 'E11a' and V['v2_gae'] < 22: return nm['E11b']
+            return nm[k]
+    return av[0]
+# 식구만: 식구 일이 있으면 그것부터
 def P_family(V, av):
     nm = {x[1]: x for x in av}
-    if V['v2_hp'] <= 4: return nm['Rest']
-    return nm['Fam'] if random.random() < .6 else nm['Yard']
+    for k in ['E8', 'E10', 'E9', 'E7']:
+        if k in nm: return nm[k]
+    return random.choice(av)
+# 혈검에 기대는 쪽
+def P_blood(V, av):
+    nm = {x[1]: x for x in av}
+    for k in ['E12', 'E4', 'E5']:
+        if k in nm: return nm[k]
+    return random.choice(av)
+def C_blood(V, av):
+    nm = {x[1]: x for x in av}
+    for k in ['E12b', 'E4c', 'E5a', 'E2b', 'E9b']:
+        if k in nm: return nm[k]
+    return random.choice(av)
 
 def day(V, pp, pc):
     log = []; run('Day', V, pp, pc, log); return log
@@ -74,6 +95,7 @@ def life(pp, pc, carry=None):
     # 첫 이레(3화): 2화 뒤 값
     V.update(v2_life=1, v2_day=1, v2_hp=10, v2_hpmax=10, v2_gae=6, v2_coin=4, v2_aff_seok=1)
     if carry: V.update(carry)
+    run('InitLife', V, pp, pc, [])
     for _ in range(3): day(V, pp, pc)
     know = {k: V[k] for k in V if k.startswith('v2_k_') or k in ('v2_gae', 'v2_m1', 'v2_m2', 'v2_m4')}
     return V, know
@@ -83,6 +105,7 @@ def second(pp, pc, know, life_no=2):
     V.update(v2_life=life_no, v2_hpmax=12, v2_hp=12, v2_coin=0)
     if life_no == 2: V['v2_gae'] += 5   # 7화 물지게 깨침
     V['v2_day'] = 1
+    run('InitLife', V, pp, pc, [])
     for _ in range(3): day(V, pp, pc)
     if V['v2_coin'] >= 40: V['v2_alarm'] = 1; V['v2_coin'] = 0
     else: V['v2_hp'] -= 3
@@ -98,7 +121,7 @@ def trial(pp, pc, n=2000):
         for t in range(1, 6):
             V = second(pp, pc, know, life_no=1 + t)
             r = V['v2_ready']
-            out = 'lose' if r <= 2 else ('part' if r <= 4 else 'win')
+            out = 'lose' if r <= 3 else ('part' if r <= 5 else 'win')
             if t == 1: res[out] += 1
             if out != 'lose': tries.append(t); break
             know = {k: V[k] for k in V if k.startswith('v2_k_') or k in ('v2_gae', 'v2_m1', 'v2_m2', 'v2_m4')}
@@ -108,6 +131,6 @@ def trial(pp, pc, n=2000):
 
 if __name__ == '__main__':
     random.seed(7)
-    for name, pp, pc in [('아무렇게나', P_random, C_random), ('식구만', P_family, C_first), ('계획파', P_smart, C_first)]:
+    for name, pp, pc in [('아무렇게나', P_random, C_random), ('식구만', P_family, C_random), ('혈검에 기댐', P_blood, C_blood), ('계획파', P_smart, C_smart)]:
         first, tries = trial(pp, pc)
         print(f'{name:6s} 첫 그믐: {first}  몇 번째에 넘나(%): {tries}')

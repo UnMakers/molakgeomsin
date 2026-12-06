@@ -134,6 +134,7 @@
 닷새째 장터까지 사흘. 이번엔 그 사흘을 어디에 쓸지 안다.
 @print "뒷길. 지난번에 엿들은 그 길부터 막아야 한다." if:v2_k_back>=1
 @set v2_day=1
+@gosub V2_DAYS#InitLife
 @gosub V2_DAYS#Day
 @gosub V2_DAYS#Day
 @gosub V2_DAYS#Day
