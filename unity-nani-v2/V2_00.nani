@@ -27,6 +27,7 @@
 @set v2_m2=0
 @set v2_m4=0
 @set v2_wrist=0
+@set v2_poison=0
 @set v2_ready=0
 @set v2_gmcost=0
 @set v2_r=0

@@ -75,7 +75,7 @@ def P_family(V, av):
     for k in ['E8', 'E10', 'E9', 'E7']:
         if k in nm: return nm[k]
     return random.choice(av)
-# 혈검에 기대는 쪽
+# 지난 삶의 수법(혈기 쌓이는 쪽)에 기대는 쪽
 def P_blood(V, av):
     nm = {x[1]: x for x in av}
     for k in ['E12', 'E4', 'E5']:
@@ -131,6 +131,6 @@ def trial(pp, pc, n=2000):
 
 if __name__ == '__main__':
     random.seed(7)
-    for name, pp, pc in [('아무렇게나', P_random, C_random), ('식구만', P_family, C_random), ('혈검에 기댐', P_blood, C_blood), ('계획파', P_smart, C_smart)]:
+    for name, pp, pc in [('아무렇게나', P_random, C_random), ('식구만', P_family, C_random), ('옛 수법에 기댐', P_blood, C_blood), ('계획파', P_smart, C_smart)]:
         first, tries = trial(pp, pc)
         print(f'{name:6s} 첫 그믐: {first}  몇 번째에 넘나(%): {tries}')
