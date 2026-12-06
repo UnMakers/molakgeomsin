@@ -34,7 +34,8 @@ public static class MolakChoiceMeta
             string v = m.Groups[1].Value, op = m.Groups[2].Value; float n; float.TryParse(m.Groups[3].Value, out n);
             bool positive = op == ">=" || op == ">" || (op == "==" && n > 0);
             if (!positive) return false;
-            if (v.StartsWith("g_")) continue;
+            if (v.StartsWith("g_") || v.StartsWith("v2_k_")) continue;
+            if (v == "v2_coin" || v == "v2_gae" || v == "v2_hp") continue;   // 2026-12-07 새 이야기 나날
             if (v == "mn" || v == "sw" || v == "ng" || v == "sl" || v == "hp" || v == "rep_maeng" || v == "rep_gae" || v == "rep_heuk") continue;
             if (v.StartsWith("f_") && BagName(v) != null) continue;
             if (v == "f_hyeop") continue;   // 0.4.66 협 — 수치는 감추고 "남을 위해 나선 일이 더 쌓이면"
@@ -51,12 +52,15 @@ public static class MolakChoiceMeta
             var m = Atom.Match(raw.Trim('(', ')', ' ')); if (!m.Success) continue;
             string v = m.Groups[1].Value; float n; float.TryParse(m.Groups[3].Value, out n);
             if (m.Groups[2].Value == ">") n += 1;
-            if (v.StartsWith("g_")) { know = true; continue; }
+            if (v.StartsWith("g_") || v.StartsWith("v2_k_")) { know = true; continue; }
             if (v == "f_hyeop") { hy = true; continue; }
             string t = null;
             switch (v)
             {
                 case "mn": t = "은자 " + n.ToString("0") + "냥"; break;
+                case "v2_coin": t = "동전 " + n.ToString("0") + "닢"; break;
+                case "v2_gae": t = "검의 " + n.ToString("0"); break;
+                case "v2_hp": t = "기력 " + n.ToString("0"); break;
                 case "sw": t = "검술 " + n.ToString("0"); break;
                 case "ng": t = "내공 " + n.ToString("0"); break;
                 case "sl": t = "살기 " + n.ToString("0"); break;
@@ -167,6 +171,14 @@ public static class MolakChoiceMeta
                 foreach (var kk in ke.Keys.Split('|')) if (kk == v) return "지난 생 · " + ke.Name;
             return "지난 생";
         }
+        // 2026-12-07 새 이야기 나날: 앎·동전·검의·기력
+        if (v.StartsWith("v2_k_")) { if (!positive) return null; kind = Know; return "지난 생 · " + V2KnowName(v); }
+        switch (v)
+        {
+            case "v2_coin": if (!positive) return null; kind = Coin; return "동전 " + n.ToString("0") + "닢";
+            case "v2_gae": if (!positive) return null; kind = Stat; return "검의 " + n.ToString("0");
+            case "v2_hp": if (!positive) return null; kind = Stat; return "기력 " + n.ToString("0");
+        }
         // 능력치·자원
         switch (v)
         {
@@ -191,6 +203,17 @@ public static class MolakChoiceMeta
             if (nm != null) { kind = Item; return nm; }
         }
         return null;
+    }
+
+    static string V2KnowName (string v)
+    {
+        switch (v)
+        {
+            case "v2_k_back": return "흑호방의 뒷길";
+            case "v2_k_count": return "횃불 열둘";
+            case "v2_k_takjin": return "탁진의 손버릇";
+        }
+        return "본 것";
     }
 
     static string BagName (string flag)

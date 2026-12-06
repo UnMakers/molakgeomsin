@@ -3,7 +3,8 @@
 @set v2_ch=3
 @set v2_coin=4
 @set v2_hp=v2_hpmax
-@set v2_day=0
+@set v2_day=1
+@set v2_life=1
 @set v2_m1=0
 @set v2_m2=0
 @set v2_m3=0
@@ -46,100 +47,10 @@
 회귀자의 특권. 미래 정보로 한탕.
 이레면 서른 냥쯤이야. 식은 죽 먹기지.
 # Hub
-@set v2_day=v2_day+1
-@set v2_dday=7-v2_day
-@page
-@art scene:v2_yard
-@art char:none
-@print "<color=#C9B58E>— {v2_day}일째 —</color>"
-@print "사흘째. 손에 쥔 건 여전히 동전 네 닢이다. 식은 죽은 무슨. 죽은 진우 사형이 끓인 거나 있지." if:v2_day==3
-오늘은 어디서 벌어 볼까.
-@choice "뒷산 폭포 — 백 년 묵은 산삼" goto:#M1 lock:v2_m1==1
-@choice "장터 골동품 좌판 — 눈썰미로 한몫" goto:#M2 lock:v2_m2==1
-@choice "뒷골목 투전판 — 속임수는 백 가지를 안다" goto:#M3 lock:v2_m3==1
-@choice "주막 앞 팔씨름 내기 — 팔씨름은 머리로 하는 거다" goto:#M4 lock:v2_m4==1
-@stop
-# M1
-@set v2_m1=1
-@art scene:v2_falls
-뒷산 폭포. 폭포 뒤 바위틈에 백 년 묵은 산삼이 있다.
-열두 번째 삶, 마흔 살쯤에 캐 먹은 놈이다. 맛은 기억 안 나도 위치는 기억난다.
-바위틈을 뒤졌다. 있긴 있었다.
-손톱만 한 싹이.
-……아.
-그때 캔 백 년 묵은 산삼은, 지금은 갓 올라온 새싹이다.
-@set v2_hp=v2_hp-1
-스물다섯 해가 모자랐다.
-허, 하하.
-웃음이 저절로 나왔다. 회귀자의 특권 같은 소리 하네.
-스물다섯 해만 기다리면 되겠구나. 그믐까지 이레인데.
-……다음.
-@goto #HubNext
-# M2
-@set v2_m2=1
-@art scene:v2_market
-산 아래 장터.
-골동품 좌판에서 비단옷 손님이 청자 항아리를 두고 흥정 중이었다.
-가짜다. 굽 안쪽 글씨가 백 년은 늦다. 딱 봐도 짝퉁.
-검신 시절 내 전각에 저런 항아리가 서른 개 있었다. 전부 진품으로.
-"손님, 그거 가짜예요. 굽 안쪽 글씨 보시면……."
-"이 꼬맹이가 어디서!"
-@vfx kind:hit
-좌판 주인이 빗자루를 치켜들었다. 빛의 속도였다.
-@set v2_hp=v2_hp-1
-비단옷 손님은 나를 위아래로 훑었다.
-해진 옷, 다 떨어진 짚신, 등에 진 약초 바구니.
-그러고는 은 닷 냥을 내고 항아리를 사 갔다.
-약초 바구니 멘 꼬맹이 말을 누가 듣겠나.
-나라도 안 듣는다. 아니, 나라면 빗자루를 먼저 들었다.
-@goto #HubNext
-# M3
-@set v2_m3=1
-@art scene:v2_alley
-뒷골목 투전판.
-패를 어디 숨기는지, 주사위에 뭘 넣는지, 누가 신호를 주는지 다 안다. 여긴 내 홈그라운드다.
-문지기가 나를 내려다봤다.
-"애는 안 받아."
-"돈 있어요. 네 닢."
-"네 닢은 돈이 아니야."
-@vfx kind:beat
-문이 쾅 닫혔다. 코앞에서.
-속임수를 백 가지나 아는 놈이 문턱도 못 넘었다.
-백한 번째 속임수는 키를 키우는 법이어야 했다.
-@goto #HubNext
-# M4
-@set v2_m4=1
-@set v2_wrist=1
-@art scene:v2_tavern
-주막 앞 팔씨름 내기.
-손목을 어느 쪽으로 꺾어야 상대 힘이 새는지, 머리는 알고 있었다.
-술 취한 짐꾼을 이겼다. 동전 스무 닢.
-@set v2_coin=v2_coin+20
-거 봐. 팔씨름은 머리로 하는 거라니까. 이 맛에 회귀한다.
-두 번째 상대는 대장장이였다.
-팔뚝이 내 허리만 했다.
-머리는 알았다. 손목이 몰랐다.
-@vfx kind:heavy
-뚝.
-@set v2_hp=v2_hp-4
-……방금 그 소리, 내 손목에서 난 거 맞지?
-@page
-@art scene:v2_yard
-@art char:n_yeoni_angry
-연이가 손목에 부목을 대 줬다.
-"바보야. 팔씨름은 왜 해. 네 팔 젓가락이잖아."
-"돈 벌려고요."
-@art char:n_yeoni_sad
-"……빚 때문에?"
-고개를 끄덕였다.
-연이는 한참 말이 없더니 부목 끈을 한 번 더 세게 당겼다.
-"아파요, 사저."
-@art char:n_yeoni_angry
-"아프라고 묶은 거야."
-@goto #Day5
-# HubNext
-@goto #Hub if:v2_day<3
-@goto #Bump if:v2_wrist==0
+@gosub V2_DAYS#Day
+@gosub V2_DAYS#Day
+@gosub V2_DAYS#Day
+@goto #Bump if:v2_wrist==0&&v2_m2==1
 @goto #Day5
 # Bump
 @page

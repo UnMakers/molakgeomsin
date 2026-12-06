@@ -50,6 +50,9 @@ public static class MolakV2Chapters
         for (int i = 0; i < Keys.Length; i++) MolakStats.Set(Keys[i], Preset[ch, i]);
         // 이야기 갈래 표시: 그 화 앞에서 나왔을 법한 것만
         MolakStats.Set("v2_grab", 0f);
+        foreach (var k in new[] { "v2_life", "v2_day", "v2_trap", "v2_help", "v2_alarm", "v2_sober", "v2_k_back", "v2_k_count", "v2_k_takjin", "v2_m1", "v2_m2", "v2_m4", "v2_wrist", "v2_ready", "v2_gmcost", "v2_r" }) MolakStats.Set(k, 0f);   // 2026-12-07 나날
+        MolakStats.Set("v2_life", ch >= 7 ? 2f : 1f);
+        if (ch == 9) { MolakStats.Set("v2_trap", 1f); MolakStats.Set("v2_help", 1f); MolakStats.Set("v2_sober", 1f); MolakStats.Set("v2_k_back", 1f); }   // 장 고르기로 그믐에 바로 가면 대비를 갖춘 판으로
         if (ch >= 9) MolakStats.Set("v2_tellall", 1f);
         if (ch >= 16) MolakStats.Set("v2_sulsorry", 0f);
         MolakStats.Set("v2_oldsword", 0f);

@@ -1,0 +1,631 @@
+; ===== 나날 — 그믐까지 이레를 사는 하루 =====
+; @gosub V2_DAYS#Day 로 하루를 산다. 하루에 한 곳을 고르고, 그곳에서 일이 하나 벌어진다.
+; v2_life: 1 첫 이레(3화) · 2 이상 두 번째부터(7화~). 앎(v2_k_*)과 검의는 죽어도 남는다.
+; 그믐 판정에 쓰는 것: v2_trap(뒷길 덫) v2_help(장터 짐꾼) v2_sober(사부 맨정신) v2_k_count(열둘) v2_k_takjin(탁진 손버릇) 식구 정 검의 혈기
+# Day
+@set v2_day=v2_day+1
+@set v2_dday=7-v2_day
+@page
+@art scene:v2_yard
+@art char:none
+@print "<color=#C9B58E>— 그믐까지 {v2_dday}일 —</color>"
+@goto #Faint if:v2_hp<=2
+@set v2_r=random(1,4)
+@print "아침부터 진우 사형이 마당을 쓸었다. 빗자루 소리가 기침 소리보다 컸다." if:v2_r==1
+@print "부엌에서 연이가 동전을 또 셌다. 몇 번을 세어도 늘지 않는 소리가 났다." if:v2_r==2
+@print "곽두가 우물가에서 웃통을 벗고 물을 끼얹었다. 아침부터 근육 자랑이다." if:v2_r==3
+@print "눈을 뜨자마자 손가락부터 꼽았다. 그믐은 하루도 안 미뤄 준다." if:v2_r==4
+@print "어제 꺾인 손목이 욱신거렸다. 부목 끈이 연이 솜씨라 유난히 단단했다." if:v2_wrist==1
+오늘은 어디로 갈까.
+@choice "마당 — 물러섬 수련" goto:#Yard
+@choice "장터 — 돈 벌 궁리" goto:#Market
+@choice "뒷산 — 약초 캐기" goto:#Hill
+@choice "식구 곁 — 오늘은 집에 붙어 있는다" goto:#Fam
+@choice "산 아래 — 흑호방 동태를 살핀다" goto:#Spy
+@choice "쉰다 — 몸부터 추스른다" goto:#Rest
+@stop
+
+# Faint
+몸을 일으키다가 도로 고꾸라졌다.
+@vfx kind:beat
+눈앞이 노랬다. 열다섯 살 몸이 파업을 했다.
+@page
+@art scene:v2_room
+@art char:n_yeoni_angry
+"하루 종일 누워 있어. 일어나면 다리 부러뜨린다."
+연이가 이마에 젖은 수건을 철썩 얹었다.
+몸으로 하루를 통째로 갚았다. 그믐까지 날이 얼마 없는데.
+@set v2_hp=7
+@set v2_aff_yeoni=v2_aff_yeoni+1
+@return
+
+# Rest
+@page
+@art scene:v2_room
+@art char:none
+@set v2_hp=v2_hp+4
+@set v2_hp=v2_hpmax if:v2_hp>v2_hpmax
+@set v2_r=random(1,3)
+@print "하루를 그냥 누워 보냈다. 천하제일검 시절엔 누워 있는 법을 몰랐다. 이 몸은 그걸 가르쳐 준다." if:v2_r==1
+@print "낮잠을 잤다. 깨 보니 누가 이불을 덮어 놓고 갔다. 소매에서 짠 국 냄새가 났다. 진우 사형이다." if:v2_r==2
+@print "툇마루에 누워 구름만 봤다. 그믐까지 날을 세다가, 세는 것도 그만뒀다." if:v2_r==3
+몸이 좀 풀렸다.
+@return
+
+; ---------------------------------------------------------------- 마당
+# Yard
+@set v2_hp=v2_hp-2
+@set v2_r=random(1,3)
+@goto #Y3 if:v2_r==3&&v2_coin>=20
+@goto #Y2 if:v2_r==2
+@goto #Y1
+
+# Y1
+@page
+@art scene:v2_yard
+@art char:n_jinu
+진우 사형이 금 간 목검을 내밀었다.
+"오늘도 물러섬. 백 번."
+반 보 물러서고, 목검을 들고. 또 반 보.
+쉰 번째쯤 사형이 기침을 시작했다. 그래도 멈추지 않았다.
+앞으로 찌르던 손이 또 근질거렸다.
+@choice "같이 백 번을 채운다 — 사형 기침이 멎을 때까지" goto:#Y1a
+@choice "혼자 앞으로 찔러 본다 — 손이 근질거려서" goto:#Y1b
+@stop
+# Y1a
+백 번을 채웠다. 사형은 아흔일곱 번째에 기침을 하다 주저앉았고, 나도 따라 앉았다.
+@art char:n_jinu_smile
+"……막내야, 너 오늘 좀 늘었다."
+"사형이 옆에서 해서요."
+사형 귀가 빨개졌다. 이 사람은 칭찬에 약하다.
+@set v2_gae=v2_gae+4
+@set v2_aff_jinu=v2_aff_jinu+1
+@return
+# Y1b
+목검을 앞으로 쭉 뻗었다. 시원했다.
+@art char:n_jinu_sad
+"막내야, 그거 우리 검 아니야."
+알아요. 알면서 해 봤어요.
+손은 시원했는데 등 뒤가 휑했다. 이상한 기분이었다.
+@set v2_gae=v2_gae+1
+@set v2_hyeol=v2_hyeol+1
+@return
+
+# Y2
+@page
+@art scene:v2_yard
+@art char:n_gwakdu_smile
+"막내! 한 판 붙자. 요즘 물지게 좀 진다며?"
+곽두가 주먹을 풀며 다가왔다. 송곳니가 비뚤게 웃었다.
+저 주먹 한 방이면 열다섯 살 몸은 담장까지 날아간다.
+@choice "물러섬으로 버틴다 — 반 보씩 피한다" goto:#Y2a
+@choice "주먹을 옆으로 흘린다 — 받아넘긴다" goto:#Y2b if:v2_gae>=20
+@choice "배 아프다고 빠진다" goto:#Y2c
+@stop
+# Y2a
+반 보 물러섰다. 주먹이 코앞을 지나갔다. 또 반 보.
+열 번을 피하고 열한 번째에 엉덩방아를 찧었다.
+@art char:n_gwakdu
+"오, 열 번! 어제는 세 번이었잖아."
+곽두가 손을 내밀어 나를 일으켰다. 손바닥이 장작처럼 단단했다.
+@set v2_gae=v2_gae+3
+@set v2_hp=v2_hp-1
+@set v2_aff_gwak=v2_aff_gwak+1
+@return
+# Y2b
+주먹이 오는 결을 따라 손목을 얹고, 옆으로 흘렸다.
+곽두가 제 힘에 끌려 두 걸음 앞으로 쏟아졌다.
+@art char:n_gwakdu_angry
+"……뭐야, 방금 그거."
+"사형 힘이에요. 저는 길만 터 줬어요."
+@art char:n_gwakdu_smile
+"한 번 더! 한 번만 더!"
+그날 해 질 때까지 곽두는 스무 번을 쏟아졌다. 쏟아질 때마다 웃었다.
+@set v2_gae=v2_gae+4
+@set v2_aff_gwak=v2_aff_gwak+2
+@return
+# Y2c
+"아, 배가…… 사형, 저 오늘 배가."
+@art char:n_gwakdu
+"점심에 국 먹었구나. 그럼 어쩔 수 없지."
+진우 사형 국이 이럴 땐 쓸모가 있다.
+@set v2_hp=v2_hp+2
+@return
+
+# Y3
+@page
+@art scene:v2_night
+@art char:n_jinu_sad
+밤에 목검을 들고 나가 보니 진우 사형이 먼저 나와 있었다.
+기침이 길었다. 소매로 입을 막고, 막은 소매를 뒤로 감췄다.
+"……안 자고 뭐 해, 막내."
+산 아래 의원 약 한 첩이면 동전 스무 닢이다.
+@choice "약값을 보탠다 — \"사형, 이걸로 약 한 첩 지어 드세요.\"" goto:#Y3a if:v2_coin>=20
+@choice "등을 두드려 준다 — 말없이" goto:#Y3b
+@stop
+# Y3a
+"사형, 이걸로 약 한 첩 지어 드세요."
+@art char:n_jinu_angry
+"막내 돈을 내가 왜 받아."
+"빌려 드리는 거예요. 이자는 흑호방보다 싸게 쳐 드릴게요."
+@art char:n_jinu_smile
+사형이 웃다가 또 기침을 했다. 그래도 동전은 받았다.
+@set v2_coin=v2_coin-20
+@set v2_aff_jinu=v2_aff_jinu+2
+@set v2_hp=v2_hp+1
+@return
+# Y3b
+말없이 등을 두드렸다. 사형 등은 보기보다 얇았다.
+@art char:n_jinu_smile
+"……고맙다. 들어가 자."
+그날 밤 같이 물러섬을 쉰 번 했다. 사형은 끝까지 기침을 참았다.
+@set v2_aff_jinu=v2_aff_jinu+1
+@set v2_gae=v2_gae+2
+@return
+
+; ---------------------------------------------------------------- 장터
+# Market
+@set v2_hp=v2_hp-1
+@goto #M2 if:v2_life==1&&v2_m2==0
+@set v2_r=random(1,3)
+@goto #J3 if:v2_r==3&&v2_help==0
+@goto #J2 if:v2_r==2
+@goto #J1
+
+# J1
+@page
+@art scene:v2_market2
+@art char:n_yeoni_smile
+연이를 따라 장터를 돌았다.
+"잘 봐. 의원은 감초가 모자라. 약재상은 감초가 남고 당귀가 모자라. 그러니까……."
+@print "다 아는 얘기였다. 그래도 고개를 끄덕였다. 지난번엔 이 아이 뒤통수만 봤다. 이번엔 얼굴을 봤다." if:v2_life>=2
+연이는 신나면 말이 빨라지고, 흥정에서 이기면 코를 찡긋한다.
+@choice "짐꾼 노릇을 한다 — 셈은 사저한테 맡긴다" goto:#J1a
+@choice "흥정에 끼어든다 — \"아저씨, 이거 다음 달엔 두 배 뛰어요.\"" goto:#J1b
+@stop
+# J1a
+감초 자루를 지고 장터를 세 바퀴 돌았다. 셈은 연이가 다 했다.
+@art char:n_yeoni_smile
+"오늘 서른 닢. 너 짐은 잘 지더라."
+칭찬인지 아닌지 모르겠지만 일단 받았다.
+@set v2_coin=v2_coin+30
+@set v2_aff_yeoni=v2_aff_yeoni+1
+@return
+# J1b
+"아저씨, 당귀 이거 다음 달엔 두 배 뛰어요. 지금 사 두세요."
+약재상이 눈을 끔뻑였다. 그러고는 정말 두 자루를 샀다.
+@art char:n_yeoni_angry
+"……너 그걸 어떻게 알아?"
+"그냥 그럴 것 같아서요."
+@art char:n_yeoni
+연이가 나를 한참 봤다. 돈은 많이 벌었는데 사저 눈이 가늘어졌다.
+@set v2_coin=v2_coin+45
+@set v2_hyeol=v2_hyeol+1
+@return
+
+# J2
+@page
+@art scene:v2_tavern
+@art char:none
+주막 앞에서 팔씨름 내기가 한창이었다. 한 판에 동전 스무 닢.
+@print "지난번에 여기서 손목이 나갔다. 머리는 알고 손목은 몰랐던 그 판이다." if:v2_wrist==1
+손목을 어느 쪽으로 꺾어야 상대 힘이 새는지, 머리는 안다.
+@choice "판에 낀다 — 팔씨름은 머리로 하는 거다" goto:#J2a if:v2_wrist==0
+@choice "허리로 받는다 — 팔 대신 물러섬으로 버틴다" goto:#J2b if:v2_gae>=15
+@choice "구경만 한다" goto:#J2c
+@stop
+# J2a
+@goto #M4 if:v2_life==1&&v2_m4==0
+@set v2_r=random(1,2)
+@goto #J2a2 if:v2_r==2
+술 취한 짐꾼을 이겼다. 동전 스무 닢.
+거 봐. 팔씨름은 머리로 하는 거라니까.
+@set v2_coin=v2_coin+20
+@return
+# J2a2
+두 번째 상대 팔뚝이 내 허리만 했다. 손등이 판에 쾅 박혔다.
+@vfx kind:hit
+@set v2_hp=v2_hp-3
+머리는 알았다. 손목이 몰랐다. 또.
+@return
+# J2b
+팔로 버티지 않고 허리를 돌렸다. 상대 힘이 옆으로 새 나갔다.
+@vfx kind:beat
+짐꾼 손등이 판에 닿았다. 구경꾼들이 와 소리를 질렀다.
+꼬맹이가 팔씨름을 허리로 이긴다며 판이 두 번 더 돌았다.
+@set v2_coin=v2_coin+40
+@set v2_gae=v2_gae+1
+@return
+# J2c
+구경만 했다. 남의 손목 꺾이는 소리는 들을 만했다.
+@set v2_hp=v2_hp+1
+@return
+
+# J3
+@page
+@art scene:v2_market
+@art char:none
+국밥집 할멈이 좌판을 닦다가 한숨을 쉬었다.
+"자릿세 낼 날이 코앞인데, 손님이 없어."
+할멈 아들 셋이 장터 짐꾼이다. 어깨가 곽두만 한 놈들.
+@choice "자릿세를 보탠다 — \"할머니, 이거 국밥값 미리 낼게요.\"" goto:#J3a if:v2_coin>=30
+@choice "국밥 한 그릇만 팔아 준다" goto:#J3b
+@stop
+# J3a
+"할머니, 이거 국밥값 미리 낼게요. 한 달 치요."
+할멈이 동전을 세다가 고개를 들었다.
+"청운산 막내구나. ……우리 아들놈들한테 일러 두마. 그 산에 무슨 일 나면 뛰어가라고."
+@set v2_coin=v2_coin-30
+@set v2_help=1
+@return
+# J3b
+국밥을 한 그릇 먹었다. 짜지 않은 국은 오랜만이었다.
+@set v2_coin=v2_coin-2 if:v2_coin>=2
+@set v2_hp=v2_hp+1
+@return
+
+; ---------------------------------------------------------------- 뒷산
+# Hill
+@set v2_hp=v2_hp-1
+@goto #M1 if:v2_life==1&&v2_m1==0
+@goto #H3 if:v2_k_back>=1&&v2_trap==0
+@set v2_r=random(1,2)
+@goto #H2 if:v2_r==2
+@goto #H1
+
+# H1
+@page
+@art scene:v2_backyard
+@art char:none
+뒷산 비탈에 당귀가 널려 있었다.
+연이 말로는 한 뿌리에 동전 세 닢.
+@choice "깊이 들어간다 — 큰 뿌리는 그늘에 있다" goto:#H1a
+@choice "가까운 데서만 캔다" goto:#H1b
+@stop
+# H1a
+그늘진 골짜기까지 들어갔다. 굵은 뿌리가 쏟아졌다. 다리도 같이 쏟아졌다.
+@set v2_coin=v2_coin+25
+@set v2_hp=v2_hp-2
+@return
+# H1b
+가까운 비탈만 훑었다. 바구니 반쯤 찼다.
+@set v2_coin=v2_coin+12
+@return
+
+# H2
+@page
+@art scene:v2_cave
+@art char:none
+@bgm mood:hush
+약초를 캐다 보니 그 동굴 근처였다.
+바람 소리에 목소리가 섞였다.
+「받아라. 쥐기만 하면 그믐 따위.」
+혈검이다. 동굴에 두고 왔는데 목소리는 여기까지 온다.
+@choice "귀를 막고 돌아선다" goto:#H2a
+@choice "동굴 앞까지 가서 한마디 한다 — \"영감, 시끄러워.\"" goto:#H2b
+@stop
+# H2a
+돌아섰다. 등 뒤에서 혀 차는 소리가 났다. 검도 혀를 찬다.
+산을 내려오며 물러섬을 한 번 했다. 왠지 그러고 싶었다.
+@set v2_hyeol=v2_hyeol-1 if:v2_hyeol>=1
+@set v2_gae=v2_gae+1
+@bgm mood:homev2
+@return
+# H2b
+"영감, 시끄러워."
+「그 꼴로 그믐을 막겠다고? 열둘이다. 너는 하나고.」
+……알아. 그러니까 하나로 안 막을 거야.
+말은 그렇게 했는데 돌아오는 길 내내 그 목소리가 귀에 붙어 있었다.
+@set v2_hyeol=v2_hyeol+2
+@bgm mood:homev2
+@return
+
+# H3
+@page
+@art scene:v2_backyard
+@art char:none
+흑호방이 올라온다는 뒷길 비탈에 섰다.
+좁다. 한 번에 둘이 겨우 지나간다. 위에는 굴러 내릴 만한 돌이 수북했다.
+@choice "돌무더기 덫을 놓는다 — 줄 하나 당기면 쏟아지게" goto:#H3a
+@choice "길만 봐 두고 내려온다" goto:#H3b
+@stop
+# H3a
+해 질 때까지 돌을 쌓고 칡줄을 엮었다. 손바닥이 다 까졌다.
+줄 하나만 당기면 비탈이 통째로 쏟아진다.
+검신이 산에서 돌 쌓고 있다. 천하가 알면 웃겠지. 그래도 이게 열다섯 살의 칼이다.
+@set v2_trap=1
+@set v2_hp=v2_hp-2
+@return
+# H3b
+길만 눈에 담고 내려왔다. 쓸 수 있는 땅이다. 손이 모자랄 뿐.
+@return
+
+; ---------------------------------------------------------------- 식구
+# Fam
+@set v2_hp=v2_hp+1
+@set v2_r=random(1,3)
+@goto #F3 if:v2_r==3&&v2_sober==0
+@goto #F2 if:v2_r==2
+@goto #F1
+
+# F1
+@page
+@art scene:v2_room
+@art char:n_yeoni_sad
+부엌에서 연이가 또 동전을 세고 있었다. 입술을 깨물고.
+"……안 모여. 아무리 세도."
+@choice "같이 셈해 준다 — 옆에 앉는다" goto:#F1a
+@choice "동전을 보탠다 — \"사저, 이것도 넣어요.\"" goto:#F1b if:v2_coin>=15
+@stop
+# F1a
+옆에 앉아 같이 셌다. 열네 살 셈이 나보다 빨랐다.
+@art char:n_yeoni_smile
+"너 셈은 왜 이렇게 느려?"
+"사저가 너무 빠른 거예요."
+연이가 코를 찡긋했다. 동전은 그대로인데 얼굴은 좀 펴졌다.
+@set v2_aff_yeoni=v2_aff_yeoni+1
+@return
+# F1b
+"사저, 이것도 넣어요."
+@art char:n_yeoni_angry
+"……이거 어디서 났어. 훔쳤어?"
+"벌었어요."
+@art char:n_yeoni_smile
+연이가 동전을 한 닢씩 세다가 고개를 숙였다. 귀 끝이 빨갰다.
+@set v2_coin=v2_coin-15
+@set v2_aff_yeoni=v2_aff_yeoni+2
+@return
+
+# F2
+@page
+@art scene:v2_yard
+@art char:n_gwakdu
+곽두가 장작을 패다 말고 도끼 자루에 턱을 괴었다.
+"막내야. 표국은 몇 살부터 받아 주냐."
+"……스물이요?"
+"삼 년 남았네."
+그 팔이 그믐 지나서도 붙어 있어야 갈 수 있는 길이다.
+@choice "꿈 얘기를 끝까지 들어 준다" goto:#F2a
+@choice "같이 장작을 팬다 — \"사형, 도끼는 허리로 내리는 거예요.\"" goto:#F2b
+@stop
+# F2a
+곽두는 표사 깃발 색부터 신부 얼굴까지 다 말했다. 신부 얼굴은 아직 없었다.
+@art char:n_gwakdu_smile
+"웃지 마. 진짜 갈 거야."
+"안 웃었어요."
+웃었다. 좋아서.
+@set v2_aff_gwak=v2_aff_gwak+1
+@return
+# F2b
+"도끼는 허리로 내리는 거예요."
+@art char:n_gwakdu_angry
+"막내가 나를 가르쳐?"
+그러더니 허리로 내렸다. 장작이 쩍 갈라졌다.
+@art char:n_gwakdu_smile
+"……어? 된다?"
+@set v2_aff_gwak=v2_aff_gwak+1
+@set v2_gae=v2_gae+1
+@set v2_hp=v2_hp-1
+@return
+
+# F3
+@page
+@art scene:v2_room
+@art char:n_seokun
+사부가 툇마루 밑에 술병을 숨기고 있었다. 들켰다는 얼굴로 나를 봤다.
+"……약이다."
+그믐날 사부가 취해 있으면 마당에서 칼 하나가 모자란다.
+@choice "술병을 감춘다 — \"사부님, 이 약은 그믐 지나고 드세요.\"" goto:#F3a
+@choice "옆에 앉아 한 잔 따라 드린다" goto:#F3b
+@stop
+# F3a
+"사부님, 이 약은 그믐 지나고 드세요."
+술병을 품에 안고 도망쳤다. 등 뒤에서 사부가 웃었다.
+@art char:n_seokun_smile
+"……고얀 놈. 그믐까지만이다."
+@set v2_sober=1
+@set v2_aff_seok=v2_aff_seok+1
+@return
+# F3b
+한 잔 따라 드렸다. 사부가 말없이 마셨다.
+@art char:n_seokun_sad
+"막내야. 빚은 어른이 지는 거다. 너는 신경 쓰지 마라."
+신경 쓰지 말라는 사람 얼굴이 제일 신경 쓰였다.
+@set v2_aff_seok=v2_aff_seok+1
+@return
+
+; ---------------------------------------------------------------- 산 아래
+# Spy
+@set v2_hp=v2_hp-1
+@set v2_r=random(1,3)
+@goto #S1 if:v2_k_back==0&&v2_r<=2
+@goto #S3 if:v2_r==3&&v2_k_takjin==0
+@goto #S2
+
+# S1
+@page
+@art scene:v2_alley
+@art char:none
+@bgm mood:gangv2
+흑호방 졸개들이 주막 뒷마당에서 술판을 벌였다.
+담 밑에 쪼그려 앉았다. 열다섯 살 몸은 이럴 때만 쓸모가 있다. 작다.
+@choice "숨어서 엿듣는다" goto:#S1a
+@choice "술을 사 들고 끼어든다 — \"아저씨들, 한 잔 받으세요.\"" goto:#S1b if:v2_coin>=20
+@stop
+# S1a
+"그믐 밤엔 큰길 말고 뒷길로 간대. 청운산 놈들 큰길만 볼 거라고."
+"방주님 머리 하나는 귀신이야."
+……뒷길. 마흔아홉 번 사는 동안 그 얘기는 한 번도 안 들었다. 들을 생각을 안 했으니까.
+@set v2_k_back=1
+@bgm mood:homev2
+@return
+# S1b
+"아저씨들, 한 잔 받으세요. 형님들 얘기 들으러 왔어요."
+"이 꼬맹이 봐라. 싹수가 있네."
+술이 세 순배 돌자 입이 풀렸다.
+"그믐엔 뒷길로 열둘이 간다. 앞장은 방주님, 도끼는 덕팔이."
+열둘. 뒷길. 도끼. 다 들었다.
+@set v2_coin=v2_coin-20
+@set v2_k_back=1
+@set v2_k_count=1
+@bgm mood:homev2
+@return
+
+# S2
+@page
+@art scene:v2_alley
+@art char:none
+@bgm mood:gangv2
+@vfx kind:clash
+"거기 누구야!"
+들켰다. 졸개 둘이 골목 끝에서 달려왔다.
+@choice "물러섬으로 빠져나간다 — 반 보씩, 벽을 등지고" goto:#S2a if:v2_gae>=10
+@choice "냅다 뛴다" goto:#S2b
+@stop
+# S2a
+반 보 물러서며 몸을 틀었다. 앞놈 손이 허공을 잡았다. 또 반 보.
+둘이 서로 머리를 박는 사이 담을 넘었다.
+뒤로 물러서기만 하는 검이 도망칠 땐 꽤 쓸 만하다.
+@set v2_gae=v2_gae+2
+@bgm mood:homev2
+@return
+# S2b
+뛰었다. 열다섯 살 다리로. 골목 세 개를 지나서야 따돌렸다.
+@vfx kind:hit
+담을 넘다 정강이가 까졌다.
+@set v2_hp=v2_hp-3
+@bgm mood:homev2
+@return
+
+# S3
+@page
+@art scene:v2_gang
+@art char:n_takjin
+흑호방 본채 담 너머로 탁진이 보였다. 툇마루에서 셈을 하고 있었다.
+손가락이 길었다. 셈알을 튕길 때마다 검지가 먼저 나가고 엄지가 뒤따랐다.
+싸울 때도 저 순서일 것이다. 사람 버릇은 셈판에서 다 나온다.
+@set v2_k_takjin=1
+@bgm mood:homev2
+@return
+
+; ---------------------------------------------------------------- 첫 이레에만: 회귀자의 특권(3화)
+# M1
+@set v2_m1=1
+@page
+@art scene:v2_falls
+@art char:none
+뒷산 폭포. 폭포 뒤 바위틈에 백 년 묵은 산삼이 있다.
+열두 번째 삶, 마흔 살쯤에 캐 먹은 놈이다. 맛은 기억 안 나도 자리는 기억난다.
+바위틈을 뒤졌다. 있긴 있었다.
+손톱만 한 싹이.
+……아.
+그때 캔 백 년 묵은 산삼은, 지금은 갓 올라온 새싹이다. 스물다섯 해가 모자랐다.
+회귀자의 특권 같은 소리 하네.
+@return
+
+# M2
+@set v2_m2=1
+@page
+@art scene:v2_market
+@art char:none
+골동품 좌판에서 비단옷 손님이 청자 항아리를 두고 흥정 중이었다.
+가짜다. 굽 안쪽 글씨가 백 년은 늦다.
+"손님, 그거 가짜예요. 굽 안쪽 글씨 보시면……."
+"이 꼬맹이가 어디서!"
+@vfx kind:hit
+좌판 주인이 빗자루를 치켜들었다. 빛의 속도였다.
+@set v2_hp=v2_hp-1
+비단옷 손님은 은 닷 냥을 내고 항아리를 사 갔다.
+약초 바구니 멘 꼬맹이 말을 누가 듣겠나. 나라도 빗자루를 먼저 들었다.
+@return
+
+# M4
+@set v2_m4=1
+@set v2_wrist=1
+술 취한 짐꾼을 이겼다. 동전 스무 닢.
+@set v2_coin=v2_coin+20
+거 봐. 팔씨름은 머리로 하는 거라니까.
+두 번째 상대는 대장장이였다. 팔뚝이 내 허리만 했다.
+머리는 알았다. 손목이 몰랐다.
+@vfx kind:heavy
+뚝.
+@set v2_hp=v2_hp-4
+……방금 그 소리, 내 손목에서 난 거 맞지?
+@page
+@art scene:v2_yard
+@art char:n_yeoni_angry
+연이가 손목에 부목을 대 줬다.
+"바보야. 팔씨름은 왜 해. 네 팔 젓가락이잖아."
+"돈 벌려고요."
+@art char:n_yeoni_sad
+"……빚 때문에?"
+고개를 끄덕였다. 연이는 부목 끈을 한 번 더 세게 당겼다.
+"아파요, 사저."
+@art char:n_yeoni_angry
+"아프라고 묶은 거야."
+@return
+
+; ---------------------------------------------------------------- 점검용: 사흘을 잇달아 산다(MolakProbe)
+# Test
+@gosub #Day
+@gosub #Day
+@gosub #Day
+@gosub #Judge
+@print "점검 끝 · 준비 {v2_ready} · 기력 {v2_hp} · 검의 {v2_gae} · 동전 {v2_coin} · 뒷길 {v2_k_back} · 덫 {v2_trap}"
+@stop
+
+; ---------------------------------------------------------------- 그믐 판정 (9화 첫머리에서 부른다)
+# Judge
+@set v2_ready=0
+@set v2_ready=v2_ready+2 if:v2_trap>=1
+@set v2_ready=v2_ready+1 if:v2_help>=1
+@set v2_ready=v2_ready+1 if:v2_alarm>=1
+@set v2_ready=v2_ready+1 if:v2_sober>=1
+@set v2_ready=v2_ready+1 if:v2_k_count>=1
+@set v2_ready=v2_ready+1 if:v2_k_takjin>=1
+@set v2_ready=v2_ready+1 if:v2_aff_jinu>=3
+@set v2_ready=v2_ready+1 if:v2_aff_gwak>=3
+@set v2_ready=v2_ready+1 if:v2_aff_yeoni>=3
+@set v2_ready=v2_ready+1 if:v2_gae>=30
+@set v2_ready=v2_ready-1 if:v2_hyeol>=8
+@set v2_gmcost=0
+@set v2_gmcost=1 if:v2_ready<=4
+@return
+
+; ---------------------------------------------------------------- 그믐에 무너졌을 때
+# Lose
+@page
+@art scene:v2_raid
+@art char:none
+@bgm mood:fightv2
+넷이 마름모로 섰다. 거기까지는 지난번과 달랐다.
+@print "그런데 횃불이 뒤에서도 올라왔다. 뒷길이었다. 등 뒤가 열렸다." if:v2_trap==0
+@print "비탈에서 돌이 쏟아져 뒷길이 막혔다. 그래도 앞에서 밀고 들어오는 수가 너무 많았다." if:v2_trap>=1
+@print "사부는 툇마루에서 술병을 끌어안고 일어나지 못했다. 칼 하나가 모자랐다." if:v2_sober==0
+@print "징 소리 하나 없었다. 산 아래에선 아무도 이 마당에 무슨 일이 나는지 몰랐다." if:v2_help==0
+@print "곽두 사형이 마름모를 깨고 뛰쳐나갔다. 붙잡을 말이 안 닿았다." if:v2_aff_gwak<3
+@print "연이가 방망이를 놓쳤다. 손이 떨려서였다." if:v2_aff_yeoni<3
+@vfx kind:heavy
+마름모 한 귀가 무너지자 나머지는 금방이었다.
+@set v2_hp=0
+@black text:"등이 차가웠다.|이번에도 혼자는 아니었다.|그래서 더 아팠다." hold:2.4 red:true
+@page
+@art scene:v2cg_oldman
+@art char:none
+@bgm mood:rainv2
+"받아라……."
+또 이 동굴이다.
+「몇 번을 해도 같다. 쥐어라.」
+아니. 같지 않았다. 마름모는 섰다. 모자란 게 뭐였는지도 봤다.
+@print "뒷길이었다. 그 길을 막아야 한다." if:v2_trap==0
+@print "사부 술병부터 감춰야 한다." if:v2_sober==0
+@print "장터에 사람을 심어 둬야 한다. 징 한 번이면 된다." if:v2_help==0
+@print "식구들 곁에 더 붙어 있어야 했다. 등을 맡기려면 먼저 등을 내줘야 한다." if:v2_aff_gwak<3
+깨친 것은 남는다. 본 것도 남는다.
+@set v2_life=v2_life+1
+@set v2_trap=0
+@set v2_help=0
+@set v2_alarm=0
+@set v2_sober=0
+@black text:"— 다시, 그 동굴 —" hold:1.4
+@goto V2_07#Again

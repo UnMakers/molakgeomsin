@@ -14,6 +14,22 @@
 @set v2_aff_jinu=0
 @set v2_aff_yeoni=0
 @set v2_aff_gwak=0
+@set v2_life=1
+@set v2_day=0
+@set v2_trap=0
+@set v2_help=0
+@set v2_alarm=0
+@set v2_sober=0
+@set v2_k_back=0
+@set v2_k_count=0
+@set v2_k_takjin=0
+@set v2_m1=0
+@set v2_m2=0
+@set v2_m4=0
+@set v2_wrist=0
+@set v2_ready=0
+@set v2_gmcost=0
+@set v2_r=0
 @art scene:v2_hall
 @art char:none
 @chapter text:"떡" sub:"0화" desc:"천하제일검의 마지막 간식"
