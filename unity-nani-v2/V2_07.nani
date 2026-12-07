@@ -11,6 +11,7 @@
 @set v2_aff_yeoni=0
 @set v2_aff_seok=0
 @set v2_pig=0
+@set v2_aff_soa=0
 @art scene:v2_cave
 @art char:none
 @chapter text:"두 번째 동굴" sub:"7화" desc:"죽어도 남는 것"
@@ -46,8 +47,17 @@
 @set v2_aff_gwak=0
 @set v2_aff_yeoni=0
 @set v2_aff_seok=0
+@set v2_aff_soa=0
 @set v2_pig=0
 @set v2_wrist=0
+@set v2_poison=0
+@set v2_soa_told=0
+@set v2_soa_wait=0
+@set v2_soa_sword=0
+@set v2_gwak_hurt=0
+@set v2_mgwak_done=0
+@set v2_myeoni_done=0
+@set v2_gm_end=0
 @page
 @art scene:v2_cave
 @art char:n_jinu_angry
@@ -55,12 +65,48 @@
 "천아, 내 뒤로 와."
 이번에도 냉큼 사형 뒤로 갔다. 이 말은 몇 번을 들어도 좋다.
 @page
+@art scene:v2_rainpath
+@art char:none
+사형 등에 업혀 산을 내려가며 지난 이레를 하나씩 꼽아 봤다.
+같은 날을 같은 손으로 살면 같은 것밖에 못 얻는다. 그래도 넋에 남은 하루하루를 몸은 기억하고 있었다. 이미 산 날은 빠르다.
+@choice "처음부터 다시 산다 — 이레 전부를 새로 고른다" goto:#G0
+@choice "넷째 날 밤부터 — 그 전까지는 지난번 손 그대로" goto:#G1 if:v2_snap1==1
+@choice "여섯째 날 밤부터 — 그믐 전날까지 지난번 손 그대로" goto:#G2 if:v2_snap2==1
+@stop
+# G0
+@page
 @art scene:v2_well
 @art char:none
 @bgm mood:homev2
 이백 동은 오후 안에 다 길었다. 허리가 먼저 돌았다.
 식구들은 또 처음 보는 얼굴로 나를 봤다. 처음부터 다시 쌓아야 한다. 이번엔 어디부터 쌓을지 안다.
 @goto #Days
+# G1
+@gosub V2_DAYS#Restore1
+@page
+@art scene:v2_well
+@art char:none
+@bgm mood:homev2
+첫날은 물 이백 동. 허리를 돌려 오후 안에 끝냈다. 둘째 날, 셋째 날도 지난번 그 길을 그대로 걸었다.
+@print "뒷길 비탈에 돌을 쌓았다. 이번에도 줄 하나에 비탈이 쏟아지게 됐다." if:v2_trap>=1
+@print "짐꾼 삼형제에게 청운산 이름을 다시 심었다." if:v2_help>=1
+@print "사부의 술병을 이불 속에 다시 묻었다." if:v2_sober>=1
+@print "식구들 얼굴은 또 처음 보는 얼굴이었지만, 같은 말을 하자 같은 웃음이 돌아왔다."
+주사위는 다시 굴렀다. 넷째 날 해가 질 무렵, 나는 지난번과 같은 자리에 서 있었다.
+@goto #Night
+# G2
+@gosub V2_DAYS#Restore2
+@page
+@art scene:v2_yard
+@art char:none
+@bgm mood:homev2
+여섯 날이 빠르게 지나갔다. 몸이 먼저 길을 알았다.
+@print "뒷길 덫은 다시 쌓였다." if:v2_trap>=1
+@print "장터의 어깨 셋은 다시 청운산 편이 됐다." if:v2_help>=1
+@print "사부는 다시 맹물을 마셨다." if:v2_sober>=1
+@print "그 아이와는 다시 강가에서 칼을 맞대었다." if:v2_aff_soa>=2
+그믐 전날 밤. 같은 자리, 같은 달. 다른 건 내 손에 쌓인 것뿐이었다.
+@goto V2_08#Eve
 # Ride
 @page
 @art scene:v2_rainpath
@@ -131,20 +177,21 @@
 @art char:none
 이번엔 산삼 캐러 안 갔다. 골동품 좌판도, 투전판도 쳐다보지 않았다. 다 해 봤고 다 망했다.
 그사이 사부가 돌아왔다. 이틀째 밤, 지난번이랑 똑같이 술 냄새를 풍기며.
-닷새째 장터까지 사흘. 이번엔 그 사흘을 어디에 쓸지 안다.
+넷째 날 장터까지 사흘. 이번엔 그 사흘을 어디에 쓸지 안다.
 @print "뒷길. 지난번에 엿들은 그 길부터 막아야 한다." if:v2_k_back>=1
 @set v2_day=1
 @gosub V2_DAYS#InitLife
 @gosub V2_DAYS#Day
+@gosub #Soa2
 @gosub V2_DAYS#Day
 @gosub V2_DAYS#Day
-@set v2_day=5
-@set v2_dday=2
+@set v2_day=4
+@set v2_dday=4
 @page
 @art scene:v2_market
 @art char:n_macheolgu_angry
 @bgm mood:gangv2
-그리고 닷새째, 장터 끝에서 비명이 터졌다.
+그리고 넷째 날, 장터 끝에서 비명이 터졌다.
 "할멈, 자릿세 석 달 밀렸어."
 마철구였다. 토씨 하나 안 틀리고 똑같았다.
 @art char:n_yeoni_sad
@@ -175,7 +222,7 @@
 혈검이 물었다. 진심으로 궁금한 목소리였다.
 할 말이 없었다. 검한테 바보 소리 듣는 천하제일검. 이건 진짜 반박 불가다.
 ……아는 걸로 이기면 판이 꼬인다. 몸으로 두 번이나 배웠다.
-@black text:"— 다시, 닷새째 장터 —" hold:1.4
+@black text:"— 다시, 넷째 날 장터 —" hold:1.4
 @page
 @art scene:v2_market
 @art char:n_macheolgu_angry
@@ -243,6 +290,7 @@
 돈은 내 돈이라더니, 고기는 내 몫이란다. 이 집 경제 구조, 이해하려면 아흔두 해로는 부족하다.
 @set v2_aff_yeoni=v2_aff_yeoni+1
 # Night
+@gosub V2_DAYS#Snap1
 @page
 @art scene:v2_room
 @art char:none
@@ -258,8 +306,59 @@
 @print "혼자 돈 벌겠다고 나섰다가 손목이 부러졌다. 혼자 마철구를 망신 줬다가 혼자 칼을 맞았다." if:v2_wrist==1
 @print "혼자 돈 벌겠다고 나섰다가 빗자루에 쫓겨났다. 혼자 마철구를 망신 줬다가 혼자 칼을 맞았다." if:v2_wrist==0&&v2_m2==1
 @print "혼자 돈 벌겠다고 산을 헤집었다가 산삼 새싹 앞에서 웃었다. 혼자 마철구를 망신 줬다가 혼자 칼을 맞았다." if:v2_wrist==0&&v2_m2==0
-마흔아홉 번, 전부 혼자 했고 혼자 죽었다.
+지난 삶들은 전부 혼자 했고, 혼자 죽었다.
 혼자 하는 건 이제 질렸다.
 @vfx kind:beat
 "이번엔 혼자 안 해."
 @goto V2_08#Start
+
+; ---------------------------------------------------------------- 둘째 삶, 둘째 날 저녁: 소아를 다시 만난다
+# Soa2
+@page
+@art scene:v2_market
+@art char:n_deokpal
+@bgm mood:tensionv2
+해 질 녘, 장터 끝 골목. 같은 웃음소리가 났다.
+덕팔과 졸개 둘. 그리고 담벼락에 몰린 안대 쓴 아이.
+같은 날 같은 골목에 같은 일이 벌어지고 있었다. 이번엔 내가 무엇을 할지 안다.
+@art char:n_soa
+아이는 나를 몰랐다. 나만 그 아이를 알았다. 지난번에 들은 이름도, 사부의 검을 찾는다는 것도.
+@print "죽어 가던 마당에서 본 산 아래 불길이 떠올랐다. 이 아이는 그 밤 혼자 흑호방 본채에 들어갔다." if:v2_soa_told==1
+@choice "덕팔이 오기 전에 아이를 빼낸다 — \"이쪽이에요, 빨리!\"" goto:#X1
+@choice "이번에도 검 있는 데를 알려 준다 — 단, 혼자 가지 말라고 붙잡는다" goto:#X2
+@choice "그냥 지나친다 — 이번엔 엮이지 않는다" goto:#X3
+@stop
+# X1
+@set v2_aff_soa=v2_aff_soa+2
+골목 반대편 개구멍 쪽으로 아이 손목을 잡아끌었다.
+@art char:n_soa_angry
+"뭐야, 너! 놔!"
+"저 도끼 든 놈, 덕팔이에요. 저놈 도끼는 셋 몫이에요."
+아이가 한 번 뿌리치려다 말고 내 눈을 봤다. 진짜인지 재는 눈이었다.
+그러고는 같이 뛰었다. 개구멍을 빠져나와 강가 둑에 주저앉을 때까지.
+@art char:n_soa
+"……너 누구야. 어떻게 저놈 도끼까지 알아."
+"청운문 막내요. 단목천."
+"청운문? 그 물러서는 검?"
+지난번이랑 똑같은 말에 웃음이 나왔다. 아이가 이상한 놈 보듯 나를 봤다.
+"나는 소아. 쌍월문. ……신세 졌어. 갚을게."
+@return
+# X2
+@set v2_soa_told=1
+@set v2_aff_soa=v2_aff_soa+1
+덕팔이 물러간 뒤 골목에서 아이에게 말했다.
+"찾는 검, 흑호방주 탁진 방에 있어요. 근데 혼자 가면 죽어요."
+@art char:n_soa_angry
+"……네가 그걸 어떻게 알아."
+"그믐 전날 밤에 흑호방이 본채를 거의 비워요. 그때 같이 가요. 그 전엔 가지 마요."
+아이가 나를 한참 봤다. 처음 보는 놈이 제 사정을 다 알고 있으니 무서울 법도 했다.
+@art char:n_soa
+"……소아. 쌍월문. 그믐 전날까지만 믿어 줄게."
+혼자 가지 말라고 붙잡았다. 지난 삶들에서는 누구에게도 해 본 적 없는 말이었다.
+@set v2_soa_wait=1
+@return
+# X3
+그냥 지나쳤다. 이번엔 엮이지 않는다.
+뒤에서 쇳소리가 두 번 났다. 아이는 혼자서도 이겼다. 이번에도.
+그런데 등 뒤에서 들리는 그 쇳소리가, 이상하게 오래 귀에 남았다.
+@return

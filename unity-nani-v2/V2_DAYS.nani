@@ -5,6 +5,94 @@
 ; v2_life 1 = 첫 이레(3화), 2 이상 = 두 번째부터(7화~). 앎(v2_k_*)과 검의는 죽어도 남는다.
 ; 일 번호: 1 산삼 2 골동품 3 팔씨름(첫 이레만) 4 술판 엿듣기 5 뒷길 덫 6 짐꾼 삼형제 7 사부 술병 8 곽두 9 연이 장사 10 진우 기침 11 탁진 셈판 12 투구꽃(지난 삶의 수법)
 
+; ---------------------------------------------------------------- 갈피: 넷째 날 밤(1)·여섯째 날 밤(2) 상태를 적어 두고 되살린다
+# Snap1
+@set v2_snap1=1
+@set v2_s1_trap=v2_trap
+@set v2_s1_help=v2_help
+@set v2_s1_alarm=v2_alarm
+@set v2_s1_sober=v2_sober
+@set v2_s1_poison=v2_poison
+@set v2_s1_k_count=v2_k_count
+@set v2_s1_k_takjin=v2_k_takjin
+@set v2_s1_aff_jinu=v2_aff_jinu
+@set v2_s1_aff_gwak=v2_aff_gwak
+@set v2_s1_aff_yeoni=v2_aff_yeoni
+@set v2_s1_aff_seok=v2_aff_seok
+@set v2_s1_aff_soa=v2_aff_soa
+@set v2_s1_soa_told=v2_soa_told
+@set v2_s1_soa_wait=v2_soa_wait
+@set v2_s1_coin=v2_coin
+@set v2_s1_mgwak_done=v2_mgwak_done
+@set v2_s1_myeoni_done=v2_myeoni_done
+@set v2_s1_mjinu_done=v2_mjinu_done
+@set v2_s1_mseok_done=v2_mseok_done
+@return
+# Restore1
+@set v2_trap=v2_s1_trap
+@set v2_help=v2_s1_help
+@set v2_alarm=v2_s1_alarm
+@set v2_sober=v2_s1_sober
+@set v2_poison=v2_s1_poison
+@set v2_k_count=v2_s1_k_count
+@set v2_k_takjin=v2_s1_k_takjin
+@set v2_aff_jinu=v2_s1_aff_jinu
+@set v2_aff_gwak=v2_s1_aff_gwak
+@set v2_aff_yeoni=v2_s1_aff_yeoni
+@set v2_aff_seok=v2_s1_aff_seok
+@set v2_aff_soa=v2_s1_aff_soa
+@set v2_soa_told=v2_s1_soa_told
+@set v2_soa_wait=v2_s1_soa_wait
+@set v2_coin=v2_s1_coin
+@set v2_mgwak_done=v2_s1_mgwak_done
+@set v2_myeoni_done=v2_s1_myeoni_done
+@set v2_mjinu_done=v2_s1_mjinu_done
+@set v2_mseok_done=v2_s1_mseok_done
+@return
+# Snap2
+@set v2_snap2=1
+@set v2_s2_trap=v2_trap
+@set v2_s2_help=v2_help
+@set v2_s2_alarm=v2_alarm
+@set v2_s2_sober=v2_sober
+@set v2_s2_poison=v2_poison
+@set v2_s2_k_count=v2_k_count
+@set v2_s2_k_takjin=v2_k_takjin
+@set v2_s2_aff_jinu=v2_aff_jinu
+@set v2_s2_aff_gwak=v2_aff_gwak
+@set v2_s2_aff_yeoni=v2_aff_yeoni
+@set v2_s2_aff_seok=v2_aff_seok
+@set v2_s2_aff_soa=v2_aff_soa
+@set v2_s2_soa_told=v2_soa_told
+@set v2_s2_soa_wait=v2_soa_wait
+@set v2_s2_coin=v2_coin
+@set v2_s2_mgwak_done=v2_mgwak_done
+@set v2_s2_myeoni_done=v2_myeoni_done
+@set v2_s2_mjinu_done=v2_mjinu_done
+@set v2_s2_mseok_done=v2_mseok_done
+@return
+# Restore2
+@set v2_trap=v2_s2_trap
+@set v2_help=v2_s2_help
+@set v2_alarm=v2_s2_alarm
+@set v2_sober=v2_s2_sober
+@set v2_poison=v2_s2_poison
+@set v2_k_count=v2_s2_k_count
+@set v2_k_takjin=v2_s2_k_takjin
+@set v2_aff_jinu=v2_s2_aff_jinu
+@set v2_aff_gwak=v2_s2_aff_gwak
+@set v2_aff_yeoni=v2_s2_aff_yeoni
+@set v2_aff_seok=v2_s2_aff_seok
+@set v2_aff_soa=v2_s2_aff_soa
+@set v2_soa_told=v2_s2_soa_told
+@set v2_soa_wait=v2_s2_soa_wait
+@set v2_coin=v2_s2_coin
+@set v2_mgwak_done=v2_s2_mgwak_done
+@set v2_myeoni_done=v2_s2_myeoni_done
+@set v2_mjinu_done=v2_s2_mjinu_done
+@set v2_mseok_done=v2_s2_mseok_done
+@return
+
 # InitLife
 @set v2_a=0
 @set v2_b=0
@@ -689,6 +777,10 @@
 @set v2_ready=v2_ready+1 if:v2_aff_gwak>=3
 @set v2_ready=v2_ready+1 if:v2_aff_yeoni>=3
 @set v2_ready=v2_ready+1 if:v2_gae>=30
+@set v2_ready=v2_ready+1 if:v2_mgwak_done>=1
+@set v2_ready=v2_ready+1 if:v2_myeoni_done>=1
+@set v2_ready=v2_ready+1 if:v2_soa_sword>=1
+@set v2_ready=v2_ready+1 if:v2_aff_soa>=4
 @set v2_ready=v2_ready-1 if:v2_hyeol>=4
 @set v2_ready=v2_ready-1 if:v2_hyeol>=8
 @set v2_ready=v2_ready-1 if:v2_hyeol>=12
@@ -714,6 +806,65 @@
 마름모 한 귀가 무너지자 나머지는 금방이었다.
 @set v2_hp=0
 @black text:"등이 차가웠다.|이번에도 혼자는 아니었다.|그래서 더 아팠다." hold:2.4 red:true
+@goto #RecallB if:v2_life>=3
+; ----- 두 번째 되새김: 서른 번째 삶, 태운 편지
+@page
+@art scene:v2cg_letter
+@art char:none
+@bgm mood:hush
+캄캄한 데서 종이 타는 냄새가 났다.
+서른 번째 삶. 검신 전각의 화로 앞이었다. 손에 편지 한 통이 들려 있었다.
+겉봉에 삐뚤빼뚤한 글씨가 적혀 있었다. 청운산 막내에게.
+그때 나는 뜯지도 않았다. 청운산 막내라는 사람은 이미 오래전에 죽었다고 생각했다.
+손이 그때처럼 편지를 화로에 넣으려 했다.
+@choice "뜯어 본다 — 이번엔 끝까지 읽는다" goto:#RA1
+@choice "그때처럼 태운다 — 읽으면 버틸 수 없다" goto:#RA2
+@stop
+# RA1
+@set v2_gae=v2_gae+3
+@set v2_k_letter=1
+편지를 뜯었다. 지난 일이라 글자는 흐릿했지만, 셈하듯 또박또박 쓴 글씨는 알아볼 수 있었다.
+막내야. 나 시집간 데서 사람이 나를 때린다. 너 지금 천하제일이라며. 한 번만 와 줘. 딱 한 번만.
+끝에 덧붙여 있었다. 콩 세 알은 안 갚아도 돼.
+그 편지가 그때의 화로 속에서 다 탈 때까지 나는 무릎을 꿇고 있었다. 이미 지난 일이라 편지는 끝내 탔다.
+연이가 왜 그렇게 악착같이 셈을 하는지 알 것 같았다. 아무도 와 주지 않을 걸 아는 사람의 셈이었다.
+@goto #RecallEnd
+# RA2
+@set v2_hyeol=v2_hyeol+2
+편지가 화로 속에서 오그라들었다. 그때처럼. 아무 글자도 읽지 않았다.
+불길이 잦아들 때까지 손을 녹였다. 따뜻했다. 그 따뜻함이 싫지 않았다는 게 제일 싫었다.
+@goto #RecallEnd
+; ----- 세 번째 되새김부터: 마흔한 번째 삶, 쌍월문의 밤
+# RecallB
+@page
+@art scene:v2cg_ssangwol
+@art char:none
+@bgm mood:hush
+캄캄한 데서 불 타는 소리가 났다.
+마흔한 번째 삶. 열아홉 살. 쌍월문의 산문이 타고 있었다.
+쌍월문주의 비급이 탐났다. 문주는 짝검 한 자루로 끝까지 버텼다. 다른 한 자루는 예전에 도둑맞았다고 했다.
+문주가 쓰러지자 그 앞을 계집아이 하나가 막아섰다. 부러진 쌍검을 들고. 오른눈에 안대를 하고.
+손이 그때처럼 움직였다. 죽이지도 않고, 비키게만 하려고 가볍게.
+@vfx kind:hit
+칼끝이 왼뺨에서 귀까지 지나갔다.
+@choice "끝까지 본다 — 그 아이 얼굴에서 눈을 떼지 않는다" goto:#RB1
+@choice "그때처럼 지나친다 — 등을 보이고 산문을 나선다" goto:#RB2
+@stop
+# RB1
+@set v2_gae=v2_gae+4
+@set v2_k_ssangwol=1
+눈을 떼지 않았다. 피가 턱으로 흘러내리는데, 아이는 울지 않았다. 나를 외우는 눈이었다.
+그 눈을 알았다. 장터 골목에서, 강가에서, 담벼락 아래에서 나를 재던 그 한쪽 눈.
+소아였다.
+그 밤 쌍검을 들고 전각 문을 부수던 소녀도, 소아였다. 흉터만 남기고 지나친 사람들 속에 섞여 있던 얼굴. 내가 사부를 빼앗고 얼굴을 그은, 바로 그 아이.
+그런데 그 아이는 어째서 그때 그 나이 그대로였을까. 그 생각은 불길 속에서 끝을 맺지 못했다.
+@goto #RecallEnd
+# RB2
+@set v2_hyeol=v2_hyeol+2
+등을 보이고 산문을 나섰다. 그때처럼. 뒤에서 아이가 무언가를 외쳤다. 듣지 않았다.
+불길이 등을 데웠다. 그 아이 얼굴은, 이번에도 보지 않았다.
+@goto #RecallEnd
+# RecallEnd
 @page
 @art scene:v2cg_oldman
 @art char:none
