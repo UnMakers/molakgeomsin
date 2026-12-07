@@ -417,7 +417,7 @@
 # E5
 @set v2_e5=1
 @page
-@art scene:v2_backyard
+@art scene:v2_slope
 @art char:none
 뒷길 비탈에 섰다. 좁았다. 한 번에 둘이 겨우 지나갈 길이었다.
 머리 위에는 굴러 내릴 만한 돌이 수북했다. 줄 하나만 걸면 비탈이 통째로 쏟아진다.
@@ -455,7 +455,7 @@
 # E6
 @set v2_e6=1
 @page
-@art scene:v2_market
+@art scene:v2_storehouse
 @art char:none
 창고 앞에 쌀가마 서른 개가 쌓여 있었다. 삼형제 가운데 막내는 발목을 싸매고 주저앉아 있었다.
 "해 지기 전에 못 나르면 품삯이 없어. 흑호방이 잡은 일이라 하루 늦으면 벌금까지 물고."
