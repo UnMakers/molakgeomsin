@@ -26,7 +26,7 @@
 
 # Day
 @set v2_day=v2_day+1
-@set v2_dday=7-v2_day
+@set v2_dday=8-v2_day
 @page
 @art scene:v2_yard
 @art char:none

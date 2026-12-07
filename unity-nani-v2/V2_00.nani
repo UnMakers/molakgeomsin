@@ -29,6 +29,11 @@
 @set v2_wrist=0
 @set v2_poison=0
 @set v2_soa0=0
+@set v2_aff_soa=0
+@set v2_soa_told=0
+@set v2_marked=0
+@set v2_why=0
+@set v2_k_lantern=0
 @set v2_ready=0
 @set v2_gmcost=0
 @set v2_r=0
