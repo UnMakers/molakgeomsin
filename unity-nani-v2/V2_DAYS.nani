@@ -22,6 +22,7 @@
 @set v2_s1_aff_soa=v2_aff_soa
 @set v2_s1_soa_told=v2_soa_told
 @set v2_s1_soa_wait=v2_soa_wait
+@set v2_s1_soa_eye=v2_soa_eye
 @set v2_s1_coin=v2_coin
 @set v2_s1_mgwak_done=v2_mgwak_done
 @set v2_s1_myeoni_done=v2_myeoni_done
@@ -43,6 +44,7 @@
 @set v2_aff_soa=v2_s1_aff_soa
 @set v2_soa_told=v2_s1_soa_told
 @set v2_soa_wait=v2_s1_soa_wait
+@set v2_soa_eye=v2_s1_soa_eye
 @set v2_coin=v2_s1_coin
 @set v2_mgwak_done=v2_s1_mgwak_done
 @set v2_myeoni_done=v2_s1_myeoni_done
@@ -65,6 +67,7 @@
 @set v2_s2_aff_soa=v2_aff_soa
 @set v2_s2_soa_told=v2_soa_told
 @set v2_s2_soa_wait=v2_soa_wait
+@set v2_s2_soa_eye=v2_soa_eye
 @set v2_s2_coin=v2_coin
 @set v2_s2_mgwak_done=v2_mgwak_done
 @set v2_s2_myeoni_done=v2_myeoni_done
@@ -86,6 +89,7 @@
 @set v2_aff_soa=v2_s2_aff_soa
 @set v2_soa_told=v2_s2_soa_told
 @set v2_soa_wait=v2_s2_soa_wait
+@set v2_soa_eye=v2_s2_soa_eye
 @set v2_coin=v2_s2_coin
 @set v2_mgwak_done=v2_s2_mgwak_done
 @set v2_myeoni_done=v2_s2_myeoni_done

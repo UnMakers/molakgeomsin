@@ -239,19 +239,23 @@
 @goto #Wake if:v2_aff_soa<1&&v2_soa_sword==0
 @page
 @art scene:v2_pass
-@art char:n_soa
+@art char:n_soa if:v2_soa_eye==0
+@art char:n_soa_patch if:v2_soa_eye==1
 @bgm mood:soa
 해 질 녘, 산길 어귀에 소아가 서 있었다. 떠날 차림이었다.
+@print "오른눈엔 검은 천을 대고 있었다. 의원이 눈은 못 살린다고 했다고, 소아는 남 얘기처럼 말했다." if:v2_soa_eye==1
 @print "허리에 초승달 검이 한 자루 더 꽂혀 있었다. 짝이 맞았다." if:v2_soa_sword>=1
 @print "허리의 쌍검 그대로였다. 사부의 검은 아직 흑호방 벽에 걸려 있다." if:v2_soa_sword==0
 @print "\"너, 그 밤에 그 칼질. 어디서 배웠어.\" 소아가 나를 보는 눈이 처음 만났을 때보다 반 걸음 멀었다." if:v2_gm_end==2
 "쌍월문으로 돌아가. 사부님이 기다리셔."
 소아가 내 얼굴을 빤히 봤다.
-"근데 이상해. 너 볼 때마다 오른눈이 시큰거려. 다친 적도 없는데."
+@print "\"근데 이상해. 너 볼 때마다 오른눈이 시큰거려. 다친 적도 없는데.\"" if:v2_soa_eye==0
+@print "\"그 표정 하지 마. 네가 그은 것도 아니잖아.\"" if:v2_soa_eye==1
 @vfx kind:beat
 @print "오른눈썹에서 콧등을 건너 왼뺨, 귀까지. 그 길을 내 손이 알았다. 불타는 산문, 부러진 쌍검, 하나 남은 눈으로 나를 외우던 얼굴까지 다 알았다." if:v2_k_ssangwol==1
 @print "손끝에 또 그 감촉이 스쳤다. 눈썹에서 귀까지. 이유를 모르는 게, 이유를 아는 것보다 무서웠다." if:v2_k_ssangwol==0
-@choice "약속을 건넨다 — \"다음에 만나면, 그때도 두 눈 다 뜨고 날 봐요.\"" goto:#SF1
+@choice "약속을 건넨다 — \"다음에 만나면, 그때도 두 눈 다 뜨고 날 봐요.\"" goto:#SF1 if:v2_soa_eye==0
+@choice "약속을 건넨다 — \"다음엔 그 눈, 내가 지킬게요.\"" goto:#SF1b if:v2_soa_eye==1
 @choice "사부님을 지키라고 한다 — \"쌍월문 사부님 곁에 꼭 붙어 있어요.\"" goto:#SF2
 @choice "아무 말도 하지 않는다 — 고개만 숙인다" goto:#SF3
 @stop
@@ -265,18 +269,31 @@
 소아가 웃었다. 처음 보는 웃음이었다. 웃으면 오른눈이 먼저 휘었다.
 "그래. 두 눈 다 뜨고 보지 뭐. 너도 그 물러서는 검, 그대로 둬."
 @goto #SF9
+# SF1b
+@set v2_soa_promise=1
+@set v2_aff_soa=v2_aff_soa+1
+"다음엔 그 눈, 내가 지킬게요."
+@page
+@art char:n_soa_patch_smile2
+"……다음이 어딨어. 눈은 하나 남았는데."
+소아가 웃었다. 남은 왼눈이 먼저 휘었다.
+"그래도 고마워. 그 말은 받아 둘게. 물러서는 검."
+나는 고개를 끄덕였다. 다음은 있다. 이 아이는 모르지만, 나는 안다.
+@goto #SF9
 # SF2
 @set v2_soa_guard=1
 @set v2_aff_soa=v2_aff_soa+1
 "쌍월문 사부님 곁에 꼭 붙어 있어요. 무슨 일이 있어도요."
-@art char:n_soa
+@art char:n_soa if:v2_soa_eye==0
+@art char:n_soa_patch if:v2_soa_eye==1
 "……너 진짜 이상한 놈이다. 우리 사부님이 너보다 백 배는 세."
 그래도 소아는 고개를 끄덕였다. 내 얼굴에서 무언가를 읽은 눈이었다.
 사 년 뒤의 그 밤을, 나는 이 아이에게 말할 수 없었다. 대신 그 밤이 오지 않게 하면 된다. 내가 가지 않으면 된다.
 @goto #SF9
 # SF3
 고개만 숙였다. 할 수 있는 말이 하나도 없었다.
-@art char:n_soa
+@art char:n_soa if:v2_soa_eye==0
+@art char:n_soa_patch if:v2_soa_eye==1
 "……싱겁긴. 잘 있어, 물러서는 검."
 @goto #SF9
 # SF9

@@ -4,6 +4,9 @@
 @set v2_hp=v2_hpmax
 @set v2_hurt=0
 @set v2_broke=0
+@set v2_soa_here=0
+@set v2_soa_here=1 if:v2_soa_sword>=1
+@set v2_soa_here=1 if:v2_aff_soa>=3
 @art scene:v2_yard
 @art char:n_takjin
 @chapter text:"그믐" sub:"9화" desc:"넷이서 막는다"
@@ -18,6 +21,7 @@
 @print "툇마루에 사부가 맨정신으로 앉아 있었다. 술병은 내 이불 속에 있다." if:v2_sober>=1
 @print "담장 위에서 쌍검이 번쩍였다. 소아였다. 품에 초승달 검을 비껴 차고 있었다. \"빚 갚으러 왔어.\"" if:v2_soa_sword>=1
 @print "담장 위에서 쌍검이 번쩍였다. 소아였다. \"신세 진 건 갚는다고 했지.\"" if:v2_soa_sword==0&&v2_aff_soa>=3
+@print "오른눈에는 피 밴 천을 동여매고 있었다. 남은 눈 하나가 마당을 훑다가 나한테서 멎었다." if:v2_soa_here==1&&v2_soa_eye==1
 @print "곽두의 한쪽 눈은 아직 부어 있었다. 덕팔이 마당 건너에서 그 눈을 보고 히죽 웃었다. 오른팔부터 받아 가겠다던 놈이었다." if:v2_gwak_hurt==1
 맨 앞에 탁진, 그 옆에 마철구.
 @art char:n_macheolgu
@@ -122,6 +126,8 @@
 여섯. 일곱. 여덟.
 @vfx kind:heavy
 흑호방 여덟이 마당에 나뒹굴었다.
+@goto #SoaEye if:v2_soa_here==1&&v2_soa_eye==0
+# C2c
 @print "넷도 멀쩡하지 않았다. 곽두 이마에서 피가 흘렀다. 연이는 어깨를 감싸 쥐었다. 나는 숨이 목까지 찼다." if:v2_hurt<2
 @print "넷 다 성한 데가 없었다. 곽두 이마, 연이 어깨, 진우 사형 옆구리. 나는 숨이 목까지 찼다." if:v2_hurt>=2
 한 번만 더 몰려오면 끝장이다.
@@ -155,6 +161,74 @@
 @print "다리가 후들거렸다. 몸이 먼저 무너질 것 같았다." if:v2_hp<=10
 @print "등 뒤에서 식구들 숨소리가 들렸다. 든든했다." if:v2_aff_jinu+v2_aff_gwak+v2_aff_yeoni>=4
 @print "살초가 손끝에서 근질거렸다. 목검 끝이 저절로 탁진의 목 쪽으로 움찔했다." if:v2_hyeol>=20
+@goto #Last
+; ---------------------------------------------------------------- 소아의 눈
+# SoaEye
+@page
+@art scene:v2_yard
+@art char:n_soa_angry
+담장 쪽에서 쇳소리가 났다. 소아가 쌍검 두 자루로 졸개 셋을 붙들고 있었다. 혼자서. 등 뒤가 비어 있었다.
+그 빈 등 뒤로 마철구가 부러진 창대를 치켜들었다. 쪼개진 끝이 꼬챙이처럼 뾰족했다. 소아 얼굴 높이였다.
+@print "오른눈썹에서 콧등을 건너 귀까지. 내 손이 알던 그 길로, 저 꼬챙이가 들어간다." if:v2_k_ssangwol==1
+@print "왜인지 그 꼬챙이 끝에서 눈을 뗄 수 없었다." if:v2_k_ssangwol==0
+@choice "몸을 던진다 — 내 자리를 비우고 소아 등 뒤로 뛴다" goto:#SE1
+@choice "소리친다 — \"누나, 뒤!\"" goto:#SE2
+@choice "마철구를 부른다 — \"마 아저씨! 할멈 자릿세 낸 거 나예요!\"" goto:#SE3 if:v2_why==3
+@choice "내 자리를 지킨다 — 식구들 등이 먼저다" goto:#SE4
+@stop
+# SE1
+@set v2_hurt=v2_hurt+1
+@set v2_hp=v2_hp-3
+@set v2_aff_soa=v2_aff_soa+1
+마름모를 버리고 뛰었다. 등 뒤에서 곽두가 내 이름을 불렀다.
+@vfx kind:hit
+꼬챙이가 내 왼팔을 긁고 지나갔다. 피가 소매를 타고 흘렀다.
+소아가 돌아봤다. 두 눈으로.
+@art char:n_soa_surprised
+"……미쳤어?"
+"누나 등이 비었잖아요."
+@print "내가 비운 자리로 몽둥이가 들어갔다. 진우 사형이 대신 맞았다." if:v2_hurt>=2
+@goto #C2c
+# SE2
+@set v2_r=random(0,9)+v2_aff_soa
+"누나, 뒤!"
+@goto #SE2ok if:v2_r>=6
+@vfx kind:hit
+소아가 고개를 돌렸다. 반 박자 늦었다. 꼬챙이 끝이 오른눈썹을 찢고 들어갔다.
+@set v2_soa_eye=1
+@goto #SEHurt
+# SE2ok
+소아가 돌아보지도 않고 고개를 숙였다. 꼬챙이가 머리끈을 끊고 지나갔다. 쏟아진 머리카락 사이로 쌍검이 뒤로 돌았다. 마철구가 창대를 놓쳤다.
+@set v2_aff_soa=v2_aff_soa+1
+@goto #C2c
+# SE3
+"마 아저씨! 할멈 자릿세 낸 거 나예요!"
+마철구의 창대가 허공에서 멎었다.
+@art char:n_macheolgu
+그 곤란한 얼굴이 나를 봤다. 소아를 봤다. 다시 나를 봤다.
+"……에이, 씨."
+마철구가 창대를 땅에 꽂고 돌아섰다. 장터에서 할멈 앞을 막던 꼬맹이한테 빚진 얼굴이었다.
+@set v2_aff_soa=v2_aff_soa+1
+@goto #C2c
+# SE4
+@set v2_r=random(0,9)
+식구들 등을 지켰다. 마름모는 흔들리지 않았다.
+@goto #SE4ok if:v2_r>=7
+@vfx kind:hit
+담장 쪽에서 짧은 비명이 들렸다. 돌아봤을 땐 꼬챙이가 이미 지나간 뒤였다.
+@set v2_soa_eye=1
+@goto #SEHurt
+# SE4ok
+소아가 제 발로 몸을 틀었다. 꼬챙이가 뺨 옆 허공을 찔렀다. 혼자 다 지는 검이 이번에도 혼자 해냈다.
+@goto #C2c
+# SEHurt
+@art char:none
+소아가 무릎을 꿇었다. 손가락 사이로 피가 흘렀다. 오른눈이었다.
+@print "막으려던 상처였다. 내 칼이 아닌 꼬챙이였는데도, 그 길이 똑같았다." if:v2_k_ssangwol==1
+@print "왜 이렇게 숨이 막히는지 몰랐다. 남의 눈인데." if:v2_k_ssangwol==0
+소아가 피 묻은 손으로 쌍검을 다시 쥐었다. 남은 눈 하나로 마철구를 노려봤다.
+"……보여. 하나는."
+@goto #C2c
 # Last
 @choice "검신의 살초를 쓴다 — 목검으로 탁진의 숨통을 찌른다" goto:#L1
 @choice "목검으로 정면에서 막는다" goto:#L2

@@ -359,11 +359,50 @@
 @vfx kind:hit
 @set v2_hp=v2_hp-3
 덕팔이 생각보다 빨랐다. 도끼날이 비스듬히 꺾여 소아 얼굴로 들어갔다. 오른눈 쪽이었다.
+@print "오른눈썹에서 콧등을 건너 귀까지. 내 손이 알던 그 길로 도끼날이 들어간다." if:v2_k_ssangwol==1
+@choice "팔로 받는다 — 내 몸으로 막는다" goto:#EA
+@choice "소아를 끌어안고 구른다 — 같이 피한다" goto:#EB
+@choice "덕팔 손목을 친다 — 도끼가 떨어지기 전에" goto:#EC
+@stop
+# EA
 생각보다 손이 먼저 나갔다. 팔뚝으로 도끼 자루를 받았다. 밀려 들어온 자루 끝이 내 옆구리를 쳤다.
+@set v2_hp=v2_hp-1
 @print "그 눈만은. 이번 삶엔 안 된다." if:v2_k_ssangwol==1
 @print "왜인지 몰라도, 그 눈만은 다치게 두면 안 될 것 같았다." if:v2_k_ssangwol==0
+@goto #EOut
+# EB
+@set v2_r=random(0,9)
+소아 허리를 끌어안고 바닥으로 몸을 던졌다.
+@goto #EBok if:v2_r>=4
+@vfx kind:hit
+반 박자 늦었다. 도끼날 끝이 소아 오른눈썹을 찢고 지나갔다.
+@set v2_soa_eye=1
+@goto #EHurt
+# EBok
+도끼날이 소아 머리끈을 끊고 지나갔다. 둘이 마당 흙을 뒤집어쓰고 굴렀다. 머리카락이 쏟아졌다. 얼굴은 무사했다.
+@goto #EOut
+# EC
+@set v2_r=v2_gae+random(0,10)
+금 간 목검으로 덕팔 손목을 후려쳤다.
+@goto #ECok if:v2_r>=22
+@vfx kind:hit
+목검이 손목을 맞혔다. 그런데 덕팔 손목은 내 목검보다 굵었다. 도끼는 멈추지 않았다. 도끼날 끝이 소아 오른눈썹을 찢고 지나갔다.
+@set v2_soa_eye=1
+@goto #EHurt
+# ECok
+뼈 우는 소리가 났다. 도끼가 덕팔 손을 떠나 담장에 박혔다.
+@goto #EOut
+# EHurt
+@art char:none
+소아가 비명도 없이 무릎을 꿇었다. 손가락 사이로 피가 흘렀다. 오른눈이었다.
+@print "막으려던 상처를, 내 손이 닿기 직전에 놓쳤다. 이번 삶에서도." if:v2_k_ssangwol==1
+@print "왜 이렇게 숨이 막히는지 몰랐다. 남의 눈인데." if:v2_k_ssangwol==0
+"……괜찮아. 보여. 하나는."
+@set v2_aff_soa=v2_aff_soa+1
+# EOut
 소아가 쌍검으로 덕팔을 밀어내는 사이 둘이 담을 넘어 도망쳤다.
-@art char:n_soa_angry
+@art char:n_soa_angry if:v2_soa_eye==0
+@art char:n_soa_patch_angry if:v2_soa_eye==1
 "……다음엔 머리 좀 써."
 검은 못 가져왔다. 소아는 화를 냈지만, 내가 빈손으로 돌아온 걸 탓하진 않았다. 둘 다 살아서 담을 넘은 걸 셌다.
 @set v2_aff_soa=v2_aff_soa+1

@@ -54,6 +54,7 @@
 @set v2_soa_told=0
 @set v2_soa_wait=0
 @set v2_soa_sword=0
+@set v2_soa_eye=0
 @set v2_gwak_hurt=0
 @set v2_mgwak_done=0
 @set v2_myeoni_done=0
