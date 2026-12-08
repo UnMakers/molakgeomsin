@@ -23,6 +23,7 @@
 @set v2_s1_soa_told=v2_soa_told
 @set v2_s1_soa_wait=v2_soa_wait
 @set v2_s1_soa_eye=v2_soa_eye
+@set v2_s1_soa_saved=v2_soa_saved
 @set v2_s1_coin=v2_coin
 @set v2_s1_mgwak_done=v2_mgwak_done
 @set v2_s1_myeoni_done=v2_myeoni_done
@@ -45,6 +46,7 @@
 @set v2_soa_told=v2_s1_soa_told
 @set v2_soa_wait=v2_s1_soa_wait
 @set v2_soa_eye=v2_s1_soa_eye
+@set v2_soa_saved=v2_s1_soa_saved
 @set v2_coin=v2_s1_coin
 @set v2_mgwak_done=v2_s1_mgwak_done
 @set v2_myeoni_done=v2_s1_myeoni_done
@@ -68,6 +70,7 @@
 @set v2_s2_soa_told=v2_soa_told
 @set v2_s2_soa_wait=v2_soa_wait
 @set v2_s2_soa_eye=v2_soa_eye
+@set v2_s2_soa_saved=v2_soa_saved
 @set v2_s2_coin=v2_coin
 @set v2_s2_mgwak_done=v2_mgwak_done
 @set v2_s2_myeoni_done=v2_myeoni_done
@@ -90,6 +93,7 @@
 @set v2_soa_told=v2_s2_soa_told
 @set v2_soa_wait=v2_s2_soa_wait
 @set v2_soa_eye=v2_s2_soa_eye
+@set v2_soa_saved=v2_s2_soa_saved
 @set v2_coin=v2_s2_coin
 @set v2_mgwak_done=v2_s2_mgwak_done
 @set v2_myeoni_done=v2_s2_myeoni_done
@@ -876,6 +880,8 @@
 "받아라……."
 또 이 동굴이다.
 「몇 번을 해도 같다. 쥐어라.」
+@print "「그 계집 눈은 처음부터 정해진 값이다. 네가 칼을 쥐든 안 쥐든.」" if:v2_soa_eye==1
+@print "「막았다고? 미뤘을 뿐이다. 천명은 한 번 그은 길을 다시 긋는다.」" if:v2_soa_eye==0&&v2_soa_saved==1
 아니. 같지 않았다. 마름모는 섰다. 모자란 게 뭐였는지도 봤다.
 @print "뒷길이었다. 그 길을 막아야 한다." if:v2_trap==0
 @print "사부 술병부터 감춰야 한다." if:v2_sober==0

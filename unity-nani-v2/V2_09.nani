@@ -169,6 +169,7 @@
 @art char:n_soa_angry
 담장 쪽에서 쇳소리가 났다. 소아가 쌍검 두 자루로 졸개 셋을 붙들고 있었다. 혼자서. 등 뒤가 비어 있었다.
 그 빈 등 뒤로 마철구가 부러진 창대를 치켜들었다. 쪼개진 끝이 꼬챙이처럼 뾰족했다. 소아 얼굴 높이였다.
+@print "어젯밤 도끼가 노리던 그 자리였다. 막아 낸 줄 알았다. 막은 건 하룻밤이었다." if:v2_soa_saved==1
 @print "오른눈썹에서 콧등을 건너 귀까지. 내 손이 알던 그 길로, 저 꼬챙이가 들어간다." if:v2_k_ssangwol==1
 @print "왜인지 그 꼬챙이 끝에서 눈을 뗄 수 없었다." if:v2_k_ssangwol==0
 @choice "몸을 던진다 — 내 자리를 비우고 소아 등 뒤로 뛴다" goto:#SE1
@@ -188,6 +189,7 @@
 "……미쳤어?"
 "누나 등이 비었잖아요."
 @print "내가 비운 자리로 몽둥이가 들어갔다. 진우 사형이 대신 맞았다." if:v2_hurt>=2
+@gosub #SaveTwice
 @goto #C2c
 # SE2
 @set v2_r=random(0,9)+v2_aff_soa
@@ -200,6 +202,7 @@
 # SE2ok
 소아가 돌아보지도 않고 고개를 숙였다. 꼬챙이가 머리끈을 끊고 지나갔다. 쏟아진 머리카락 사이로 쌍검이 뒤로 돌았다. 마철구가 창대를 놓쳤다.
 @set v2_aff_soa=v2_aff_soa+1
+@gosub #SaveTwice
 @goto #C2c
 # SE3
 "마 아저씨! 할멈 자릿세 낸 거 나예요!"
@@ -209,6 +212,7 @@
 "……에이, 씨."
 마철구가 창대를 땅에 꽂고 돌아섰다. 장터에서 할멈 앞을 막던 꼬맹이한테 빚진 얼굴이었다.
 @set v2_aff_soa=v2_aff_soa+1
+@gosub #SaveTwice
 @goto #C2c
 # SE4
 @set v2_r=random(0,9)
@@ -220,15 +224,21 @@
 @goto #SEHurt
 # SE4ok
 소아가 제 발로 몸을 틀었다. 꼬챙이가 뺨 옆 허공을 찔렀다. 혼자 다 지는 검이 이번에도 혼자 해냈다.
+@gosub #SaveTwice
 @goto #C2c
 # SEHurt
 @art char:none
 소아가 무릎을 꿇었다. 손가락 사이로 피가 흘렀다. 오른눈이었다.
+@print "어젯밤 막아 낸 눈이었다. 하루 미뤘을 뿐이었다." if:v2_soa_saved==1
 @print "막으려던 상처였다. 내 칼이 아닌 꼬챙이였는데도, 그 길이 똑같았다." if:v2_k_ssangwol==1
 @print "왜 이렇게 숨이 막히는지 몰랐다. 남의 눈인데." if:v2_k_ssangwol==0
 소아가 피 묻은 손으로 쌍검을 다시 쥐었다. 남은 눈 하나로 마철구를 노려봤다.
 "……보여. 하나는."
 @goto #C2c
+# SaveTwice
+@print "두 번째였다. 그 눈을 노리는 게 도끼에서 꼬챙이로 바뀌었을 뿐, 길은 같았다. 막을수록 그 길이 또렷해졌다." if:v2_soa_saved==1
+@set v2_soa_saved=1
+@return
 # Last
 @choice "검신의 살초를 쓴다 — 목검으로 탁진의 숨통을 찌른다" goto:#L1
 @choice "목검으로 정면에서 막는다" goto:#L2
