@@ -393,6 +393,7 @@
 뼈 우는 소리가 났다. 도끼가 덕팔 손을 떠나 담장에 박혔다.
 @goto #EOut
 # EHurt
+@set v2_k_soa_eyelost=1
 @art char:none
 소아가 비명도 없이 무릎을 꿇었다. 손가락 사이로 피가 흘렀다. 오른눈이었다.
 @print "막으려던 상처를, 내 손이 닿기 직전에 놓쳤다. 이번 삶에서도." if:v2_k_ssangwol==1

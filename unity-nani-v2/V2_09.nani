@@ -227,6 +227,7 @@
 @gosub #SaveTwice
 @goto #C2c
 # SEHurt
+@set v2_k_soa_eyelost=1
 @art char:none
 소아가 무릎을 꿇었다. 손가락 사이로 피가 흘렀다. 오른눈이었다.
 @print "어젯밤 막아 낸 눈이었다. 하루 미뤘을 뿐이었다." if:v2_soa_saved==1
