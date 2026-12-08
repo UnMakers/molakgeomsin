@@ -259,7 +259,8 @@
 @set v2_soa_promise=1
 @set v2_aff_soa=v2_aff_soa+1
 "다음에 만나면, 그때도 뺨은 그대로 둬요."
-@art char:n_soa_smile
+@page
+@art char:n_soa_smile2
 "……뭐래. 무슨 소리야, 그게."
 소아가 웃었다. 처음 보는 웃음이었다. 웃으면 안대 아래 볼이 조금 올라갔다.
 "그래. 그대로 두지 뭐. 너도 그 물러서는 검, 그대로 둬."
