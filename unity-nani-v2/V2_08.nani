@@ -394,12 +394,16 @@
 @goto #EOut
 # EHurt
 @set v2_k_soa_eyelost=1
+@page
 @art char:none
+@art scene:v2cg_soaeye
 소아가 비명도 없이 무릎을 꿇었다. 손가락 사이로 피가 흘렀다. 오른눈이었다.
 @print "막으려던 상처를, 내 손이 닿기 직전에 놓쳤다. 이번 삶에서도." if:v2_k_ssangwol==1
 @print "왜 이렇게 숨이 막히는지 몰랐다. 남의 눈인데." if:v2_k_ssangwol==0
 "……괜찮아. 보여. 하나는."
 @set v2_aff_soa=v2_aff_soa+1
+@page
+@art scene:v2_innroom
 # EOut
 @set v2_soa_saved=1 if:v2_soa_eye==0
 @print "막았다. 그런데 도끼날이 지나가려던 길이 눈에 남았다. 오른눈썹에서 귀까지. 누가 미리 닦아 놓은 것처럼 곧은 길이었다." if:v2_soa_eye==0&&v2_k_ssangwol==1

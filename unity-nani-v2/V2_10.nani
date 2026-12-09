@@ -323,7 +323,7 @@
 # AG1
 @set v2_hyeol=v2_hyeol+2
 @page
-@art scene:v2_cave
+@art scene:v2cg_cavefront
 @bgm mood:rainv2
 정신을 차려 보니 동굴 어귀였다. 비가 왔다. 그 밤처럼.
 안쪽 어둠에서 무언가 나를 봤다.

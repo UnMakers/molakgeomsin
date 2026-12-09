@@ -228,13 +228,17 @@
 @goto #C2c
 # SEHurt
 @set v2_k_soa_eyelost=1
+@page
 @art char:none
+@art scene:v2cg_soaeye
 소아가 무릎을 꿇었다. 손가락 사이로 피가 흘렀다. 오른눈이었다.
 @print "어젯밤 막아 낸 눈이었다. 하루 미뤘을 뿐이었다." if:v2_soa_saved==1
 @print "막으려던 상처였다. 내 칼이 아닌 꼬챙이였는데도, 그 길이 똑같았다." if:v2_k_ssangwol==1
 @print "왜 이렇게 숨이 막히는지 몰랐다. 남의 눈인데." if:v2_k_ssangwol==0
 소아가 피 묻은 손으로 쌍검을 다시 쥐었다. 남은 눈 하나로 마철구를 노려봤다.
 "……보여. 하나는."
+@page
+@art scene:v2_yard
 @goto #C2c
 # SaveTwice
 @print "두 번째였다. 그 눈을 노리는 게 도끼에서 꼬챙이로 바뀌었을 뿐, 길은 같았다. 막을수록 그 길이 또렷해졌다." if:v2_soa_saved==1
