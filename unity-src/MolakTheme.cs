@@ -309,7 +309,7 @@ public class MolakTheme : MonoBehaviour
         TMPro.TMP_Text lblTx = null;
         foreach (var tx0 in btn.GetComponentsInChildren<TMPro.TMP_Text>(true)) if (tx0.gameObject.name != "Num") { lblTx = tx0; break; }
         string raw = lblTx != null ? lblTx.text : "";
-        int hintAt = raw.IndexOf("\n<size=62%>");
+        int hintAt = raw.IndexOf("\n<size=");   // 2026-12-12 결과 표(78%)·주석(62%) 줄은 모두 원래 글귀가 아니다
         if (hintAt >= 0) raw = raw.Substring(0, hintAt);
         // 이미 잠김으로 흐리게 칠한 글귀면 색 태그를 벗긴다
         if (raw.StartsWith("<color=") && raw.EndsWith("</color>")) { int gt = raw.IndexOf('>'); raw = raw.Substring(gt + 1, raw.Length - gt - 1 - 8); }
@@ -399,7 +399,8 @@ public class MolakTheme : MonoBehaviour
         }
         // 삽화 띠 접기: 선택지 4개 이상이거나, 띠를 펼치면 본문이 선택지 위 공간에 다 안 들어갈 때만
         // 0.4.42(언메이커 결정): 선택지가 둘 이상이면 개수와 상관없이 그림 띠를 접고 본문을 선택지 바로 위까지 올린다. 하나뿐이면 그대로 둔다.
-        MolakArt.Collapsed = choiceCount >= 2 && !MolakArt.InDuel && !CinemaNow && !TheaterNow;   // 0.4.82 그림 화면은 그림을 접지 않는다   // 0.4.49 비무 중엔 그림(기세·수)을 보여야 하니 접지 않는다
+        bool allQuick = choiceCount > 0 && choiceBuf.TrueForAll(c => MolakChoiceFx.Quick(c.Summary));   // 2026-12-12 짧은 말대꾸(시안 B)는 그림을 접지 않는다
+        MolakArt.Collapsed = choiceCount >= 2 && !allQuick && !MolakArt.InDuel && !CinemaNow && !TheaterNow;   // 0.4.82 그림 화면은 그림을 접지 않는다   // 0.4.49 비무 중엔 그림(기세·수)을 보여야 하니 접지 않는다
         EnsureCardSprite();
         // 선택지 멈춤 감시: 고른 뒤 2.5초가 지나도 같은 선택지(같은 Id 묶음)가 그대로면 기록한다(시험자 보고 '골랐는데 안 사라짐' 추적)
         if (clickT >= 0f && Time.unscaledTime - clickT > 2.5f)
@@ -481,7 +482,7 @@ public class MolakTheme : MonoBehaviour
                 if (!th && rootImg.color != Color.white) rootImg.color = Color.white;   // 극장판은 아래에서 선택지 종류의 빛을 입힌다
             }
             foreach (var img in btn.GetComponentsInChildren<Image>(true))
-                if (img != rootImg && img.gameObject.name != "MolakSeal" && img.color.a > 0.001f) img.color = new Color(0,0,0,0);
+                if (img != rootImg && img.gameObject.name != "MolakSeal" && img.gameObject.name != "MolakBar" && img.color.a > 0.001f) img.color = new Color(0,0,0,0);
             var seal = btn.transform.Find("MolakSeal");
             if (seal == null)
             {
@@ -520,10 +521,31 @@ public class MolakTheme : MonoBehaviour
             MolakChoiceMeta.Meta meta;
             if (!metaCache.TryGetValue(btn.GetInstanceID(), out meta)) meta = MolakChoiceMeta.Get(cidx, rawLabel);
             bool lockedCard = meta.Locked || (btn.Choice.Locked);
+            var fx = MolakChoiceFx.Get(btn.Choice.ScriptPath, btn.Choice.GotoPath);
+            bool quick = MolakChoiceFx.Quick(rawLabel);
+            {   // 2026-12-12 왼쪽 띠(시안 A): 그 선택의 가장 무거운 결과 빛
+                var bar = btn.transform.Find("MolakBar");
+                if (bar == null)
+                {
+                    var bg0 = new GameObject("MolakBar", typeof(RectTransform), typeof(Image), typeof(UnityEngine.UI.LayoutElement));
+                    bg0.transform.SetParent(btn.transform, false);
+                    bg0.GetComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
+                    var brt = (RectTransform)bg0.transform;
+                    brt.anchorMin = new Vector2(0f, 0.12f); brt.anchorMax = new Vector2(0f, 0.88f); brt.pivot = new Vector2(0f, 0.5f);
+                    brt.sizeDelta = new Vector2(8f, 0f); brt.anchoredPosition = new Vector2(10f, 0f);
+                    bg0.GetComponent<Image>().raycastTarget = false;
+                    bar = bg0.transform;
+                }
+                bool showBar = !th && !lockedCard;
+                if (bar.gameObject.activeSelf != showBar) bar.gameObject.SetActive(showBar);
+                var bc = MolakChoiceFx.BarColor(fx.Bar, Night);
+                var bimg = bar.GetComponent<Image>(); if (bimg.color != bc) bimg.color = bc;
+            }
             if (th && rootImg != null)
             {   // 0.4.83 극장판 선택지의 빛(언메이커: 기존처럼 상황에 따라 색·모양을): 금줄과 띠가 그 선택지가 열린 까닭의 빛을 띤다.
                 bool risk = !string.IsNullOrEmpty(meta.Hint) && meta.Hint.Contains("승산");
                 var kc = lockedCard ? new Color(0.62f, 0.58f, 0.53f, 0.45f) : ThKindColor(meta.Kind, risk);
+                if (!lockedCard && meta.Kind == MolakChoiceMeta.Normal && !risk && fx.Bar != MolakChoiceFx.None) kc = Color.Lerp(MolakChoiceFx.BarColor(fx.Bar, true), Color.white, 0.18f);   // 2026-12-12 결과 빛(시안 A): 금줄이 그 선택의 결과 빛을 띤다
                 if (rootImg.color != kc) rootImg.color = kc;
             }
             if (lblTx != null)
@@ -532,7 +554,9 @@ public class MolakTheme : MonoBehaviour
                 // 잠긴 카드: 지난 생의 앎으로 열리는 것은 글귀가 곧 비밀이라 가린다. 나머지는 글귀를 흐리게 그대로 둔다.
                 string shownLabel = lockedCard && meta.Kind == MolakChoiceMeta.Know ? "· · ·" : rawLabel;
                 if (lockedCard) shownLabel = "<color=" + (Night ? "#6E675E" : "#A39A8C") + ">" + shownLabel + "</color>";
-                string wantText = string.IsNullOrEmpty(meta.Hint) ? shownLabel : shownLabel + "\n<size=62%><color=" + hintCol + ">" + meta.Hint + "</color></size>";
+                string wantText = shownLabel;
+                if (!lockedCard && !string.IsNullOrEmpty(fx.Tags)) wantText += "\n<size=78%>" + fx.Tags + "</size>";   // 2026-12-12 결과 미리보기(시안 C)
+                if (!string.IsNullOrEmpty(meta.Hint)) wantText += "\n<size=62%><color=" + hintCol + ">" + meta.Hint + "</color></size>";
                 if (lblTx.text != wantText) lblTx.text = wantText;
             }
             if (meta.Kind != MolakChoiceMeta.Normal && MolakStats.Get("g_sealhelp") < 1f) { MolakStats.Set("g_sealhelp", 1f); MolakMenu.ShowLegend(); }
@@ -542,7 +566,7 @@ public class MolakTheme : MonoBehaviour
             if (sealImg.sprite != sealSprite) sealImg.sprite = sealSprite;
             // 0.4.82 그림 화면: 보통 선택지는 인장 없이 글만. 까닭이 있는 선택지(지난 생·물건·능력치…)만 작은 인장을 띠 왼쪽에 남긴다
             {
-                bool showSeal = !cine || meta.Kind != MolakChoiceMeta.Normal;
+                bool showSeal = (!cine || meta.Kind != MolakChoiceMeta.Normal) && !(quick && meta.Kind == MolakChoiceMeta.Normal);
                 if (th)
                 {
                     var srt2 = (RectTransform)seal;
@@ -608,7 +632,7 @@ public class MolakTheme : MonoBehaviour
             var le = btn.GetComponent<UnityEngine.UI.LayoutElement>();
             if (le == null) le = btn.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             float baseH = th ? 76f : tier.CardH;   // 0.4.82 극장판: 시안 DE4 의 얇은 띠 — 0.4.87 88→76(네 줄이면 요약이 그림 위로 밀려 올라갔다)
-            float wantH = lockedCard ? Mathf.Round(baseH * 0.7f) : baseH;
+            float wantH = lockedCard ? Mathf.Round(baseH * 0.7f) : quick ? Mathf.Round(baseH * 0.62f) : baseH;
             float cardW = CardWidth(btn);
             if (Mathf.Abs(le.minHeight - wantH) > 0.5f || Mathf.Abs(le.minWidth - cardW) > 0.5f || le.flexibleWidth != 0f) { le.minHeight = wantH; le.minWidth = cardW; le.preferredWidth = cardW; le.flexibleWidth = 0f; }
             var inkDark = cine ? new Color(0.968f, 0.941f, 0.886f, 1f) : th ? new Color(0.949f, 0.914f, 0.847f, 1f) : InkText;
