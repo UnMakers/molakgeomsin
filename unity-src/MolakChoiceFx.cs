@@ -104,6 +104,7 @@ public static class MolakChoiceFx
             else if (v == "v2_gae") { chip("검의 " + sg + a, "#6FC7A2"); if (bar == None) bar = Skill; }
             else if (v == "v2_coin") { chip("닢 " + sg + a, "#E0B04A"); if (bar == None || bar == Skill) bar = Money; }
             else if (v == "v2_debt") { chip("빚 " + sg + a + "냥", d > 0 ? "#E2574C" : "#E0B04A"); if (bar == None || bar == Skill) bar = Money; }
+            else if (v == "v2_name") { chip("명성 " + sg + a, "#E0B04A"); if (bar == None) bar = Skill; }   // 2026-12-12 3묶음
             else if (v == "v2_hyeol") { chip(d > 0 ? "혈기 ▲" : "혈기 ▼", "#B98AD0"); if (d > 0 && bar != Risk) bar = Curse; }
             else if (AffName.ContainsKey(v)) { chip(AffName[v] + (d > 0 ? " ♥" : " ♡−"), "#E07BA3"); if (bar == None || bar == Skill || bar == Money) bar = Bond; }
         }

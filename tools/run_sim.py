@@ -39,13 +39,14 @@ def jump(cur, tgt):
     if lab not in labels: raise RuntimeError(f'라벨 없음: {f}#{lab}')
     return f, labels[lab] + 1
 
-def play(V, pol, stop_at='V2_11', max_steps=200000, trace=None):
-    f, pc = 'V2_00', FILES['V2_00'][1]['Start'] + 1
+def play(V, pol, stop_at='V2_11', max_steps=200000, trace=None, start='V2_00'):
+    f, pc = start, FILES[start][1]['Start'] + 1
     stack = []; choices = []; steps = 0; picks = []
     while True:
         steps += 1
         if steps > max_steps: return 'loop', picks
         if f == stop_at: return 'ok', picks
+        if f is None: return 'ok', picks
         lines, labels = FILES[f]
         if pc >= len(lines): return 'eof:' + f, picks
         raw = lines[pc].strip(); pc += 1
@@ -61,7 +62,7 @@ def play(V, pol, stop_at='V2_11', max_steps=200000, trace=None):
             continue
         if raw.startswith('@goto '):
             nf, npc = jump(f, body[6:].strip())
-            if nf is None: return 'goto?' + body, picks
+            if nf is None: return ('ok' if body[6:].strip()==stop_at else 'goto?' + body), picks
             f, pc = nf, npc; continue
         if raw.startswith('@gosub '):
             stack.append((f, pc)); f, pc = jump(f, body[7:].strip())

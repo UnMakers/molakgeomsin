@@ -28,8 +28,8 @@ public class MolakV2Hud : MonoBehaviour
         return f;
     }
 
-    static readonly string[] watch = { "v2_hp", "v2_hpmax", "v2_gae", "v2_coin", "v2_debt" };
-    static readonly string[] watchName = { "기력", "기력 한도", "검의", "은자", "빚" };
+    static readonly string[] watch = { "v2_hp", "v2_hpmax", "v2_gae", "v2_coin", "v2_debt", "v2_name" };
+    static readonly string[] watchName = { "기력", "기력 한도", "검의", "은자", "빚", "명성" };
     readonly Dictionary<string, float> last = new Dictionary<string, float>();
     bool primed;
     float lastOld, flipAt = -1f, flipFrom = 99999f;
@@ -242,7 +242,9 @@ public class MolakV2Hud : MonoBehaviour
         }
         cx += gap;
         // 동전
-        Item(cx, ry, rowH, "은자", cCoin, "<color=" + Hex(Paper) + ">" + N(coin) + "</color>", out float c0, out float c1);
+        cx += Item(cx, ry, rowH, "은자", cCoin, "<color=" + Hex(Paper) + ">" + N(coin) + "</color>", out float c0, out float c1);
+        // 명성: 3묶음(21화~)부터. 정리령에서 살아남을 실적(2026-12-12)
+        if (MolakStats.Get("v2_ch") >= 21f) { cx += gap; Item(cx, ry, rowH, "명성", Gold, "<color=" + Hex(Paper) + ">" + N(MolakStats.Get("v2_name")) + "</color>", out float n0, out float n1); }
 
         // 쪽지: 그림 창 왼쪽 위에서 떠올라 흐려진다
         float py = bandB + 24 * u;
