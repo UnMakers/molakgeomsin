@@ -9,7 +9,7 @@ using UnityEngine;
 public static class MolakV2Chapters
 {
     public static readonly string[] Title = { "떡", "이백 동", "청운검법", "그믐까지 이레", "돼지 이빨", "이자", "쉰 번째", "두 번째 동굴", "같이 쓰는 검", "그믐", "콩 세 알",
-        "백야", "막내의 막내", "첫눈", "귀면방", "하후연", "쉰한 번째", "세 번째 동굴", "같이 지키는 겨울", "설삼", "귀원" };
+        "백야", "막내의 막내", "첫눈", "귀면방", "하후연", "쉰한 번째", "세 번째 동굴", "같이 지키는 겨울", "설삼", "귀원", "하산", "낯선 얼굴들" };
     public static int Count { get { return Title.Length; } }
 
     // 화:          hp  hpmax gae coin debt dday  jinu gwak yeoni seok baek sul hyeol
@@ -35,6 +35,8 @@ public static class MolakV2Chapters
         /*18 */ { 16, 16, 49,  20, 10, -1,  1, 1, 1, 1, 0, 0, 2 },
         /*19 */ { 18, 18, 61,  20, 10, -1,  2, 1, 1, 2, 2, 2, 2 },
         /*20 */ { 18, 18, 61,  20,  0, -1,  2, 1, 2, 2, 2, 2, 2 },
+        /*21 */ { 18, 18, 61,  20,  0, -1,  2, 1, 2, 2, 2, 2, 2 },
+        /*22 */ { 18, 18, 62,  30,  0, -1,  3, 1, 2, 2, 2, 2, 2 },
     };
     static readonly string[] Keys = { "v2_hp", "v2_hpmax", "v2_gae", "v2_coin", "v2_debt", "v2_dday",
         "v2_aff_jinu", "v2_aff_gwak", "v2_aff_yeoni", "v2_aff_seok", "v2_aff_baek", "v2_aff_sul", "v2_hyeol" };
@@ -50,7 +52,7 @@ public static class MolakV2Chapters
         for (int i = 0; i < Keys.Length; i++) MolakStats.Set(Keys[i], Preset[ch, i]);
         // 이야기 갈래 표시: 그 화 앞에서 나왔을 법한 것만
         MolakStats.Set("v2_grab", 0f);
-        foreach (var k in new[] { "v2_life", "v2_day", "v2_trap", "v2_help", "v2_alarm", "v2_sober", "v2_k_back", "v2_k_count", "v2_k_takjin", "v2_m1", "v2_m2", "v2_m4", "v2_wrist", "v2_ready", "v2_gmcost", "v2_r" }) MolakStats.Set(k, 0f);   // 2026-12-07 나날
+        foreach (var k in new[] { "v2_life", "v2_day", "v2_trap", "v2_help", "v2_alarm", "v2_sober", "v2_k_back", "v2_k_count", "v2_k_takjin", "v2_m1", "v2_m2", "v2_m4", "v2_wrist", "v2_ready", "v2_gmcost", "v2_r", "v2_soa_eye", "v2_soa_saved", "v2_soa_promise", "v2_k_wide", "v2_k_sum", "v2_k_wished", "v2_k_gukbap", "v2_k_sochil", "v2_k_cavecheck", "v2_k_tell21" }) MolakStats.Set(k, 0f);   // 2026-12-07 나날
         MolakStats.Set("v2_life", ch >= 7 ? 2f : 1f);
         if (ch == 9) { MolakStats.Set("v2_trap", 1f); MolakStats.Set("v2_help", 1f); MolakStats.Set("v2_sober", 1f); MolakStats.Set("v2_k_back", 1f); }   // 장 고르기로 그믐에 바로 가면 대비를 갖춘 판으로
         if (ch >= 9) MolakStats.Set("v2_tellall", 1f);
