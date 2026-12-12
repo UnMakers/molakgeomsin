@@ -43,8 +43,12 @@ def fresh():
     return V
 
 # 정책: 사람처럼 — 줄기 카드를 좋아하는 사람 / 아무렇게나 / 사람 챙기기 우선
-CHAIN = re.compile(r'의원|허담|서강|소칠|주방|일꾼')
+CHAIN = re.compile(r'묻는다|직접 지킨다|소아에게|나 불러|소매를|귀띔|속삭인다')
 def p_chain(V, ch, f):
+    labs = [x[0] for x in ch]
+    if any(l.startswith('성안을') for l in labs):   # 하루 행동: 초반엔 수련·객잔, 뒤엔 골고루
+        want = ('광장에서' if V['v2_day'] <= 4 and random.random() < 0.5 else '객잔에' if random.random() < 0.5 else '성안을')
+        return next(x for x in ch if x[0].startswith(want))
     c = [x for x in ch if CHAIN.search(x[0])]
     return random.choice(c) if c and random.random() < 0.85 else random.choice(ch)
 
@@ -69,7 +73,7 @@ def run(pol, n):
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
     random.seed(7)
-    for name, pol in [('아무렇게나', S.p_random), ('줄기 따라가기', p_chain), ('식구 쪽', S.p_warm)]:
+    for name, pol in [('아무렇게나', S.p_random), ('생각하며 고르기', p_chain), ('식구 쪽', S.p_warm)]:
         out, st, errs = run(pol, n); tot = n - sum(errs.values())
         print(f'[{name}]')
         groups = collections.OrderedDict()

@@ -14,13 +14,11 @@ using UnityEngine;
 public static class MolakDeck
 {
     public struct Card { public string Id; public float W; public string Cond; }
-    static readonly Dictionary<string, List<Card>> cache = new Dictionary<string, List<Card>>();
 
     public static List<Card> Load (string script)
     {
-        List<Card> list;
-        if (cache.TryGetValue(script, out list)) return list;
-        list = new List<Card>();
+        // 하루에 한 번 읽는 작은 파일이라 담아 두지 않는다(편집기에서 대본을 고친 뒤 바로 반영되게)
+        var list = new List<Card>();
         var ta = Resources.Load<TextAsset>("MolakNani/" + script);
         if (ta != null)
             foreach (var raw in ta.text.Split('\n'))
@@ -36,7 +34,6 @@ public static class MolakDeck
                 list.Add(new Card { Id = p[0].Trim(), W = w, Cond = p.Length > 2 ? p[2].Trim() : "" });
             }
         else Debug.LogWarning("[덱] 대본을 못 찾음: " + script);
-        cache[script] = list;
         return list;
     }
 
