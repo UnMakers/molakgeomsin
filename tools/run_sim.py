@@ -54,6 +54,9 @@ def play(V, pol, stop_at='V2_11', max_steps=200000, trace=None, start='V2_00'):
         if not raw.startswith('@'): continue
         body, c = cond(raw)
         if c and not raw.startswith('@choice') and not ev(c, V): continue
+        if raw.startswith('@deck'):
+            if DECK_HOOK: DECK_HOOK(V, body, f)
+            continue
         if raw.startswith('@set '):
             k, e = body[5:].split('=', 1)
             e = e.strip()
@@ -84,6 +87,7 @@ def play(V, pol, stop_at='V2_11', max_steps=200000, trace=None, start='V2_00'):
             nf, npc = jump(f, k[1]); f, pc = nf, npc; continue
 
 JUDGE = []
+DECK_HOOK = None
 def fresh():
     V = collections.defaultdict(float)
     return V

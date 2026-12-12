@@ -1,0 +1,644 @@
+; ===== 시험판: 낙수성 열흘 (사건 카드 덱) =====
+; 2026-12-13. 화 순서 대신 날마다 카드 석 장이 무작위로 뜬다. 하나를 골라 하루를 보낸다. 쉬기는 늘 있다.
+; 보이지 않는 시계: 진우의 병(v2_cl_jinu), 흡공마(밤 사건), 서강·소칠 줄기. 열흘째 아침, 무엇을 챙겼느냐로 판이 갈린다.
+; 카드 목록(MolakDeck 가 읽는다) — 이름|무게|뜨는 조건|메모
+; @card heo1|3|v2_dp_heo1==0|허 의원집
+; @card heo2|5|v2_dp_heo1>=1&&v2_dp_heo2==0&&v2_day-v2_dd_heo1>=1|허담의 약초
+; @card seo1|3|v2_dp_seo1==0&&v2_k_seogang==0&&v2_day<=4|쌍월문 뒤채
+; @card seo2|5|v2_dp_seo2==0&&v2_day<=6&&((v2_dp_seo1>=1&&v2_day-v2_dd_seo1>=1)||v2_k_seogang==1)|서강의 그림자
+; @card so1|3|v2_dp_so1==0&&v2_day<=6|객잔 주방
+; @card so2|5|v2_dp_so2==0&&v2_day<=8&&((v2_dp_so1>=1&&v2_so_watch==1&&v2_day-v2_dd_so1>=1)||(v2_k_sochilwarn==1&&v2_day>=3))|새 주방 일꾼
+; @card scene|4|v2_victims>=1&&v2_dp_scene==0|흡공 현장
+; @card baek1|4|v2_victims>=1&&v2_dp_baek1==0&&v2_day>=4|백야의 붕대
+; @card baek2|2|v2_aff_baek>=2&&v2_dp_baek2==0|백야와 장터
+; @card soa|2|v2_aff_soa>=1&&v2_dp_soa==0&&v2_day>=2|소아와 겨루기
+; @card hahu|2|v2_dp_hahu==0&&v2_day>=2|하후설
+; @card gwak|3|v2_dp_gwak==0&&v2_day>=3&&v2_day<=8|장풍표국 시험
+; @card thug|3|v2_k_grudge==1&&v2_dp_thug==0&&v2_day>=2|야바위 덩치들
+; @card train|3|v2_dp_train==0||v2_day-v2_dd_train>=2|광장 수련
+; @card market|3|v2_dp_market==0||v2_day-v2_dd_market>=2|장터 일당
+# Start
+@set v2_ch=22
+@set v2_day=0
+@set v2_cl_jinu=0
+@set v2_victims=0
+@set v2_seo_safe=0
+@set v2_seo_guard=0
+@set v2_seo_dead=0
+@set v2_so_safe=0
+@set v2_so_sick=0
+@set v2_so_watch=0
+@set v2_baek_clue=0
+@set v2_gwak_pass=0
+@set v2_heo_know=0
+@set v2_know_cut=0
+@art scene:v2_innroom
+@art char:none
+@chapter text:"낙수성 열흘" sub:"시험판" desc:"날마다 다른 일이 생긴다"
+@art scene:v2_innroom
+@bgm mood:homev2
+청룡회 예선까지 열흘.
+낙수성 객잔 이층, 다섯이 한 방을 썼다. 곽두는 표국 시험, 사형은 정리령 서류, 하후연은 화산 일. 저마다 할 일이 있었다.
+나는 열흘을 어떻게 쓸지 정해야 했다. 아는 성이고, 아는 일들이 일어날 성이다. 다 챙길 수는 없다.
+# Day
+@set v2_day=v2_day+1
+@goto #End if:v2_day>10
+@set v2_left=10-v2_day
+@black text:"낙수성 {v2_day}일째|예선까지 {v2_left}일" hold:0.9
+@art scene:v2_innroom
+@art char:none
+@bgm mood:homev2
+@print "아침부터 사형 기침 소리가 벽을 넘어왔다." if:v2_cl_jinu>=6&&v2_cl_jinu<9
+@print "사형이 아침상에 오지 않았다. 곽두가 죽을 떠서 올라갔다." if:v2_cl_jinu>=9
+@print "아랫층에서 흡공마 이야기가 들렸다. 밤마다 사람이 줄어든다고." if:v2_victims>=1
+@print "백야가 창가에 앉아 보따리 끈을 감고 있었다. 두 번, 세 번." if:v2_day>=4&&v2_baek_clue==0
+@print "오늘은 무엇을 할까." if:v2_day<4
+@deck draw:3
+@choice "성 남쪽 의원집 — 돈 없는 사람도 봐 준다는 허 의원" goto:#C_heo1 if:v2_dk_heo1==1
+@choice "허담의 부탁 — 성 밖 산에서 약초를 캐 와야 한다" goto:#C_heo2 if:v2_dk_heo2==1
+@choice "쌍월문 뒤채 — 서강이 혼자 수련한다고 했다" goto:#C_seo1 if:v2_dk_seo1==1
+@choice "서강이 찾아왔다 — \"밤에 누가 따라오오.\"" goto:#C_seo2 if:v2_dk_seo2==1
+@choice "객잔 주방 — 소칠이 한숨을 쉰다" goto:#C_so1 if:v2_dk_so1==1
+@choice "새 주방 일꾼 — 품삯도 안 받겠다는 사내" goto:#C_so2 if:v2_dk_so2==1
+@choice "흡공 현장 — 관리들이 골목을 막았다" goto:#C_scene if:v2_dk_scene==1
+@choice "백야의 손목 — 어제 없던 붕대" goto:#C_baek1 if:v2_dk_baek1==1
+@choice "백야와 장터 — 머리끈 파는 좌판" goto:#C_baek2 if:v2_dk_baek2==1
+@choice "쌍월문 소아 — \"예선 전에 한 판 하자.\"" goto:#C_soa if:v2_dk_soa==1
+@choice "화산 숙소 — 하후연의 동생이 왔다" goto:#C_hahu if:v2_dk_hahu==1
+@choice "장풍표국 — 오늘이 곽두 시험이다" goto:#C_gwak if:v2_dk_gwak==1
+@choice "뒷골목 — 야바위 덩치 둘이 기다린다" goto:#C_thug if:v2_dk_thug==1
+@choice "광장 구석 — 남몰래 검을 다듬는다" goto:#C_train if:v2_dk_train==1
+@choice "장터 — 짐꾼 일당을 판다" goto:#C_market if:v2_dk_market==1
+@choice "객잔에서 쉰다 — 몸을 추스른다" goto:#C_rest
+@stop
+
+; ---------- 허담 줄기 ----------
+# C_heo1
+@deck play:heo1
+@page
+@art scene:v2_alley
+@art char:n_heodam
+@bgm mood:hush
+의원집은 성 남쪽 골목 끝에 있었다. 문 앞에서 거지 셋이 죽을 먹고 있었다.
+사형을 반쯤 끌다시피 데려갔다. 문을 열고 나온 사람은 마흔쯤, 둥근 안경을 쓴 마른 사내였다.
+"아이고, 어서 오시오. 누가 아프시오?"
+허담.
+아는 얼굴이다. 어느 삶에서 내가 벤 의원이다. 내 원수를 고쳐 줬다는 이유였다. 그 삶의 마지막 석 달, 나는 독에 앓았다. 그 독을 풀 줄 아는 사람은 천하에 하나였고, 내가 이미 지워 놓았다.
+허담이 사형 맥을 오래 짚었다. 한쪽, 다른 쪽, 다시 처음.
+"……이건 병이 아니오. 기가 새고 있소. 누군가한테 제 기를 조금씩 떼어 보내는 것처럼."
+가슴이 따뜻해졌다. 사형이 기침을 했으니까.
+"약으로 막을 수는 있소. 근원은 못 막고."
+@set v2_cl_jinu=v2_cl_jinu-3
+@set v2_heo_know=1
+@choice "사형에게 묻는다 — \"누구한테 보내는데요.\"" goto:#C_heo1a
+@choice "모른 척한다 — 사형이 숨기는 걸 들추지 않는다" goto:#C_heo1b
+@stop
+# C_heo1a
+@art char:n_jinu_sad
+"누구한테 보내는데요."
+사형이 웃었다. 대답 대신 내 머리를 눌렀다. 허담은 안경을 닦으며 못 들은 척했다.
+대답은 이미 알았다. 묻고 싶었던 건, 사형 입으로 듣고 싶었던 거다.
+@set v2_aff_jinu=v2_aff_jinu+1
+@goto #Night
+# C_heo1b
+입을 다물었다. 허담이 약봉지를 싸는 동안 사형은 창밖만 봤다.
+돌아오는 길에 사형이 말했다. "막내, 고맙다." 무엇이 고마운지는 둘 다 말하지 않았다.
+@set v2_gae=v2_gae+1
+@goto #Night
+# C_heo2
+@deck play:heo2
+@page
+@art scene:v2_slope
+@art char:none
+@bgm mood:tensionv2
+허담이 적어 준 약초는 성 밖 산비탈 바위틈에서 자란다고 했다. 이슬 마르기 전에 캐야 한다고.
+@choice "혼자 간다 — 새벽 산길은 익숙하다" goto:#C_heo2a
+@choice "곽두와 간다 — 바위 타는 건 형이 낫다" goto:#C_heo2b
+@choice "백야와 간다 — \"산에서 뭘 찾는 건 백야가 빨라.\"" goto:#C_heo2c if:v2_aff_baek>=2
+@stop
+# C_heo2a
+바위틈을 세 군데 뒤졌다. 세 번째에서 찾았다. 그사이 발을 두 번 헛디뎠다.
+무릎이 까진 채로 의원집 문을 두드렸다. 허담이 약초보다 내 무릎을 먼저 봤다.
+"의원 앞에서 다쳐 오면 일이 둘이 되오."
+그 삶에서 이 사람을 벤 손으로, 이 사람이 감아 주는 붕대를 받았다.
+@set v2_hp=v2_hp-3
+@set v2_cl_jinu=v2_cl_jinu-3
+@goto #Night
+# C_heo2b
+@art char:n_gwakdu_smile
+곽두가 바위를 다람쥐처럼 탔다. 덩치에 안 어울리게.
+"막내야, 이거 맞아? 냄새가 쓴데."
+"쓴 게 약이래요."
+곽두가 약초를 품에 넣고 내려왔다. 오는 길 내내 표국 시험 얘기를 했다. 떨린다고.
+@set v2_hp=v2_hp-1
+@set v2_aff_gwak=v2_aff_gwak+1
+@set v2_cl_jinu=v2_cl_jinu-3
+@goto #Night
+# C_heo2c
+@art char:n_baekya
+백야가 산비탈을 한 번 훑더니 곧장 바위 하나로 갔다. 약초가 거기 있었다.
+"어떻게 알았어?"
+"피 냄새 나는 풀 옆에 자란다고 들었습니다."
+"……누구한테?"
+백야가 대답하지 않았다. 등의 보따리가 산바람에 조금 흔들렸다.
+@set v2_cl_jinu=v2_cl_jinu-3
+@set v2_aff_baek=v2_aff_baek+1
+@set v2_baek_clue=v2_baek_clue+1
+@goto #Night
+
+; ---------- 서강 줄기 ----------
+# C_seo1
+@deck play:seo1
+@page
+@art scene:v2_backyard
+@art char:none
+@bgm mood:homev2
+쌍월문 뒤채 마당에서 서강이 혼자 칼을 휘두르고 있었다. 두 자루를 한 손씩. 한쪽이 늘 반 박자 늦었다.
+"짝이 없으니 한쪽이 논다오."
+서강이 웃었다. 나는 나무 막대를 주워 서강 왼쪽에 섰다. 등을 맞대진 않았다. 그냥 옆에.
+둘이 한 식을 끝까지 돌았다. 서강의 늦던 칼이 제때 왔다.
+"……청운문 꼬마. 칼을 어디서 배웠소?"
+"산에서요."
+"산이 좋은 산이구려."
+@set v2_gae=v2_gae+1
+@print "헤어질 때 서강이 고개를 갸웃했다. \"요즘 밤에 객잔 돌아가는 길이 이상하오. 발소리가 하나 더 들리는 것 같고.\""
+@goto #Night
+# C_seo2
+@deck play:seo2
+@page
+@art scene:v2_tavern
+@art char:none
+@bgm mood:tensionv2
+서강이 객잔으로 나를 찾아왔다. 웃는 얼굴인데 눈이 웃지 않았다.
+"밤에 누가 따라오오. 사흘째. 돌아보면 없고."
+흡공마 소문이 장터에 돌기 시작한 참이었다. 쌍월문 사람이 하나씩 죽어 나간다는.
+@choice "소아에게 알린다 — 쌍월문이 밤엔 둘씩 다니게" goto:#C_seo2a
+@choice "무림맹 관리에게 알린다 — 지킬 사람을 붙여 달라고" goto:#C_seo2b
+@choice "직접 지킨다 — 밤마다 서강 뒤를 밟는다" goto:#C_seo2c
+@stop
+# C_seo2a
+@art char:n_soa if:v2_soa_eye==0
+@art char:n_soa_patch if:v2_soa_eye==1
+소아는 내 말을 끝까지 듣고 쌍검 끈을 고쳐 맸다.
+"오늘부터 사형은 내 옆에서 자."
+"소아야, 나 사형이다."
+"그러니까."
+@set v2_seo_safe=1
+@set v2_aff_soa=v2_aff_soa+1
+@goto #Night
+# C_seo2b
+@set v2_r=random(1,2)
+@goto #C_seo2b_ok if:v2_k_official==1
+@goto #C_seo2b_ok if:v2_r==2
+관리는 하품을 했다. "시골 문파는 원래 겁이 많지." 붓도 들지 않았다.
+나오는 길에 서강이 괜찮다고 웃었다. 그 웃음이 사형 웃음이랑 닮아서 더 걸렸다.
+@goto #Night
+# C_seo2b_ok
+@print "그 관리였다. 나를 보더니 일어나서 받아 적었다. 손이 떨렸다." if:v2_k_official==1
+관리가 쌍월문 숙소 앞에 밤 순찰을 하나 붙이겠다고 했다.
+"청룡회 앞두고 사람 죽어 나가면 맹 체면이 말이 아니라."
+이유야 어떻든.
+@set v2_seo_safe=1
+@set v2_name=v2_name+1
+@goto #Night
+# C_seo2c
+그 밤부터 서강이 객잔을 나서면 지붕 위로 따라 걸었다. 검신 시절엔 사람을 죽이러 이렇게 다녔다.
+서강은 모른다. 몰라야 한다.
+@set v2_seo_safe=1
+@set v2_seo_guard=1
+@set v2_hp=v2_hp-2
+@goto #Night
+
+; ---------- 소칠 줄기 ----------
+# C_so1
+@deck play:so1
+@page
+@art scene:v2_kitchen
+@art char:none
+@bgm mood:homev2
+주방 뒷문에서 소칠이 쪼그려 앉아 있었다.
+"손님. 이상한 사람이 와서요. 주방에서 공짜로 일하겠대요. 밥만 주면 된대요."
+@print "\"손님이 모르는 사람 들이지 말랬잖아요. 그래서 일단 돌려보냈어요. 근데 내일 또 온대요.\"" if:v2_k_sochilwarn==1
+공짜로 일하겠다는 주방 일꾼. 여러 삶에서 그런 사람 하나가 내 술잔에 독을 탔다. 그리고 소칠이 그 잔을 대신 마셨다.
+@choice "\"내일 그 사람 오면 나 불러.\"" goto:#C_so1a
+@choice "\"주인한테 맡겨. 네가 정할 일 아니야.\"" goto:#C_so1b
+@stop
+# C_so1a
+"내일 그 사람 오면 나 불러."
+"손님이 왜요?"
+"그냥. 얼굴 좀 보게."
+소칠이 고개를 갸웃하다가 끄덕였다. 이 아이는 그 삶에서도 이유를 묻지 않고 끄덕였다.
+@set v2_so_watch=1
+@goto #Night
+# C_so1b
+"주인한테 맡겨. 네가 정할 일 아니야."
+소칠이 시무룩하게 일어났다. 주인은 공짜 일꾼이라면 반길 사람이었다.
+@goto #Night
+# C_so2
+@deck play:so2
+@page
+@art scene:v2_kitchen
+@art char:none
+@bgm mood:tensionv2
+그 사내는 생각보다 평범했다. 마흔쯤, 손이 깨끗하고, 웃음이 싹싹했다.
+손이 깨끗했다. 주방 일 하는 손이 아니었다. 손톱 밑에 쓴 냄새가 뱄다. 약재를 오래 만진 손.
+@choice "소매를 잡는다 — \"품에 든 거 꺼내요.\"" goto:#C_so2a
+@choice "주인에게 귀띔한다 — 조용히 내보내게" goto:#C_so2b
+@choice "웃으며 귀에 속삭인다 — \"누가 시켰는지 알아요.\"" goto:#C_so2c if:v2_hyeol>=4
+@stop
+# C_so2a
+@set v2_r=v2_gae+random(0,20)
+@goto #C_so2a_fail if:v2_r<70
+사내가 뿌리치려는 손목을 반 보 물러서며 꺾었다. 품에서 종이 봉지가 떨어졌다. 하얀 가루.
+주인이 얼굴이 하얘져서 관리를 불렀다. 사내는 끌려가며 나를 오래 봤다.
+@set v2_so_safe=1
+@set v2_name=v2_name+1
+@goto #Night
+# C_so2a_fail
+사내가 내 손을 털고 뒷문으로 뛰었다. 봉지는 못 봤다.
+그래도 그 얼굴은 객잔에 다시 못 온다. 소칠이 문에 빗장을 걸었다.
+@set v2_so_safe=1
+@set v2_hp=v2_hp-2
+@goto #Night
+# C_so2b
+주인에게 귀띔했다. 주인은 미심쩍어하다가 사내 보따리에서 약 봉지를 보고 질겁했다.
+사내는 쫓겨났다. 그 뒤로 소칠은 주방 문단속을 두 번씩 했다.
+@set v2_so_safe=1
+@goto #Night
+# C_so2c
+사내 귀에 대고 웃으며 말했다. 누가 시켰는지 안다고. 사실은 몰랐다. 그 삶에서도 끝내 몰랐다.
+사내 얼굴이 굳었다. 그날 밤 사내는 짐도 안 챙기고 성을 떴다.
+@set v2_so_safe=1
+@set v2_hyeol=v2_hyeol+1
+@goto #Night
+
+; ---------- 흡공마와 백야 ----------
+# C_scene
+@deck play:scene
+@page
+@art scene:v2_alley
+@art char:none
+@bgm mood:tensionv2
+관리들이 골목을 막고 있었다. 틈으로 보였다. 거적 밑으로 나온 손.
+목에 가는 칼자국이 하나. 그게 다였다. 피도 거의 없었다.
+나는 그 자국을 안다. 목을 살짝 긋고, 그 상처로 내공을 빨아들이는 수. 혈검의 첫 수다.
+그 수를 아는 사람은 둘이다. 나, 그리고 내가 그 수를 가르친 사람.
+@choice "관리에게 말한다 — \"목 자국 보세요. 흡공은 거기로 해요.\"" goto:#C_scenea
+@choice "입을 다문다 — 아는 걸 들키면 내가 먼저 의심받는다" goto:#C_sceneb
+@stop
+# C_scenea
+관리가 나를 아래위로 훑었다. "꼬마가 그걸 어떻게 아오?"
+"……장터에서 들었어요."
+관리는 반쯤 믿었다. 명부에 무언가를 적었다. 청운문 이름 옆인지, 흡공마 이름 옆인지는 못 봤다.
+@set v2_name=v2_name+1
+@set v2_know_cut=1
+@goto #Night
+# C_sceneb
+입을 다물고 돌아섰다. 돌아서는데 세 걸음 뒤가 비어 있었다.
+@print "골목 입구에 백야가 서 있었다. 거적을 보지 않았다. 나만 봤다." if:v2_aff_baek>=2
+@set v2_know_cut=1
+@set v2_baek_clue=v2_baek_clue+1
+@goto #Night
+# C_baek1
+@deck play:baek1
+@page
+@art scene:v2_innroom
+@art char:n_baekya_sad
+@bgm mood:hush
+백야 왼손목에 붕대가 감겨 있었다. 어제는 없었다.
+"그거 뭐야."
+"빨래하다 긁혔습니다."
+그 손목을 안다. 산에서 처음 만났을 때도 저 손목에 저런 붕대가 있었다.
+@choice "붕대를 풀어 본다 — \"보여 줘.\"" goto:#C_baek1a
+@choice "묻지 않는다 — 백야가 말할 때까지" goto:#C_baek1b
+@stop
+# C_baek1a
+@art scene:v2cg_baekwrist
+백야가 가만히 손을 내밀었다. 붕대를 풀었다.
+긁힌 게 아니었다. 손바닥 안쪽에 길게 쓸린 자국. 칼자루를 너무 오래, 너무 세게 쥐면 생기는 자국이었다.
+"백야. 요즘 뭘 쥐고 다녀."
+"빨래 방망이입니다."
+백야가 붕대를 다시 감았다. 손이 떨리지 않았다. 그게 더 이상했다.
+@set v2_baek_clue=v2_baek_clue+2
+@set v2_aff_baek=v2_aff_baek-1
+@goto #Night
+# C_baek1b
+묻지 않았다. 대신 연이 사저가 챙겨 준 고약을 백야 손에 쥐여 줬다.
+백야가 고약을 오래 내려다봤다.
+"……검신님은 그 삶들에서 이런 걸 안 주셨습니다."
+"이번 삶엔 줘."
+@set v2_aff_baek=v2_aff_baek+1
+@goto #Night
+# C_baek2
+@deck play:baek2
+@page
+@art scene:v2_market
+@art char:n_baekya_smile
+@bgm mood:homev2
+머리끈 좌판 앞에서 백야가 멈췄다. 연이 사저가 땋아 준 머리끝 끈이 해져 있었다.
+"골라."
+백야가 한참 고르다가 붉은 끈을 집었다가, 내려놓고, 검은 끈을 집었다.
+"붉은 거 집었잖아."
+"붉은 건 눈에 띕니다."
+세 닢을 냈다. 백야가 검은 끈으로 머리끝을 묶었다. 묶으면서 작게 말했다.
+"검신님. 요즘 검신님 목소리가 가끔 두 겹으로 들립니다. 밤에."
+"……나 밤에 말 안 해."
+"압니다."
+@set v2_coin=v2_coin-3
+@set v2_aff_baek=v2_aff_baek+1
+@set v2_baek_clue=v2_baek_clue+1
+@goto #Night
+
+; ---------- 인물 ----------
+# C_soa
+@deck play:soa
+@page
+@art scene:v2_backyard
+@art char:n_soa if:v2_soa_eye==0
+@art char:n_soa_patch if:v2_soa_eye==1
+@bgm mood:soa
+@print "소아 허리에 쌍검이 하나뿐이었다. 다른 하나는 서강의 관 위에 두고 왔다고 했다." if:v2_seo_dead==1
+"예선에서 만나면 봐주지 말라고 했지. 연습에서도 마찬가지야."
+@choice "물러서며 받는다 — 청운검법 물러섬" goto:#C_soaa
+@choice "먼저 들어간다 — 몸이 기억하는 대로" goto:#C_soab
+@stop
+# C_soaa
+@set v2_r=v2_gae+random(0,20)
+@goto #C_soaa_lose if:v2_r<72
+물러서고, 또 물러섰다. 쌍검이 번갈아 왔다. 세 번째 물러섬에서 소아 왼칼이 반 박자 늦었다. 그 틈에 막대를 소아 손목에 댔다.
+"……한 판 더."
+그날 해 질 때까지 했다. 소아가 처음 웃은 건 열한 판째였다.
+@set v2_gae=v2_gae+2
+@set v2_aff_soa=v2_aff_soa+1
+@goto #Night
+# C_soaa_lose
+물러서다 담벼락에 등이 닿았다. 소아 칼끝이 내 목 앞에 멈췄다.
+"물러서기만 하면 담에 닿아. 바보 검이네."
+"둘이 쓰는 검이라서요."
+"그럼 예선엔 둘이 나와." 소아가 칼을 거뒀다. "……농담이야."
+@set v2_gae=v2_gae+1
+@set v2_aff_soa=v2_aff_soa+1
+@goto #Night
+# C_soab
+몸이 먼저 나갔다. 짧게, 깊게. 목 앞에서 멈추는 수.
+소아가 막았다. 막고 나서 한 걸음 물러났다. 눈이 차가워져 있었다.
+"……너 그거 어디서 배웠어."
+그 수에 소아는 지난 삶에서 눈을 잃었다. 소아는 모른다. 몸이 먼저 기억했을 뿐이다.
+@print "안대 아래 흉이 씰룩였다." if:v2_soa_eye==1
+@set v2_hyeol=v2_hyeol+1
+@set v2_gae=v2_gae+1
+@goto #Night
+# C_hahu
+@deck play:hahu
+@page
+@art scene:v2_yard
+@art char:n_hahusis
+@bgm mood:homev2
+화산 숙소 마당에 하후연이 얻어맞고 있었다. 때리는 쪽은 하후연보다 한 뼘 작은, 머리를 짧게 친 사람이었다.
+"오라버니, 허리가 또 들렸어."
+하후설. 하후연의 동생이다. 화산에서 오라비보다 세다는 막내.
+그리고 내가 아는 얼굴이다. 어느 삶의 화산 산문 앞에서, 마지막까지 검을 놓지 않던 얼굴.
+"오라버니가 말한 청운문 꼬마? 작네."
+@art char:n_baekya
+그때 세 걸음 뒤에 있던 백야를 하후설이 봤다. 둘이 한참 서로를 봤다.
+"너 칼 쓰지." 하후설이 말했다. "손이 그래."
+"빨래합니다."
+"거짓말. 내일 같이 빨래하자. 나도 칼 써."
+백야가 나를 돌아봤다. 어떻게 해야 하냐는 눈이었다. 백야한테 누가 같이 하자고 한 건 이번 삶에서 처음일 거다.
+@choice "\"가 봐. 빨래.\"" goto:#C_hahua
+@choice "\"백야는 내 옆에 있어야 해.\"" goto:#C_hahub
+@stop
+# C_hahua
+"가 봐. 빨래."
+백야가 아주 조금, 고개를 끄덕였다. 하후설이 이를 드러내고 웃었다.
+@set v2_aff_baek=v2_aff_baek+1
+@set v2_name=v2_name+1
+@goto #Night
+# C_hahub
+"백야는 내 옆에 있어야 해."
+백야가 세 걸음 뒤로 돌아왔다. 하후설이 혀를 찼다. "꼬마가 욕심이 많네."
+욕심이 맞다. 그 삶들에서 백야 옆에 남은 사람은 나 하나였다. 그래서 백야가 그렇게 됐다.
+@set v2_hyeol=v2_hyeol+1
+@goto #Night
+# C_gwak
+@deck play:gwak
+@page
+@art scene:v2_yard
+@art char:n_gwakdu
+@bgm mood:tensionv2
+장풍표국 마당. 시험은 하나였다. 표국 표사 하나와 겨뤄 열 합을 버티면 붙는다.
+@print "곽두가 오른손 붕대를 풀었다 다시 감았다. 주먹이 끝까지 안 쥐어졌다." if:v2_gwak_arm==1
+"막내야. 나 떨린다."
+@choice "대련 상대를 해 준다 — 시험 전에 몸을 풀게" goto:#C_gwaka
+@choice "시험관에게 청운문 이름을 댄다 — 명부에 남은 문파의 제자라고" goto:#C_gwakb if:v2_name>=3
+@choice "등을 두드린다 — \"형은 원래 잘해요.\"" goto:#C_gwakc
+@stop
+# C_gwaka
+곽두와 열 합을 미리 맞춰 봤다. 곽두는 막는 건 잘했다. 받아치는 게 늘 한 박자 늦었다.
+"형, 받아치지 마요. 열 합만 버티면 되잖아요. 버티기만 해요."
+@set v2_r=random(1,10)+v2_aff_gwak
+@set v2_gwak_pass=1 if:v2_r>=6
+@print "곽두는 열 합을 버텼다. 열한 번째에 표사가 웃으며 칼을 거뒀다. \"버티는 건 일등이구먼.\"" if:v2_gwak_pass==1
+@print "여덟 합째에 곽두 칼이 떨어졌다. 곽두가 웃었다. \"내년에 또 오면 되지.\" 손이 떨리고 있었다." if:v2_gwak_pass==0
+@set v2_aff_gwak=v2_aff_gwak+1
+@goto #Night
+# C_gwakb
+시험관이 청운문 이름에 눈썹을 올렸다. 요즘 장터에서 들은 이름이라고.
+"청운문 제자면 열 합은 봐주지. 다섯 합만 버티게."
+곽두는 다섯 합을 버텼다. 시험관이 합격 패를 던져 줬다.
+곽두가 패를 받고 한참 서 있었다. 그러다 울었다. 덩치 큰 사람이 소리 없이.
+@set v2_gwak_pass=1
+@set v2_aff_gwak=v2_aff_gwak+2
+@goto #Night
+# C_gwakc
+"형은 원래 잘해요."
+곽두가 혼자 들어갔다.
+@set v2_r=random(1,10)
+@set v2_gwak_pass=1 if:v2_r>=7
+@print "곽두가 합격 패를 흔들며 뛰어나왔다. 패를 내 손에 쥐여 주고 또 뛰어갔다. 사형한테 보여 주러." if:v2_gwak_pass==1
+@print "곽두가 웃으며 나왔다. 떨어졌다고. 내년이 있다고. 국밥 먹으러 가자고." if:v2_gwak_pass==0
+@goto #Night
+# C_thug
+@deck play:thug
+@page
+@art scene:v2_alley
+@art char:none
+@bgm mood:tensionv2
+뒷골목에서 야바위 덩치 둘이 길을 막았다. 장터에서 콩을 짚어 준 날 봤던 얼굴들.
+"청운문 꼬마. 그날 판돈 물어내야지."
+@choice "청운검법으로 받는다 — 담을 등에 지고" goto:#C_thuga
+@choice "판돈을 물어 준다 — 열 닢" goto:#C_thugb if:v2_coin>=10
+@choice "백야를 부른다" goto:#C_thugc if:v2_aff_baek>=3
+@stop
+# C_thuga
+@set v2_r=v2_gae+random(0,20)
+@goto #C_thuga_fail if:v2_r<73
+담을 등에 졌다. 등 뒤가 막히니 물러설 데가 없었다. 대신 받아넘길 데는 있었다. 첫 주먹을 담 쪽으로 흘렸다. 덩치 주먹이 담을 쳤다.
+둘째는 무릎을 차고 지나갔다. 골목 끝에서 구경하던 아이들이 소리를 질렀다.
+@set v2_name=v2_name+1
+@goto #Night
+# C_thuga_fail
+둘이었다. 하나를 흘리면 하나가 들어왔다. 혼자 쓰는 청운검법은 정말 바보 같은 검이었다.
+갈비뼈에 주먹을 맞고 주저앉았다. 덩치들은 주머니를 털어 갔다.
+@set v2_hp=v2_hp-4
+@set v2_coin=v2_coin-6
+@goto #Night
+# C_thugb
+열 닢을 세어 줬다. 덩치들이 낄낄대며 갔다. 다음에 또 온다는 얼굴이었다.
+@set v2_coin=v2_coin-10
+@goto #Night
+# C_thugc
+@art char:n_baekya_angry
+백야를 부른 기억은 없다. 그런데 백야가 골목 끝에 있었다.
+천에 싼 보따리를 휘두르지도 않았다. 덩치 하나 목 앞에 손날을 댔을 뿐이다. 가볍게, 긋듯이.
+덩치들이 뛰었다. 백야가 손을 내렸다. 그 손날이 그은 자리를 안다. 흡공마가 긋는 자리다.
+@set v2_hyeol=v2_hyeol+1
+@set v2_baek_clue=v2_baek_clue+1
+@goto #Night
+
+; ---------- 늘 있는 것 ----------
+# C_train
+@deck play:train
+@page
+@art scene:v2_market2
+@art char:none
+@bgm mood:homev2
+광장 구석, 비무대 뒤 그늘. 낮엔 아무도 안 온다.
+@choice "혼자 다듬는다 — 물러섬만 백 번" goto:#C_traina
+@choice "사형을 데려온다 — 둘이 쓰는 검은 둘이 다듬는다" goto:#C_trainb if:v2_aff_jinu>=3
+@stop
+# C_traina
+물러섬만 백 번 했다. 백 번째에 발이 생각보다 먼저 나갔다.
+@set v2_gae=v2_gae+2
+@set v2_hp=v2_hp-1
+@goto #Night
+# C_trainb
+@art char:n_jinu_smile
+사형과 등을 맞댔다. 이어받음을 스무 번 돌았다. 사형이 기침할 때마다 박자가 흔들렸고, 그때마다 내가 박자를 맞췄다.
+"막내가 사형 박자를 맞추네."
+사형이 웃었다. 웃다가 오래 기침했다. 그날 밤 사형 방 불이 늦게까지 켜져 있었다.
+@set v2_gae=v2_gae+3
+@set v2_aff_jinu=v2_aff_jinu+1
+@set v2_cl_jinu=v2_cl_jinu+1
+@goto #Night
+# C_market
+@deck play:market
+@page
+@art scene:v2_market
+@art char:n_porter
+@bgm mood:homev2
+장터 짐꾼 우두머리가 하루 품삯 여섯 닢을 불렀다. 소금 가마니를 부두에서 창고까지.
+@choice "짐을 진다 — 여섯 닢" goto:#C_marketa
+@choice "짐꾼들 수다를 듣는다 — 장터 소문은 짐꾼이 제일 빠르다" goto:#C_marketb
+@stop
+# C_marketa
+해 질 때까지 소금을 날랐다. 어깨가 짓물렀다. 검신이었던 몸이 소금 가마니에 진다.
+여섯 닢이 손바닥에서 짤랑였다. 이 소리가 생각보다 좋았다.
+@set v2_coin=v2_coin+6
+@set v2_hp=v2_hp-2
+@goto #Night
+# C_marketb
+@set v2_r=random(1,3)
+@print "\"흡공마 말이야, 키가 작대. 애 같대. 본 놈이 있대.\"" if:v2_r==1
+@print "\"청룡회에 「무명」으로 나온 놈 있잖아. 맹주 쪽에서 밀어 넣었다던데.\"" if:v2_r==2
+@print "\"남궁 셋째가 쌍월문을 그렇게 싫어한대. 예선에서 다 쓸어 버린다고.\"" if:v2_r==3
+짐꾼들 수다는 해 질 때까지 이어졌다. 반은 거짓말이고, 반은 맞을 거다. 어느 반인지가 문제다.
+@set v2_baek_clue=v2_baek_clue+1 if:v2_r==1
+@set v2_coin=v2_coin+2
+@goto #Night
+# C_rest
+@page
+@art scene:v2_innroom
+@art char:none
+@bgm mood:hush
+하루 종일 객잔 방에 누워 있었다. 천장 결을 셌다.
+@print "곽두가 국밥을 들고 올라왔다. \"막내야, 너 아픈 거 아니지?\"" if:v2_aff_gwak>=2
+@set v2_hp=v2_hp+4
+@goto #Night
+
+; ---------- 밤 ----------
+# Night
+@set v2_cl_jinu=v2_cl_jinu+1
+@goto #N3 if:v2_day==3
+@goto #N6 if:v2_day==6
+@goto #N8 if:v2_day==8
+@goto #Day
+# N3
+@page
+@art scene:v2_night
+@art char:none
+@bgm mood:nightv2
+그 밤 장터 쪽에서 비명이 한 번 들렸다. 짧았다.
+아침에 소문이 돌았다. 세가 무인 하나가 골목에서 죽었다고. 내공이 한 톨도 안 남았다고.
+잠결에 문 여닫는 소리를 들은 것 같았다. 백야는 아침에 제자리에 있었다.
+@set v2_victims=v2_victims+1
+@goto #Day
+# N6
+@page
+@art scene:v2_night
+@art char:none
+@bgm mood:tensionv2
+@goto #N6_guard if:v2_seo_guard==1
+@goto #N6_safe if:v2_seo_safe==1
+그 밤 쌍월문 숙소 쪽에서 아무 소리도 나지 않았다.
+아침에 소아가 객잔 문을 걷어차고 들어왔다. 눈이 붉었다.
+"……사형이 죽었어. 목에 칼자국 하나."
+서강. 바보 같은 검끼리 비슷하다고 웃던 사람.
+@set v2_seo_dead=1
+@set v2_victims=v2_victims+1
+@mark text:"서강이 죽었다" quiet:true
+@goto #Day
+# N6_safe
+그 밤 쌍월문 숙소 앞에서 쇳소리가 났다. 짧게, 두 번.
+아침에 들었다. 누가 서강을 노렸다고. 옆에 있던 사람들 때문에 그림자가 물러났다고. 서강은 팔에 얕은 상처 하나.
+"목을 노렸소. 아주 얕게." 서강이 붕대 감은 팔을 들어 보이며 웃었다. 살아서 웃었다.
+@set v2_victims=v2_victims+1
+@goto #Day
+# N6_guard
+지붕 위에서 봤다. 서강이 골목에 들어서자 그림자 하나가 처마에서 떨어졌다. 작았다.
+손에 든 게 보였다. 천으로 둘둘 만, 팔 길이쯤 되는 것.
+뛰어내렸다. 그림자가 나를 봤다. 아주 잠깐, 굳었다. 그러곤 사라졌다. 발소리 하나 없이.
+서강은 살았다. 아무것도 모르고 객잔으로 들어갔다.
+나는 골목에 오래 서 있었다. 천으로 싼 것. 팔 길이쯤 되는 것.
+@set v2_baek_clue=v2_baek_clue+3
+@set v2_hp=v2_hp-2
+@mark text:"그림자가 든 것을 봤다" quiet:true
+@goto #Day
+# N8
+@page
+@art scene:v2_tavern
+@art char:none
+@bgm mood:nightv2
+@goto #N8_safe if:v2_so_safe==1
+그 밤 객잔 아래층이 소란했다. 소칠이 쓰러졌다고 했다. 손님 술상을 내가다가 남은 술을 몰래 한 모금 마셨다고.
+의원이 와서 토하게 했다. 살기는 산다고. 한 달은 못 일어난다고.
+그 술상은 우리 방으로 올라오던 상이었다.
+@set v2_so_sick=1
+@mark text:"소칠이 또 내 잔을 마셨다" quiet:true
+@goto #Day
+# N8_safe
+그 밤 객잔은 조용했다. 소칠이 주방 문에 빗장을 두 번 걸고 잤다.
+@goto #Day
+
+; ---------- 열흘째 ----------
+# End
+@page
+@art scene:v2_dawn
+@art char:none
+@bgm mood:hush
+예선 날 아침이 밝았다.
+열흘 동안 무엇을 챙겼는지, 무엇을 흘렸는지 세어 봤다.
+@print "서강은 살아 있다. 소아 옆에서 하품을 하고 있을 거다." if:v2_seo_dead==0
+@print "서강은 없다. 쌍월문 명부에서 이름 하나가 지워졌다." if:v2_seo_dead==1
+@print "사형 얼굴에 핏기가 돌았다. 허담의 약이 들었다." if:v2_cl_jinu<=5
+@print "사형은 기침을 참으며 따라 나섰다. 오늘 하루는 버틸 거다. 오늘 하루는." if:v2_cl_jinu>=6&&v2_cl_jinu<=8
+@print "사형은 일어나지 못했다. 예선장엔 나 혼자 간다. 둘이 쓰는 검을 들고." if:v2_cl_jinu>=9
+@print "소칠이 객잔 문 앞에서 물을 뿌리며 손을 흔들었다." if:v2_so_sick==0
+@print "소칠은 아래층 골방에 누워 있다. 이번엔 살았다. 그것만은 그 삶과 다르다." if:v2_so_sick==1
+@print "곽두는 장풍표국 표사가 됐다. 새 옷을 입고 예선장 맨 앞에 섰다." if:v2_gwak_pass==1
+@print "백야는 세 걸음 뒤에 있다. 보따리를 멘 채로. 나는 아직 아무것도 모른다." if:v2_baek_clue<=1
+@print "백야는 세 걸음 뒤에 있다. 보따리를 멘 채로. 나는 그 보따리를 자꾸 보게 된다." if:v2_baek_clue>=2&&v2_baek_clue<=4
+@print "백야는 세 걸음 뒤에 있다. 나는 그 보따리 안에 무엇이 있는지 안다. 알면서 모른 척하고 있다." if:v2_baek_clue>=5
+@black text:"시험판 끝|열흘의 갈래가 예선으로 이어집니다 — 다시 하면 다른 열흘이 됩니다" hold:3.0
+@set v2_on=0
+@goto Title

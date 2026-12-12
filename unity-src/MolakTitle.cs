@@ -418,7 +418,7 @@ public class MolakTitle : MonoBehaviour
         // ---- 메뉴: 물안개 위 오른쪽 아래, 먹 글씨 ----
         GUI.color = new Color(1, 1, 1, Mathf.Clamp01((since - 1.2f) / 1.0f));
         // 패 하나 = 손가락 한 마디(약 9mm)보다 크게. 나가기는 폰의 홈·뒤로 가기에 맡긴다.
-        float bh = 96*u, gap = 20*u, ih = bh + gap, n = 4;   // 2026-11-27 새 이야기: 처음부터·이어하기·환경 설정 · 2026-12-04 장 고르기
+        float bh = 96*u, gap = 20*u, ih = bh + gap, n = 5;   // 2026-12-13 시험판 「낙수성 열흘」   // 2026-11-27 새 이야기: 처음부터·이어하기·환경 설정 · 2026-12-04 장 고르기
         float my0 = Mathf.Min(h * 0.56f, h - 200*u - n * ih);
         float rx = w - 52*u, mw = Mathf.Min(w * 0.52f, 560*u);
         Tex(new Rect(rx - mw * 1.3f, my0 - 80*u, mw * 1.6f, n * ih + 230*u), Dot, new Color(0.97f, 0.96f, 0.93f, dawn ? 0.25f : 0.35f));
@@ -448,7 +448,8 @@ public class MolakTitle : MonoBehaviour
             });
         }
         if (Item(2, new Rect(rx - mw, my0 + 2 * ih, mw, bh), "장 고르기", !busy, u, t, false) && !busy) MolakV2Chapters.Open = true;   // 2026-12-04 V2 화를 골라 곧장
-        if (Item(3, new Rect(rx - mw, my0 + 3 * ih, mw, bh), "환경 설정", !busy, u, t, false))
+        if (Item(3, new Rect(rx - mw, my0 + 3 * ih, mw, bh), "낙수성 열흘  <size=" + Mathf.RoundToInt(22*u) + "><color=#C9B58E>시험판</color></size>", !busy, u, t, false) && !busy) JumpNaksu(sp, state, t);   // 2026-12-13 사건 카드 덱
+        if (Item(4, new Rect(rx - mw, my0 + 4 * ih, mw, bh), "환경 설정", !busy, u, t, false))
         {
             MolakSettings.Open();
         }
@@ -484,6 +485,26 @@ public class MolakTitle : MonoBehaviour
         {
             wakeFired = true; grace = 6f;
             state.ResetState(new string[0], () => { MolakV2Chapters.Apply(ch); return MolakVn.ScriptTrackExtensions.LoadAndPlayAtLabel(sp.MainTrack, MolakV2Chapters.Script(ch), "Start"); });
+        });
+    }
+
+    /// <summary>2026-12-13 시험판 「낙수성 열흘」: 22화 끝 수치를 깔고, 21~22화에서 갈렸을 법한 것을 조금 흔들어 V2_NAKSU 로.</summary>
+    void JumpNaksu (IScriptPlayer sp, IStateManager state, float t)
+    {
+        MolakStoryBook.RestoreGlobals();
+        wakeAt = t; MolakSfx.Rewind();
+        MolakBlackout.Play(new[] { "낙수성 열흘", "시험판 — 날마다 다른 카드가 뜬다" }, 1.6f, false, false, () =>
+        {
+            wakeFired = true; grace = 6f;
+            state.ResetState(new string[0], () =>
+            {
+                MolakV2Chapters.Apply(22);
+                MolakStats.Set("v2_hp", 18f); MolakStats.Set("v2_hpmax", 18f); MolakStats.Set("v2_coin", 25f);
+                MolakStats.Set("v2_name", 2f); MolakStats.Set("v2_hyeol", 3f); MolakStats.Set("v2_aff_soa", 2f); MolakStats.Set("v2_aff_seok", 3f);
+                MolakStats.Set("v2_k_sochil", 1f);
+                foreach (var k in new[] { "v2_k_seogang", "v2_k_sochilwarn", "v2_k_grudge", "v2_k_official" }) MolakStats.Set(k, Random.value < 0.35f ? 1f : 0f);
+                return MolakVn.ScriptTrackExtensions.LoadAndPlayAtLabel(sp.MainTrack, "V2_NAKSU", "Start");
+            });
         });
     }
 
