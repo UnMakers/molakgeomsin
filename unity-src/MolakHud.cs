@@ -755,8 +755,17 @@ public class MolakHud : MonoBehaviour
             // 왼쪽: 앞 쪽
             var backR = new Rect(X0 + 20*u, cy - 34*u, 150*u, 68*u);
             MolakGui.Ink(sThChip, MolakPageBack.Viewing ? on : off);
-            GUI.Label(backR, "◁ 앞 쪽", sThChip);
+            GUI.Label(backR, "◁ 이전 장", sThChip);
+            MolakPageBack.BackRect = backR; MolakPageBack.BackRectFrame = Time.frameCount;
             if (free && GUI.Button(backR, GUIContent.none, GUIStyle.none)) { MolakSfx.Confirm(); MolakPageBack.Back(); }
+            // 2026-12-13 「맨 앞장 ▷」: 지난 쪽을 볼 때만, 이전 장 바로 오른쪽에(자동·빨리는 그대로 오른쪽 끝)
+            if (MolakPageBack.Viewing)
+            {
+                var frontR = new Rect(backR.xMax + 10*u, cy - 34*u, 160*u, 68*u);
+                MolakPageBack.FrontRect = frontR; MolakPageBack.FrontRectFrame = Time.frameCount;
+                MolakGui.Ink(sThChip, on); GUI.Label(frontR, "맨 앞장 ▷", sThChip);
+                if (free && GUI.Button(frontR, GUIContent.none, GUIStyle.none)) { MolakSfx.Confirm(); MolakPageBack.ToFront(); }
+            }
             // 오른쪽: 자동 · 빨리
             var fastR = new Rect(X0 + W - 20*u - 100*u, cy - 34*u, 100*u, 68*u);
             var autoR = new Rect(fastR.x - 100*u, cy - 34*u, 100*u, 68*u);

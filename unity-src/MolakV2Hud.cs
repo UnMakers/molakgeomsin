@@ -169,8 +169,16 @@ public class MolakV2Hud : MonoBehaviour
             var bk = new Rect(X0 + 20 * u, Screen.height - 96 * u, 170 * u, 72 * u);
             MolakInputGuard.Guard(bk); MolakPageBack.BackRect = bk; MolakPageBack.BackRectFrame = Time.frameCount;
             MolakGui.Ink(sChip, MolakPageBack.Viewing ? Gold : new Color(Dim.r, Dim.g, Dim.b, 0.8f));
-            GUI.Label(bk, "◁ 앞 쪽", sChip); MolakGui.Ink(sChip, Gold);
+            GUI.Label(bk, "◁ 이전 장", sChip); MolakGui.Ink(sChip, Gold);
             if (GUI.Button(bk, GUIContent.none, GUIStyle.none)) { MolakSfx.Confirm(); MolakPageBack.Back(); }
+            // 2026-12-13 오른쪽 아래 「맨 앞장 ▷」: 지난 쪽을 볼 때만, 누르면 지금 쪽으로 곧장
+            if (MolakPageBack.Viewing)
+            {
+                var fr = new Rect(X0 + W - 20 * u - 190 * u, Screen.height - 96 * u, 190 * u, 72 * u);
+                MolakInputGuard.Guard(fr); MolakPageBack.FrontRect = fr; MolakPageBack.FrontRectFrame = Time.frameCount;
+                GUI.Label(fr, "맨 앞장 ▷", sChip);
+                if (GUI.Button(fr, GUIContent.none, GUIStyle.none)) { MolakSfx.Confirm(); MolakPageBack.ToFront(); }
+            }
         }
 
         float hp = MolakStats.Get("v2_hp"), hpm = Mathf.Max(1f, MolakStats.Get("v2_hpmax"));

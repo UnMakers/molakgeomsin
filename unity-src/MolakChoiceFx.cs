@@ -7,7 +7,7 @@ using UnityEngine;
 /// 2026-12-12 선택지 결과 미리보기(시안 C) + 왼쪽 띠(시안 A).
 /// 선택지가 가리키는 라벨 덩어리를 대본에서 읽어, 조건 없이 바뀌는 수치(@set v2_x=v2_x±N)를 작은 표로 만든다.
 ///  - 몸(v2_hp) · 검의(v2_gae) · 닢(v2_coin) · 빚(v2_debt): 수치까지
-///  - 정(v2_aff_*): 이름과 ♥ 만 (화면에 정 수치는 띄우지 않으므로)
+///  - 정(v2_aff_*): 「이름 +N」 (2026-12-13 하트에서 바꿈)
 ///  - 혈기(v2_hyeol): ▲ 만
 ///  - 덩어리 안에 random( 가 있으면 「운」
 /// 덩어리 = 라벨 다음 줄부터 다음 라벨·@stop·조건 없는 @goto 까지.
@@ -106,7 +106,7 @@ public static class MolakChoiceFx
             else if (v == "v2_debt") { chip("빚 " + sg + a + "냥", d > 0 ? "#E2574C" : "#E0B04A"); if (bar == None || bar == Skill) bar = Money; }
             else if (v == "v2_name") { chip("명성 " + sg + a, "#E0B04A"); if (bar == None) bar = Skill; }   // 2026-12-12 3묶음
             else if (v == "v2_hyeol") { chip(d > 0 ? "혈기 ▲" : "혈기 ▼", "#B98AD0"); if (d > 0 && bar != Risk) bar = Curse; }
-            else if (AffName.ContainsKey(v)) { chip(AffName[v] + (d > 0 ? " ♥" : " ♡−"), "#E07BA3"); if (bar == None || bar == Skill || bar == Money) bar = Bond; }
+            else if (AffName.ContainsKey(v)) { chip(AffName[v] + " " + sg + a, "#E07BA3"); if (bar == None || bar == Skill || bar == Money) bar = Bond; }   // 2026-12-13 언메이커: 하트 말고 「이름 +1」
         }
         if (luck) { chip("운", "#B5AA9C"); if (bar != Curse) bar = Risk; }
         return new Fx { Tags = sb.ToString(), Bar = bar };

@@ -268,7 +268,7 @@
 @goto #Night
 # P3
 @mark text:"할멈 자릿세를 대신 냈다" quiet:true
-@art char:n_yeoni
+@art char:none
 "사저. 그 돈 주머니 좀 줘 봐요."
 @art char:n_yeoni_angry
 "……뭐?"

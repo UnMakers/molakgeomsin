@@ -38,6 +38,10 @@ public class MolakPageBack : MonoBehaviour
     public static int Count => pages.Count;
     /// <summary>「◁ 앞 쪽」 단추 자리 — 지난 쪽을 보는 중에 이 자리를 누르면 닫지 않고 더 앞 쪽으로 간다.</summary>
     public static Rect BackRect; public static int BackRectFrame = -9;
+    /// <summary>2026-12-13 「맨 앞장 ▷」 단추 자리(지난 쪽을 볼 때만) — 누르면 지금 쪽으로 곧장. 이 자리 누름은 「다음 장」으로 치지 않는다.</summary>
+    public static Rect FrontRect; public static int FrontRectFrame = -9;
+    /// <summary>2026-12-13 맨 앞장(지금 쪽)으로 곧장 돌아간다.</summary>
+    public static void ToFront () { Close(); }
     /// <summary>0.4.80 검증 도구(MolakProbe)가 지난 쪽을 읽는다</summary>
     public static IReadOnlyList<string> Pages => pages;
 
@@ -63,9 +67,9 @@ public class MolakPageBack : MonoBehaviour
 
     public static void Back ()
     {
-        if (pages.Count == 0) { Hint(MolakTheme.ChoiceCount > 0 || afterPick ? "선택한 뒤에는 앞 쪽으로 돌아갈 수 없다." : "앞 쪽이 없다."); return; }
+        if (pages.Count == 0) { Hint(MolakTheme.ChoiceCount > 0 || afterPick ? "선택한 뒤에는 이전 장으로 돌아갈 수 없다." : "이전 장이 없다."); return; }
         int to = view < 0 ? pages.Count - 1 : view - 1;
-        if (to < 0) { Hint(MolakStory.Auto ? "첫 쪽이다." : "더 앞 쪽은 없다. 마지막으로 선택한 뒤부터 볼 수 있다."); return; }
+        if (to < 0) { Hint(MolakStory.Auto ? "첫 장이다." : "더 이전 장은 없다. 마지막으로 선택한 뒤부터 볼 수 있다."); return; }
         Show(to);
     }
 
@@ -221,7 +225,7 @@ public class MolakPageBack : MonoBehaviour
         if (st == null || !Mathf.Approximately(builtU, u)) { builtU = u; st = MolakGui.Label(24, u, TextAnchor.MiddleCenter, false); }
         GUI.depth = MolakGui.DepthVfx - 10;
         var g0 = GUI.color;
-        string msg = view >= 0 ? (MolakStory.Auto ? "지난 쪽 " + (view + 1) + " / " + pages.Count + " · 왼쪽으로 밀면 뒤로, 누르면 지금 쪽으로" : "지난 쪽 " + (pages.Count - view) + " · 왼쪽으로 밀거나 누르면 지금 쪽으로") : hintMsg;
+        string msg = view >= 0 ? (MolakStory.Auto ? "이전 장 " + (view + 1) + " / " + pages.Count + " · 누르면 다음 장" : (pages.Count - view) + "장 전 · 누르면 다음 장") : hintMsg;
         float a = view >= 0 ? 1f : (hintT < 1.4f ? 1f : Mathf.Clamp01(1f - (hintT - 1.4f) / 0.4f));
         var r = new Rect(w / 2f - 330f * u, h * 0.83f, 660f * u, 56f * u);
         // 0.4.95 극장판: 안내 띠가 본문 아랫줄을 가렸다 — 그림 창 아래 끝에 얹는다
@@ -231,10 +235,13 @@ public class MolakPageBack : MonoBehaviour
         GUI.color = g0;
         if (view >= 0)
         {
-            // 지난 쪽을 보는 동안: 화면을 눌러도 이야기는 넘어가지 않는다. 쓸지 않고 누르기만 하면 지금 쪽으로.
+            // 지난 쪽을 보는 동안: 화면을 눌러도 이야기는 넘어가지 않는다.
+            // 2026-12-13 언메이커: 누르면 지금 쪽으로 곧장 가지 말고 「다음 장」으로 한 장씩. 곧장 가려면 「맨 앞장」 단추.
             MolakInputGuard.Guard(new Rect(0, 0, w, h));
             var e = Event.current;
-            if (e.type == EventType.MouseUp && !MolakScroll.DraggedThisPress && !(BackRectFrame >= Time.frameCount - 1 && BackRect.Contains(e.mousePosition))) { Close(); e.Use(); MolakInputGuard.MuteFor(0.25f); }
+            bool onBack = BackRectFrame >= Time.frameCount - 1 && BackRect.Contains(e.mousePosition);
+            bool onFront = FrontRectFrame >= Time.frameCount - 1 && FrontRect.Contains(e.mousePosition);
+            if (e.type == EventType.MouseUp && !MolakScroll.DraggedThisPress && !onBack && !onFront) { Forward(); e.Use(); MolakInputGuard.MuteFor(0.25f); }
         }
     }
 }
