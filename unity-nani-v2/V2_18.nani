@@ -3,10 +3,11 @@
 @set v2_ch=18
 @set v2_on=1
 @art scene:v2_gate
-@art char:n_baekya
+@art char:none
 @chapter text:"같이 지키는 겨울" sub:"18화" desc:"이번엔 다 같이"
 @art scene:v2_gate
 @bgm mood:soa
+@art char:n_baekya
 "퇴근은, 그 방에서 쓰는 초식입니까."
 빗자루를 내려놓았다.
 거짓말하려면 할 수 있었다. 꿈은 꿈이라고. 지난번처럼 모르는 애라고.

@@ -2,10 +2,11 @@
 # Start
 @set v2_ch=6
 @art scene:v2_raid
-@art char:n_yeoni_sad
+@art char:none
 @chapter text:"쉰 번째" sub:"6화" desc:"이번에는 시끄럽게 죽는다"
 @art scene:v2_raid
 @bgm mood:sorrowv2
+@art char:n_yeoni_sad
 등에 박힌 단도는 깊었다.
 나는 안다.
 찔러도 봤고, 찔려도 봤다.

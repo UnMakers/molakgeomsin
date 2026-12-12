@@ -2,10 +2,11 @@
 # Start
 @set v2_ch=16
 @art scene:v2_snow
-@art char:n_hahuyeon
+@art char:none
 @chapter text:"쉰한 번째" sub:"16화" desc:"맨 처음 죽은 방"
 @art scene:v2_snow
 @bgm mood:tensionv2
+@art char:n_hahuyeon
 눈 덮인 뒷산을 셋이 뛰었다. 나, 백야, 하후연.
 내가 제일 느렸다. 하후연이 내 팔을 잡아끌었다. 백야는 앞서 뛰다 돌아보고, 또 뛰다 돌아봤다.
 "사형들은?"

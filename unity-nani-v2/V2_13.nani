@@ -2,11 +2,12 @@
 # Start
 @set v2_ch=13
 @art scene:v2_snow
-@art char:n_baekya
+@art char:none
 @chapter text:"첫눈" sub:"13화" desc:"그 겨울이 왔다"
 @art scene:v2cg_firstsnow
 @bgm mood:homev2
 @vfx kind:petals
+@art char:n_baekya
 눈이 사흘째 안 그쳤다.
 산문 앞 계단이 통째로 묻혔다. 나랑 백야가 아침마다 쓸었다. 쓸고 나면 또 쌓였다.
 "검신님. 이거 의미가 있습니까."

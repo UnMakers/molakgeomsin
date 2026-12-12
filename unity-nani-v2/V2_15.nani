@@ -2,10 +2,11 @@
 # Start
 @set v2_ch=15
 @art scene:v2_backyard
-@art char:n_hahuyeon
+@art char:none
 @chapter text:"하후연" sub:"15화" desc:"지고도 웃는 법"
 @art scene:v2_backyard
 @bgm mood:nightv2
+@art char:n_hahuyeon
 "비무 한 판."
 하후연이 목검을 들고 서 있었다. 달빛에 매화 수가 붉었다.
 나는 하후연을 봤다. 그리고 내 팔을 봤다. 젓가락.

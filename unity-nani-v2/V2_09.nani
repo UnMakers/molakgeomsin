@@ -8,9 +8,10 @@
 @set v2_soa_here=1 if:v2_soa_sword>=1
 @set v2_soa_here=1 if:v2_aff_soa>=3
 @art scene:v2_yard
-@art char:n_takjin
+@art char:none
 @chapter text:"그믐" sub:"9화" desc:"넷이서 막는다"
 @art scene:v2_yard
+@art char:n_takjin
 @gosub V2_DAYS#Judge
 @goto V2_DAYS#Lose if:v2_ready<=3
 @bgm mood:gangv2

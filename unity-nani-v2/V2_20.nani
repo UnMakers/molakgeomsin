@@ -2,10 +2,11 @@
 # Start
 @set v2_ch=20
 @art scene:v2_yard
-@art char:n_hahuyeon
+@art char:none
 @chapter text:"귀원" sub:"20화" desc:"집에 돌아올 때까지"
 @art scene:v2_yard
 @bgm mood:homev2
+@art char:n_hahuyeon
 눈이 녹기 시작했다.
 청운문 마당에 화산 대제자가 자빠져 있었다.
 "……단 아우. 이거 왜 이렇게 어렵소."

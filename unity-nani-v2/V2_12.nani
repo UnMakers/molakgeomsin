@@ -2,10 +2,11 @@
 # Start
 @set v2_ch=12
 @art scene:v2_hall
-@art char:n_gwakdu_angry
+@art char:none
 @chapter text:"막내의 막내" sub:"12화" desc:"입이 하나 늘었다"
 @art scene:v2_hall
 @bgm mood:homev2
+@art char:n_gwakdu_angry
 "안 돼."
 곽두가 팔짱을 꼈다.
 "입 하나 늘면 쌀이 한 됫박 더 든다. 우린 흑호방 빚도 있어."
@@ -170,18 +171,12 @@
 "왜요."
 반 보 물러섰다. 등 뒤가 휑했다.
 "그 검 끝엔 아무도 없더라."
-백야는 대답하지 않았다.
-@art char:none
-장독대 위에서 혈검이 웃었다.
-"아이야. 이리 와 봐라. 할아비가 옛날얘기 해 주마."
-@art char:n_baekya
-백야가 고개를 돌렸다. 장독대 쪽으로.
+백야는 대답하지 않았다. 한참 있다가 다른 걸 물었다.
+@art char:n_baekya_sad
+"……검신님 손에 있던 붉은 검은요."
 등이 서늘해졌다.
-"……백야. 저 소리 들려?"
-백야가 고개를 갸웃했다.
-"무슨 소리요?"
-@art char:none
+"꿈에서 그 검을 한 번 쥐었습니다. 따뜻했습니다."
 @vfx kind:curse
-혈검이 낄낄댔다.
-"아직은 안 들리지."
+"잊어. 그건 꿈이야."
+백야가 고개를 끄덕였다. 믿는 얼굴은 아니었다.
 @goto V2_13#Start

@@ -2,10 +2,11 @@
 # Start
 @set v2_ch=19
 @art scene:v2_cave
-@art char:n_seokun_sad
+@art char:none
 @chapter text:"설삼" sub:"19화" desc:"밑 빠진 독"
 @art scene:v2_cave
 @bgm mood:sorrowv2
+@art char:n_seokun_sad
 "사부님. 진백이 돌아왔습니다. 늦었습니다."
 사부는 한참 아무 말이 없었다.
 그러다 검을 내려놓고, 무릎 꿇은 진백 앞에 쪼그려 앉았다. 칼자국을 손가락으로 쓸었다.
