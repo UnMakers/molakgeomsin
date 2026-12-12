@@ -21,6 +21,10 @@
 @set v2_alarm=0
 @set v2_sober=0
 @set v2_k_back=0
+@set v2_k_wide=0
+@set v2_k_sum=0
+@set v2_k_wished=0
+@set v2_k_gukbap=0
 @set v2_k_count=0
 @set v2_k_takjin=0
 @set v2_m1=0
@@ -194,7 +198,6 @@
 그리고 또 혼자 죽었다.
 @vfx kind:rewind
 @page
-@art scene:v2_cave
 @art scene:v2cg_oldman
 @art char:none
 @set v2_hpmax=10
@@ -289,6 +292,7 @@
 "……싱거운 놈."
 귀가 빨개진 건 이번엔 사형 쪽이었다.
 @set v2_aff_jinu=v2_aff_jinu+1
+@set v2_k_wide=1
 @goto #W3
 # W2
 "사형 무릎에서 소리 났어요."

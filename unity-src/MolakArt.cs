@@ -153,7 +153,7 @@ public class MolakArt : MonoBehaviour
     SpriteRenderer dipR; float dipT = 9f;
     // 0.4.85 장면 전환 「먹이 번진다」(언메이커 시안 2): 옛 그림(장면·인물)을 아래 깔아 두고, 새 그림이 가운데서 먹처럼 번져 나온다.
     //   새 장면·인물은 번짐 가림판(SpriteMask, alphaCutoff 를 1→0)에만 비치고, 번지는 끝에 먹 테(Molak/InkEdge)를 두른다.
-    SpriteRenderer oldSceneR, oldCharR, inkR; SpriteMask revealMask, oldMask; Material inkMat, oldMat; Sprite revealSp; float inkT = 9f; int inkWarm = 4;
+    SpriteRenderer oldSceneR, oldCharR, inkR, leaveCharR; float leaveT = 1f, leaveA = 1f; SpriteMask revealMask, oldMask; Material inkMat, oldMat; Sprite revealSp; float inkT = 9f; int inkWarm = 4;
     const float InkDur = 1.4f;   // 시안 2 그대로
     public static int InkStarts; public static float InkMaxDt, InkSumDt; public static int InkN; int inkFrames;   // 점검용: 마지막 번짐 동안 가장 긴 프레임(초)
 #if UNITY_EDITOR
@@ -587,7 +587,11 @@ public class MolakArt : MonoBehaviour
 #if UNITY_EDITOR
                 if (CapArm) { capUntil = Time.unscaledTime + 1.5f; capN = 0; }
 #endif
-                oldSceneR.sprite = sceneR.sprite; oldSceneR.color = sceneR.color; oldSceneR.transform.position = sceneR.transform.position + new Vector3(0f, 0f, 0.05f); oldSceneR.transform.localScale = sceneR.transform.localScale;
+                oldSceneR.sprite = sceneR.sprite;
+                // 2026-12-12 언메이커(그림 넘어갈 때 어색): 인물 뒤에 옅게 깔린 장면을 그대로 옮겨 그리면 반투명이라, 번짐이 닿기도 전에 새 그림(컷신)이 옛 그림 밑으로 비쳐 겹쳐 보였다.
+                //   옛 장면은 화면에 보이던 빛깔 그대로(바탕색 위에 섞은 값) 불투명하게 옮긴다 — 번짐 앞선 바깥은 온전히 옛 그림이다.
+                { var oc = sceneR.color; var cam0 = PaperCam(); var bg0 = cam0 != null ? cam0.backgroundColor : Color.black; float a0 = Mathf.Clamp01(oc.a);
+                  oldSceneR.color = new Color(oc.r * a0 + bg0.r * (1f - a0), oc.g * a0 + bg0.g * (1f - a0), oc.b * a0 + bg0.b * (1f - a0), colT); } oldSceneR.transform.position = sceneR.transform.position + new Vector3(0f, 0f, 0.05f); oldSceneR.transform.localScale = sceneR.transform.localScale;
                 oldCharR.sprite = charR.sprite; oldCharR.color = charR.color; oldCharR.transform.position = charR.transform.position + new Vector3(0f, 0f, 0.05f); oldCharR.transform.localScale = charR.transform.localScale;
             }
             InkStarts++; dipT = 9f; dipAt = -1;   // 번짐이 시작되면 쪽 넘김 암전은 하지 않는다
@@ -598,6 +602,11 @@ public class MolakArt : MonoBehaviour
         else
         {
             if (sceneChanged) { sceneT = 0f; if (sceneCur != null) sceneR.sprite = sceneCur; }
+            if (charChanged && newPerson && showChar != null && charR.sprite != null && leaveCharR != null)
+            {
+                leaveCharR.sprite = charR.sprite; leaveCharR.sharedMaterial = charR.sharedMaterial; leaveA = charR.color.a; leaveCharR.color = charR.color;
+                leaveCharR.transform.position = charR.transform.position + new Vector3(0f, 0f, 0.02f); leaveCharR.transform.localScale = charR.transform.localScale; leaveT = 0f;
+            }
             if (charChanged) { charT = 0f; if (charCur != null) charR.sprite = charCur; }
         }
         showScene = sceneCur; showSceneId = sid; showChar = charCur; showCharId = charId ?? "";
@@ -690,6 +699,9 @@ public class MolakArt : MonoBehaviour
         var pg = new GameObject("Partner"); pg.transform.SetParent(band.transform, false); pg.layer = 30;
         partR = pg.AddComponent<SpriteRenderer>(); partR.sortingOrder = 11; partR.maskInteraction = SpriteMaskInteraction.VisibleInsideMask; partR.enabled = false;
         if (matPart == null && matCine != null && matCine != matScene) { matPart = new Material(matCine); matPart.SetFloat("_Quiet", 1f); }
+        // 2026-12-12 언메이커(출시 게임처럼 깔끔하게): 다른 사람으로 바뀔 때 앞사람이 한 프레임에 툭 사라지지 않고 0.22초에 걸쳐 물러난다
+        var lcg = new GameObject("LeaveChar"); lcg.transform.SetParent(band.transform, false); lcg.layer = 30;
+        leaveCharR = lcg.AddComponent<SpriteRenderer>(); leaveCharR.sortingOrder = 11; leaveCharR.maskInteraction = SpriteMaskInteraction.VisibleInsideMask; leaveCharR.enabled = false;
         var cg = new GameObject("Char"); cg.transform.SetParent(band.transform, false); cg.layer = 30;
         charR = cg.AddComponent<SpriteRenderer>(); charR.sharedMaterial = mat; charR.sortingOrder = 11;
         charR.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
@@ -720,7 +732,11 @@ public class MolakArt : MonoBehaviour
     {
         // 시안 2 그대로: m = (가운데(0.55W, 0.5H)에서 잰 거리, 세로 1.3배)/R × 0.62 + 잡음 × 0.38. 잡음은 가로 8·16·32칸(0.5·0.3·0.2), 세로는 H/W×1.7.
         const int W = 384, H = 220; var tx = new Texture2D(W, H, TextureFormat.RGBA32, false); tx.filterMode = FilterMode.Bilinear; tx.wrapMode = TextureWrapMode.Clamp;
-        var px = new Color32[W * H]; float cxp = W * 0.55f, cyp = H * 0.5f, R = Mathf.Sqrt(W * W + H * H) * 0.55f;
+        // 2026-12-12 언메이커(그림 넘어갈 때 어색): 번짐이 화면 가운데(0.55W)에서 시작해, 그 자리에 서 있던 인물 얼굴에 먹 덩어리가 먼저 앉았다.
+        //   시안 2의 결은 그대로 두고 시작점만 왼쪽 아래(0.2W, 0.58H)로 옮긴다 — 먹은 인물 바깥에서 들어와 얼굴을 앞선으로 지나간다.
+        var px = new Color32[W * H]; float cxp = W * 0.2f, cyp = H * 0.58f;
+        float R = 0f; foreach (var c in new[] { new Vector2(0, 0), new Vector2(W, 0), new Vector2(0, H), new Vector2(W, H) }) R = Mathf.Max(R, Mathf.Sqrt((c.x - cxp) * (c.x - cxp) + ((c.y - cyp) * 1.3f) * ((c.y - cyp) * 1.3f)));
+        R *= 1.0f;
         var n = new float[W * H]; float mn = 9f, mx = -9f;
         for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
         {
@@ -842,6 +858,16 @@ public class MolakArt : MonoBehaviour
         if (gest == "turn" || gest == "recoil") { float ge = gestT < 0.12f ? gestT / 0.12f : gestT < 0.4f ? 1f : Mathf.Clamp01(1f - (gestT - 0.4f) / 0.45f); gDim = 1f - (gest == "turn" ? 0.35f : 0.18f) * ge; }
         if (sunk) gDim *= 0.85f;
         charR.color = cine || thr ? new Color(0.9f * gDim, 0.9f * gDim, 0.9f * gDim, cA*colT) : new Color(gDim, gDim, gDim, cA*colT);
+        if (leaveCharR != null)
+        {
+            if (leaveT < 1f && !hide && leaveCharR.sprite != null)
+            {
+                leaveT = Mathf.Min(1f, leaveT + Mathf.Min(Time.unscaledDeltaTime, 0.05f) / 0.22f);
+                var lc = leaveCharR.color; lc.a = leaveA * (1f - Mathf.SmoothStep(0f, 1f, leaveT)) * colT; leaveCharR.color = lc;
+                leaveCharR.enabled = true;
+            }
+            else { leaveCharR.enabled = false; if (leaveT >= 1f) leaveCharR.sprite = null; }
+        }
         // 0.4.82 말하지 않는 동안 인물은 흐리고 어둡게 물러나 있다가, 입을 열면 0.25초에 또렷해진다
         quietK = Mathf.MoveTowards(quietK, (cine || thr) && !MolakScroll.CharSpeaking && !MolakScroll.PageSpoke && !NoQuiet.Contains(showCharId ?? "") ? 1f : 0f, Mathf.Min(Time.unscaledDeltaTime, 0.05f) / 0.25f);   // 0.4.85 1: 밝기 약 45%(인물 0.9 × 셰이더 0.5), 빛 절반 뺌
         if (matCine != null && matCine != matScene) matCine.SetFloat("_Quiet", quietK);

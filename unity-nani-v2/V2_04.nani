@@ -31,6 +31,7 @@
 연이의 손이 소매에서 스르르 풀렸다.
 "……갚을 거 남았어. 다섯 닢."
 @set v2_aff_yeoni=v2_aff_yeoni+1
+@set v2_k_gukbap=1
 @goto #H3
 # H2
 나는 연이 손을 살짝 떼어 냈다.
