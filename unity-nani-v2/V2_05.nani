@@ -84,6 +84,7 @@
 @choice "살초를 쓰지 않는다 — 칼을 사형에게 돌려준다" goto:#Kick
 @stop
 # Grab
+@mark text:"살초로 탁진을 찔렀다" quiet:true
 @set v2_grab=v2_grab+1
 @bgm mood:boss
 @vfx kind:curse
@@ -113,6 +114,8 @@
 @art char:none
 넓은 전각에 기둥이 마흔 개.
 그리고 또, 혼자 죽었다.
+@black marks:true text:"이번 삶의 업" hold:1.1
+@mark clear:true
 @vfx kind:rewind
 @page
 @art scene:v2cg_oldman
@@ -229,6 +232,7 @@
 @choice "곽두를 부른다 — \"곽두 사형! 사저를!\"" goto:#Shout
 @stop
 # Shout
+@mark text:"곽두 사형을 불렀다" quiet:true
 "곽두 사형! 사저를!"
 @art char:n_gwakdu_angry
 곽두가 고개를 들었다. 너무 멀었다. 곽두 발보다 단도가 빨랐다.
@@ -237,6 +241,7 @@
 @set v2_aff_gwak=v2_aff_gwak+1
 @goto #Throw
 # Throw
+@mark text:"연이 사저를 몸으로 감쌌다" quiet:true
 나는 벽에서 몸을 뗐다.
 @vfx kind:hit
 탁진의 손가락이 다시 날아왔다.

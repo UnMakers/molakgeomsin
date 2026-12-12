@@ -103,6 +103,7 @@
 @choice "\"……칼을 썼어야 했나.\"" goto:#N2
 @stop
 # N2
+@mark text:"죽으면서 칼을 찾았다" quiet:true
 ……칼을 썼어야 했나.
 속의 늙은이가 조용해졌다. 대답 대신 손끝이 저렸다. 혈검 자루를 감던 손가락 마디가.
 그 순간, 연이 울음소리가 한 겹 멀어졌다.
@@ -157,6 +158,7 @@
 @choice "그때처럼 눈을 돌린다 — 보면 버틸 수 없다" goto:#M2
 @stop
 # M1
+@mark text:"사형의 마지막 얼굴을 끝까지 봤다" quiet:true
 @set v2_gae=v2_gae+3
 @set v2_k_lantern=1
 눈을 떼지 않았다.
@@ -169,12 +171,15 @@
 똑같은 얼굴이었다.
 @goto #M3
 # M2
+@mark text:"사형에게서 또 눈을 돌렸다" quiet:true
 @set v2_hyeol=v2_hyeol+2
 눈을 돌렸다. 그때처럼.
 빗소리만 들었다. 사형의 입술이 무슨 말을 했는지, 이번에도 몰랐다.
 손에 내공이 차올랐다. 달았다. 그 단맛이 혀에 남았다.
 @goto #M3
 # M3
+@black marks:true text:"이번 삶의 업" hold:1.1
+@mark clear:true
 @page
 @art scene:v2cg_oldman
 @art char:none

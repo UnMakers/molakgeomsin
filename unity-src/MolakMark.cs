@@ -12,7 +12,7 @@ public class MolakMark : MonoBehaviour
 {
     static MolakMark inst;
     const string Var = "lifemarks";
-    const int Keep = 6;
+    const int Keep = 4;   // 2026-12-12 이번 삶의 업은 짧게(언메이커: 정말 간단하게)
 
     string line = "", sub = "";
     float t0 = -100f;
@@ -97,13 +97,18 @@ public class MarkCommand : Command
 {
     public StringParameter Text;
     public StringParameter Note;
+    /// <summary>2026-12-12 이번 삶의 업: quiet:true 는 화면에 띄우지 않고 적어만 둔다(죽을 때 @black marks:true 가 읽는다). clear:true 는 새 삶의 시작 — 적어 둔 것을 비운다.</summary>
+    public BooleanParameter Quiet;
+    public BooleanParameter Clear;
 
 #pragma warning disable CS1998
     public override async Awaitable Execute (ExecutionContext ctx)
 #pragma warning restore CS1998
     {
+        if (Assigned(Clear) && Clear.Value) { MolakStats.SetStr("lifemarks", ""); return; }
         if (!Assigned(Text) || string.IsNullOrEmpty(Text.Value)) return;
         MolakMark.Record(Text.Value);
+        if (Assigned(Quiet) && Quiet.Value) return;
         var sp = Engine.GetService<IScriptPlayer>();
         if (sp != null && sp.Skipping) return;
         MolakMark.Show(Text.Value, Assigned(Note) ? Note.Value : null);

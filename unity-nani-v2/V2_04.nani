@@ -76,6 +76,7 @@
 연이가 내 귀를 봤다. 나는 귀를 만지지 않았다.
 @goto #Home
 # P1
+@mark text:"할멈 자릿세를 대신 냈다" quiet:true
 @set v2_why=3
 @set v2_coin=v2_coin-30
 @set v2_aff_yeoni=v2_aff_yeoni-1
@@ -105,6 +106,7 @@
 ……아.
 @goto #Gang
 # R1
+@mark text:"장터 한복판에서 마철구를 망신 줬다" quiet:true
 @set v2_why=1
 @art char:n_macheolgu_angry
 "그 이빨요. 호랑이 거 아니죠?"

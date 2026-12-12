@@ -475,6 +475,7 @@
 @choice "지나간다 — 내 몸 하나도 벅차다" goto:#E6d
 @stop
 # E6a
+@mark text:"짐꾼 삼형제와 쌀가마를 같이 졌다" quiet:true
 쌀가마는 나보다 무거웠다. 한 가마 지고 열 걸음, 내려놓고 숨 쉬고, 또 열 걸음.
 해가 넘어갈 때 마지막 가마가 달구지에 올라갔다. 나는 그 옆에 대자로 뻗었다.
 @set v2_hp=v2_hp-4
@@ -870,11 +871,14 @@
 그런데 전각 문을 부수던 그 소녀는, 어째서 스무 해가 지나도 열일곱 그대로였을까. 그 생각은 불길 속에서 끝을 맺지 못했다.
 @goto #RecallEnd
 # RB2
+@mark text:"그때처럼 등을 보이고 산문을 나섰다" quiet:true
 @set v2_hyeol=v2_hyeol+2
 등을 보이고 산문을 나섰다. 그때처럼. 뒤에서 그 여자가 무언가를 외쳤다. 듣지 않았다.
 불길이 등을 데웠다. 그 얼굴은, 이번에도 보지 않았다.
 @goto #RecallEnd
 # RecallEnd
+@black marks:true text:"이번 삶의 업" hold:1.1
+@mark clear:true
 @page
 @art scene:v2cg_oldman
 @art char:none

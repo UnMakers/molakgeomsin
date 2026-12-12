@@ -22,6 +22,7 @@
 @set v2_sober=0
 @set v2_k_back=0
 @set v2_k_wide=0
+@mark clear:true
 @set v2_k_sum=0
 @set v2_k_wished=0
 @set v2_k_gukbap=0

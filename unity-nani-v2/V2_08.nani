@@ -14,6 +14,7 @@
 @choice "절반만 말한다 — 꿈 이야기로 둘러댄다" goto:#T2
 @stop
 # T1
+@mark text:"식구들에게 전부 털어놓았다" quiet:true
 @set v2_tellall=1
 "사실 저, 이번이 쉰한 번째 삶이에요. 마흔아홉 번 천하제일검이 됐고, 떡 먹다 죽었고……"
 숟가락 네 개가 동시에 멈췄다.
@@ -230,6 +231,7 @@
 @choice "모른 척 들여보낸다 — 사형이 정한 일이다" goto:#MG3
 @stop
 # MG1
+@mark text:"곽두 사형을 몸으로 붙잡았다" quiet:true
 @set v2_hp=v2_hp-2
 @set v2_aff_gwak=v2_aff_gwak+1
 @set v2_mgwak_done=1
@@ -257,6 +259,7 @@
 같이 하자는 말이 내 입에서 나왔다. 그 말을 듣는 사람보다 하는 내가 더 놀랐다.
 @return
 # MG3
+@mark text:"곽두 사형을 그냥 보냈다" quiet:true
 @set v2_gwak_hurt=1
 "……다녀오세요."
 곽두가 산문을 나섰다. 나는 돌아서서 방으로 들어갔다. 그건 내가 아주 잘하는 일이었다.
@@ -289,6 +292,7 @@
 @choice "모른 척한다 — 사저가 정한 일이다" goto:#MY3
 @stop
 # MY1
+@mark text:"연이 사저의 비녀를 되찾아 왔다" quiet:true
 @set v2_coin=v2_coin-15
 @set v2_aff_yeoni=v2_aff_yeoni+2
 @set v2_myeoni_done=1
@@ -317,6 +321,7 @@
 혼자 짊어지던 걸 내려놓게 하는 게 이렇게 쉬운 일이었다. 말 한마디였다.
 @return
 # MY3
+@mark text:"연이 사저의 비녀를 모른 척했다" quiet:true
 연이 셈이다. 연이가 정한 일이다.
 그렇게 생각하며 숟가락을 들었다. 지난 삶들의 나도 늘 그렇게 생각했다. 남이 정한 일이라고.
 @print "연이는 그날 밤 늦게까지 부엌에서 빈 머리를 매만졌다." if:v2_aff_yeoni>=1
@@ -393,6 +398,7 @@
 뼈 우는 소리가 났다. 도끼가 덕팔 손을 떠나 담장에 박혔다.
 @goto #EOut
 # EHurt
+@mark text:"소아의 눈을 지키지 못했다" quiet:true
 @set v2_k_soa_eyelost=1
 @page
 @art char:none
@@ -405,6 +411,7 @@
 @page
 @art scene:v2_innroom
 # EOut
+@mark text:"소아의 눈을 지켰다" quiet:true if:v2_soa_eye==0
 @set v2_soa_saved=1 if:v2_soa_eye==0
 @print "막았다. 그런데 도끼날이 지나가려던 길이 눈에 남았다. 오른눈썹에서 귀까지. 누가 미리 닦아 놓은 것처럼 곧은 길이었다." if:v2_soa_eye==0&&v2_k_ssangwol==1
 소아가 쌍검으로 덕팔을 밀어내는 사이 둘이 담을 넘어 도망쳤다.

@@ -247,11 +247,13 @@
 "할멈, 자릿세 석 달 밀렸어."
 @goto #Pick
 # P2
+@mark text:"할멈을 못 본 척 지나갔다" quiet:true
 발을 뗐다. 등 뒤에서 할멈이 끙끙 앓았다.
 그냥 지나가면 지난 삶의 나와 똑같아진다.
 발이 다시 멈췄다.
 @goto #Pick
 # P4
+@mark text:"몸으로 마철구를 막아섰다" quiet:true
 "아저씨, 할머니한테 손대지 마세요."
 @art char:n_macheolgu_angry
 "넌 또 뭐야."
@@ -265,6 +267,7 @@
 @set v2_aff_yeoni=v2_aff_yeoni+1
 @goto #Night
 # P3
+@mark text:"할멈 자릿세를 대신 냈다" quiet:true
 @art char:n_yeoni
 "사저. 그 돈 주머니 좀 줘 봐요."
 @art char:n_yeoni_angry
@@ -347,6 +350,7 @@
 @choice "그냥 지나친다 — 이번엔 엮이지 않는다" goto:#X3
 @stop
 # X1
+@mark text:"덕팔 앞에서 소아를 빼냈다" quiet:true
 @set v2_aff_soa=v2_aff_soa+2
 골목 반대편 개구멍 쪽으로 아이 손목을 잡아끌었다.
 @art char:n_soa_angry
@@ -378,6 +382,7 @@
 @set v2_soa_wait=1
 @return
 # X3
+@mark text:"소아를 그냥 지나쳤다" quiet:true
 그냥 지나쳤다. 이번엔 엮이지 않는다.
 뒤에서 쇳소리가 두 번 났다. 아이는 혼자서도 이겼다. 이번에도.
 그런데 등 뒤에서 들리는 그 쇳소리가, 이상하게 오래 귀에 남았다.
