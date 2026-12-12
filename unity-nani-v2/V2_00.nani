@@ -88,6 +88,9 @@
 @set v2_hpmax=99999
 @set v2_hp=99999
 @set v2_coin=9999999
+@set v2_slot=0
+@gosub V2_RAND1#Slot
+@page
 @art scene:v2_hall
 @bgm mood:tensionv2
 @vfx kind:clash

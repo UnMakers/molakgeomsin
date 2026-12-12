@@ -87,7 +87,39 @@ def play(V, pol, stop_at='V2_11', max_steps=200000, trace=None, start='V2_00'):
             nf, npc = jump(f, k[1]); f, pc = nf, npc; continue
 
 JUDGE = []
-DECK_HOOK = None
+_CARDS = {}
+def _cards(script):
+    if script not in _CARDS:
+        out = []
+        for l in FILES[script][0]:
+            l = l.strip()
+            if l.startswith(';') and '@card ' in l:
+                p = l.split('@card ', 1)[1].split('|', 2)
+                cond = p[2].rsplit('|', 1)[0] if len(p) > 2 else ''
+                out.append((p[0].strip(), float(p[1]), cond.strip()))
+        _CARDS[script] = out
+    return _CARDS[script]
+DECK_OFFER = collections.Counter()
+def deck_default(V, body, f):
+    """MolakDeck 와 같은 규칙: @deck play:이름 / @deck draw:N [from:대본]"""
+    m = re.search(r'play:(\w+)', body)
+    if m:
+        i = m.group(1); V['v2_dp_' + i] += 1; V['v2_dd_' + i] = V['v2_day']
+    m = re.search(r'draw:(\d+)', body)
+    if m:
+        fm = re.search(r'from:(\w+)', body); script = fm.group(1) if fm else 'V2_NAKSU'
+        pool = []
+        for i, w, c in _cards(script):
+            V['v2_dk_' + i] = 0
+            if w > 0 and (not c or ev(c, V)): pool.append((i, w))
+        for _ in range(int(m.group(1))):
+            if not pool: break
+            tot = sum(w for _, w in pool); r = random.uniform(0, tot); k = len(pool) - 1
+            for j, (_, w) in enumerate(pool):
+                r -= w
+                if r <= 0: k = j; break
+            V['v2_dk_' + pool[k][0]] = 1; DECK_OFFER[pool[k][0]] += 1; pool.pop(k)
+DECK_HOOK = deck_default
 def fresh():
     V = collections.defaultdict(float)
     return V
@@ -125,7 +157,7 @@ GM = {0: '없음', 2: '피로 이김', 3: '값 치른 이김', 4: '온전한 이
 if __name__ == '__main__':
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 400
     random.seed(11)
-    for name, pol in [('아무렇게나', p_random), ('첫 선택만', p_first), ('식구 쪽', p_warm), ('옛 수법', p_blood)]:
+    for name, pol in [('아무렇게나', p_random), ('식구 쪽', p_warm), ('옛 수법', p_blood)]:   # 첫 선택만은 0화에서 혈검을 영원히 쥐어 돈다(일부러)
         out, tot, lives, st, errs, pk = trial(pol, n)
         avg = lambda k: sum(st[k]) / max(1, len(st[k]))
         print(f'[{name}] 그믐: ' + ', '.join(f'{GM.get(k,k)} {round(v/tot*100)}%' for k, v in sorted(out.items())) +

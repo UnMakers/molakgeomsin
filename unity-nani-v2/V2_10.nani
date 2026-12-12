@@ -121,6 +121,8 @@
 ……짰다.
 그 사람은 내공까지 짰다.
 웃어야 할지 울어야 할지 몰라서, 그냥 웃었다.
+@set v2_slot=10
+@gosub V2_RAND1#Slot
 @page
 @art scene:v2_yard
 @art char:n_gwakdu_smile

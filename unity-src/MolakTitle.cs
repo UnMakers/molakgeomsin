@@ -418,7 +418,7 @@ public class MolakTitle : MonoBehaviour
         // ---- 메뉴: 물안개 위 오른쪽 아래, 먹 글씨 ----
         GUI.color = new Color(1, 1, 1, Mathf.Clamp01((since - 1.2f) / 1.0f));
         // 패 하나 = 손가락 한 마디(약 9mm)보다 크게. 나가기는 폰의 홈·뒤로 가기에 맡긴다.
-        float bh = 96*u, gap = 20*u, ih = bh + gap, n = 5;   // 2026-12-13 시험판 「낙수성 열흘」   // 2026-11-27 새 이야기: 처음부터·이어하기·환경 설정 · 2026-12-04 장 고르기
+        float bh = 96*u, gap = 20*u, ih = bh + gap, n = 4;   // 2026-12-13 시험판 「낙수성 열흘」 단추는 내렸다(언메이커: 하루 행동 고르기 자체가 없어야 함 → 1묶음 화 안 랜덤 덱으로)   // 2026-11-27 새 이야기: 처음부터·이어하기·환경 설정 · 2026-12-04 장 고르기
         float my0 = Mathf.Min(h * 0.56f, h - 200*u - n * ih);
         float rx = w - 52*u, mw = Mathf.Min(w * 0.52f, 560*u);
         Tex(new Rect(rx - mw * 1.3f, my0 - 80*u, mw * 1.6f, n * ih + 230*u), Dot, new Color(0.97f, 0.96f, 0.93f, dawn ? 0.25f : 0.35f));
@@ -448,8 +448,8 @@ public class MolakTitle : MonoBehaviour
             });
         }
         if (Item(2, new Rect(rx - mw, my0 + 2 * ih, mw, bh), "장 고르기", !busy, u, t, false) && !busy) MolakV2Chapters.Open = true;   // 2026-12-04 V2 화를 골라 곧장
-        if (Item(3, new Rect(rx - mw, my0 + 3 * ih, mw, bh), "낙수성 열흘  <size=" + Mathf.RoundToInt(22*u) + "><color=#C9B58E>시험판</color></size>", !busy, u, t, false) && !busy) JumpNaksu(sp, state, t);   // 2026-12-13 사건 카드 덱
-        if (Item(4, new Rect(rx - mw, my0 + 4 * ih, mw, bh), "환경 설정", !busy, u, t, false))
+        if (false && Item(3, new Rect(rx - mw, my0 + 3 * ih, mw, bh), "낙수성 열흘  <size=" + Mathf.RoundToInt(22*u) + "><color=#C9B58E>시험판</color></size>", !busy, u, t, false) && !busy) JumpNaksu(sp, state, t);   // 2026-12-13 사건 카드 덱
+        if (Item(3, new Rect(rx - mw, my0 + 3 * ih, mw, bh), "환경 설정", !busy, u, t, false))
         {
             MolakSettings.Open();
         }

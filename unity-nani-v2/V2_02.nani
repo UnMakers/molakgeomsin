@@ -272,6 +272,8 @@
 바보 검이지. 삼류는 삼류다.
 속의 늙은이가 투덜댔다. 앞으로만 찌르던 손이 자꾸 근질거렸다.
 못 들은 척하고 물러섰다. 근질거림은 쉰 번째쯤에야 겨우 잦아들었다.
+@set v2_slot=2
+@gosub V2_RAND1#Slot
 @page
 @art scene:v2_room
 @art char:n_jinu

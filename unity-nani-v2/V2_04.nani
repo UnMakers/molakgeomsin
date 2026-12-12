@@ -229,6 +229,8 @@
 @vfx kind:beat
 ……아.
 통쾌함은 반 각을 못 갔다.
+@set v2_slot=4
+@gosub V2_RAND1#Slot
 @goto #Gang
 # Gang
 @page

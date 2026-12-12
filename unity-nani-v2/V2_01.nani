@@ -201,6 +201,8 @@
 @print "오후 서너 시간 만에 이백 동을 다 채웠다. 남은 해로 뒷산 비탈을 한 바퀴 돌며 오랜만에 산 냄새를 맡았다. 청운산이 이렇게 생겼었나." if:v2_water==2
 @print "해 질 녘에 이백 동을 채우고 곽두 사형 장작까지 팼다. 도끼질은 검보다 쉬웠다. 장작은 반격을 안 한다." if:v2_water==3
 @set v2_gae=v2_gae+1 if:v2_water==2
+@set v2_slot=1
+@gosub V2_RAND1#Slot
 @page
 @art scene:v2_room
 @art char:none
