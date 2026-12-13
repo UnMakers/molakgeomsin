@@ -14,7 +14,7 @@
 ; @card r2b|3|v2_slot==2|사부의 낮잠
 ; @card r2c|3|v2_slot==2|소나기
 ; @card r2d|2|v2_slot==2&&v2_hyeol>=1|근질거리는 손
-; @card r4a|3|v2_slot==4|할멈네 막내
+; @card r4a|3|v2_slot==4|할멈네 손주
 ; @card r4b|3|v2_slot==4|산 아래 횃불 하나
 ; @card r4c|3|v2_slot==4|진우의 기침
 ; @card r9a|3|v2_slot==9|비
@@ -314,7 +314,7 @@
 @art scene:v2_slope
 @art char:none
 @bgm mood:homev2
-산길 중턱에서 누가 헐떡이며 쫓아왔다. 열 살쯤 된 사내아이. 국밥집 할멈네 막내라고 했다.
+산길 중턱에서 누가 헐떡이며 쫓아왔다. 열 살쯤 된 사내아이. 국밥집 할멈의 손주라고 했다.
 "할머니가요, 이거 갖다 드리래요." 보자기에 싼 주먹밥 넷.
 @choice "받는다 — \"할머니한테 고맙다고 해.\"" goto:#r4a1
 @choice "아이 손에 동전을 쥐여 준다" goto:#r4a2 if:v2_coin>=5
