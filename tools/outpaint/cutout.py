@@ -11,7 +11,8 @@ def cutout(gen_path, orig_path, out_path, X0=680, X1=724, close=10, back=10):
     free=((mn>=205)&(wall==0)).astype(np.uint8)
     # 바깥(테두리)에 닿은 빈칸만 배경
     n,lab=cv2.connectedComponents(free,connectivity=4)
-    border=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+    # 아래 가장자리는 씨앗으로 쓰지 않는다 — 허벅지에서 끊긴 흰 옷자락이 배경으로 먹히지 않게
+    border=set(np.unique(np.concatenate([lab[0],lab[:-40,0],lab[:-40,-1]])))-{0}
     bg=np.isin(lab,list(border)).astype(np.uint8)
     kb=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*back+1,2*back+1))
     bg=cv2.dilate(bg,kb) & (mn>=200).astype(np.uint8)   # 머리칼 사이 틈까지 배경으로 먹지 않게, 조금만 되돌린다   # 막느라 줄인 만큼 되돌리되 선은 안 먹는다
