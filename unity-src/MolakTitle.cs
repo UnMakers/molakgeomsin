@@ -129,7 +129,8 @@ public class MolakTitle : MonoBehaviour
         if (MolakStoryBook.Open) enabled = false;   // 0.4.78 장 고르기가 떠 있으면 뒤의 메뉴는 눌리지 않는다
         if (brushes == null) brushes = new[]{ Resources.Load<Texture2D>("MolakTitleBrush0"), Resources.Load<Texture2D>("MolakTitleBrush1"), Resources.Load<Texture2D>("MolakTitleBrush2") };
         var e = Event.current;
-        if (enabled && e.type == EventType.MouseDown && r.Contains(e.mousePosition) && t - shownAt > 1.1f + idx * 0.12f + 0.45f) downIdx = idx;
+        MolakInputGuard.Guard(r);   // 2026-12-13 제목 단추를 누른 손이 '계속'으로 새지 않게
+        if (enabled && e.type == EventType.MouseDown && r.Contains(e.mousePosition)) downIdx = idx;   // 2026-12-13 언메이커: 모든 단추가 처음부터 바로 — 기다림 없이
         if (e.type == EventType.MouseUp && downIdx == idx && !r.Contains(e.mousePosition)) downIdx = -1;
         bool down = downIdx == idx && enabled;
         // 획: 버튼 칸보다 위아래로 조금 크게, 오른쪽 끝(꼬리)은 칸 밖으로 흘린다
@@ -140,7 +141,7 @@ public class MolakTitle : MonoBehaviour
         Color ink = primary ? new Color(0.62f, 0.12f, 0.09f, 1f) : new Color(0.09f, 0.08f, 0.08f, 1f);
         float a = !enabled ? 0.30f : down ? 1f : 0.90f;
         // 획이 처음 그어지는 모양: 메뉴가 뜰 때 왼쪽부터 순서대로 번진다
-        float reveal = Mathf.Clamp01((t - shownAt - 1.1f - idx * 0.12f) / 0.45f);
+        float reveal = 1f;   // 2026-12-13 그어지는 연출 없음(뜨기 전에 누르면 처음부터 다시 그리는 것처럼 보였다)
         if (reveal < 1f)
         {
             GUI.BeginGroup(new Rect(br.x, br.y, br.width * Mathf.SmoothStep(0, 1, reveal), br.height));
@@ -228,12 +229,12 @@ public class MolakTitle : MonoBehaviour
         if (!show) { shownAt = -1f; return; }
 
         float t = Time.unscaledTime;
-        if (shownAt < 0f) { shownAt = t; wakeAt = -1f; wakeFired = false; pressed = -1; motes = null; rushAt = -1f; pendingTap = null; }
+        if (shownAt < 0f) { shownAt = t - 10f; wakeAt = -1f; wakeFired = false; pressed = -1; motes = null; rushAt = -1f; pendingTap = null; }   // 2026-12-13 처음부터 다 떠 있는 화면(페이드·차례 등장 없음)
         // 0.4.68 메뉴가 다 그려지기 전에 누르면 메뉴를 펼친다.
         // 2026-12-05 언메이커: 예전엔 그 순간 화면이 통째로 '툭' 다 떠서 처음부터 다시 그리는 것처럼 보였고, 누른 단추도 안 눌렸다.
         //   이제 0.3초 동안 빠르게 마저 떠오르고, 단추 자리를 눌렀으면 다 떠오르는 순간 그 단추가 눌린다.
         const float MenuReady = 2.3f;
-        if (t - shownAt < MenuReady && rushAt < 0f && Event.current.type == EventType.MouseDown)
+        if (false && t - shownAt < MenuReady && rushAt < 0f && Event.current.type == EventType.MouseDown)
         { rushAt = t; rushBase = t - shownAt; pendingTap = Event.current.mousePosition; pendingAt = t; Event.current.Use(); }
         if (rushAt >= 0f)
         {

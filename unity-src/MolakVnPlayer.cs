@@ -235,6 +235,10 @@ namespace MolakVn
             if (!loadPlaying) return;   // 선택지·@stop 에서 멈춰 있던 저장
             Session++;
             AwaitingInput = loadAwait;
+            // 2026-12-13 언메이커: 이어하기 뒤 누르면 바로 안 넘어갔다. 글이 찍히던 중(기다리기 전)에 저장되면(앱 전환·창 내림 저장)
+            //   불러온 뒤 그 줄을 건너뛰고 다음 줄을 저절로 찍기 시작해, 첫 탭이 「다 보이기」에 먹혔다.
+            //   그 줄은 저장된 글에 이미 있으니 다시 찍지 않고, 그 자리에서 탭을 기다린다.
+            if (!loadAwait && PlayedScript.Playlist.IsIndexValid(PlayedIndex) && PlayedScript.Playlist[PlayedIndex] is MolakVn.Commands.PrintText) AwaitingInput = true;
             _ = Run(Session, true);
         }
     }

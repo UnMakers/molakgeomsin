@@ -119,7 +119,7 @@ public class MolakAutoSave : MonoBehaviour
         MolakArt.ClearPending();
         if (useQuick) _ = state.QuickLoad(); else _ = state.AutoLoad();
         // 2026-12-05 「이어하기」를 누른 손이 그대로 '계속'으로 먹혀 한 쪽이 넘어가던 것(글이 「한 번에」면 누름이 곧 넘김이다)
-        MolakInputGuard.MuteFor(0.6f);
+        MolakInputGuard.MuteFor(0.25f);   // 2026-12-13 0.6→0.25초: 단추를 누른 손은 제목 화면의 막이 따로 막는다(첫 탭이 먹히지 않게)
         return true;
     }
 
